@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ========== Meta Tags ========== -->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+    <meta
+      name="description"
+      content="Adarsh World School - Best School In Dwarka"
+    />
+    <!-- ======== Page title ============ -->
+    <title>
+      Adarsh World School - Best School In Dwarka
+    </title>
+    <!--<< Favicon >>-->
+    <link rel="shortcut icon" href="assets/img/logo/logo.png" />
+    <!--<< Bootstrap min.css >>-->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <!--<< Font Awesome.css >>-->
+    <link rel="stylesheet" href="assets/css/font-awesome.css" />
+    <!--<< Animate.css >>-->
+    <link rel="stylesheet" href="assets/css/animate.css" />
+    <!--<< Magnific Popup.css >>-->
+    <link rel="stylesheet" href="assets/css/magnific-popup.css" />
+    <!--<< MeanMenu.css >>-->
+    <link rel="stylesheet" href="assets/css/meanmenu.css" />
+    <!--<< Odometer.css >>-->
+    <link rel="stylesheet" href="assets/css/odometer.css" />
+    <!--<< Swiper Bundle.css >>-->
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+    <!--<< Nice Select.css >>-->
+    <link rel="stylesheet" href="assets/css/nice-select.css" />
+    <!--<< Main.css >>-->
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="style.css" />
+    <!--<< Navbar.css >>-->
+    <link rel="stylesheet" href="assets/css/navbar-footer.css" />
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use Inter font and enable JIT mode -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Mapping Tailwind utility colors to the colors derived from the image
+                        'mpd-primary': '#553cdf', // Deep Indigo/Purple (from --theme-blue-2)
+                        'mpd-accent': '#005bff', // Bright Blue (from --theme-blue)
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Custom CSS for the Section, using the provided CSS variables -->
+    <style>
+        :root {
+            /* User's provided colors */
+            --body-bg: #fff;
+            --black: #000;
+            --white: #fff;
+            --theme-blue: #005bff;
+            --theme-blue-2: #553cdf;
+            --theme-green: #00e2c5;
+            --theme-green-2: #c3f499;
+            --theme-green-3: #102f25;
+            --theme-yellow: #ffd25d;
+            --theme-yellow-2: #f69b17;
+            --theme-yellow-3: #fdc500;
+            --theme-yellow-4: #ffd335;
+            --theme-purple: #8f66ff;
+            --theme-red: #ad0119;
+            --theme-pink: #ee4a62;
+            --theme-orange: #f47900;
+            --header: #031f42;
+            --base: #5c30fd;
+            --text: #5b6d84;
+            --border: #e6efff;
+            --border2: #373737;
+            --ratting: #f8bc26;
+            --bg: #f4f9ff;
+            --bg2: #e6efff;
+            --bg3: #f4f0ff;
+            --bg4: #2f584e;
+            --bg5: #09224b;
+            --bg6: #edf3f5;
+            --bg7: #f8f2ec;
+            --bg8: #f3f1fd;
+            --box-shadow: 0px 4px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Define the entrance animation */
+        @keyframes mpd-slide-up {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mpd-section {
+            background-color: var(--bg6); /* Using light background from palette */
+            padding: 4rem 0;
+            margin-top: 50px;
+        }
+        
+        .mpd-card {
+            /* Transition for hover effects */
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+
+            /* Initial state for animation */
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Final state when the element is visible */
+        .mpd-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+            animation: mpd-slide-up 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        .mpd-card:hover {
+            transform: translateY(-5px);
+            /* Using shadow based on the primary color and the custom shadow variable */
+            box-shadow: 0 15px 30px rgba(85, 60, 223, 0.2); 
+            border-color: var(--theme-blue); /* Bright blue hover border */
+        }
+        .mpd-icon {
+            color: var(--theme-blue-2); /* Deep indigo/purple color icon */
+        }
+        .mpd-card:hover .mpd-icon {
+            color: var(--theme-blue); /* Bright blue accent color on hover */
+        }
+        /* Header text color remains deep indigo/purple */
+        .text-mpd-primary {
+            color: var(--theme-blue-2); 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Back To Top start -->
+    <button id="back-top" class="back-to-top">
+      <i class="fas fa-long-arrow-up"></i>
+    </button>
+
+    <!-- Header Section Start -->
+    <nav class="navbar wow fadeInUp">
+      <div class="logo">
+        <a href="index.html">
+          <img src="assets/img/logo/logo.png" alt="AWS Logo" class="logo-img" />
+        </a>
+      </div>
+
+      <label for="menu-toggle" class="hamburger-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </label>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+
+      <div class="nav-links">
+        <a href="index.html" style="color: #000;">Home</a>
+
+        <div class="dropdown about-us-link">
+          <a href="about.html" style="color: #000;">About Us</a>
+          <div class="mega-menu" id="mega-menu-about-us">
+            <div class="mega-col">
+              <div class="mega-title" style="color: #000;">About Us</div>
+              <ul>
+                <li><a href="introduction.html" style="color: #000;">Introduction</a></li>
+                <li><a href="principal-desk.html" style="color: #000;">Principal's Desk</a></li>
+                <li><a href="leadership-team.html" style="color: #000;">Leadership team</a></li>
+                <li><a href="school-annual-report.html" style="color: #000;">School Annual Report</a></li>
+                <li><a href="teacher-training-program.html" style="color: #000;">Teacher Training Program</a></li>
+                <li><a href="careers.html" style="color: #000;">Careers</a></li>
+                <li><a href="mandatory-public-disclosure.html" style="color: #000;">Mandatory Public Disclosure</a></li>
+                <li>
+                  
+                </li>
+                <li><a href="faculty.html" style="color: #000;">Faculty</a></li>
+                <li class="has-submenu">
+                  <a href="infrastructure.html" style="color: #000;">Infrastructure</a>
+                  <ul class="submenu">
+                    <li>
+                      
+                    </li>
+                    <li>
+                      
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="affiliations-and-accreditation.html"
+                    style="color: #000;">Affiliations & Accreditation</a
+                  >
+                </li>
+                <li><a href="awards-and-honors.html"style="color: #000;">Awards & Honors</a></li>
+                <li><a href="testimonials.html"style="color: #000;">Testimonials</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown academics-link">
+          <a href="academics.html"style="color: #000;">Academics</a>
+          <div class="mega-menu" id="mega-menu-academics">
+            <div class="mega-col">
+              <div class="mega-title"style="color: #000;">Academics</div>
+              <ul>
+                <li><a href="school-rules.html"style="color: #000;">School Rules</a></li>
+                <li><a href="technology.html"style="color: #000;">Technology</a></li>
+                <li><a href="learning-support.html"style="color: #000;">Learning Support</a></li>
+                <li><a href="library.html"style="color: #000;">Library</a></li>
+                <li><a href="sports.html"style="color: #000;">Sports</a></li>
+                <li><a href="arts.html"style="color: #000;">Arts</a></li>
+                <li>
+                  <a href="list-of-books-and-stationery.html"
+                    style="color: #000;">List of Books & Stationery</a
+                  >
+                </li>
+                <li>
+                  <a href="assessment-promotion.html"style="color: #000;">Assessment Promotion</a>
+                </li>
+                <li><a href="results.html"style="color: #000;">Results</a></li>
+                <li><a href="academic-calendar.html"style="color: #000;">Academic Calendar</a></li>
+                <li class="has-submenu">
+                  <b>Beyond Academics</b>
+                  <ul class="submenu">
+                    <li><a href="houses.html">Houses</a></li>
+                    <li><a href="clubs.html">Clubs</a></li>
+                    <li><a href="circular.html">Circular</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown student-life-link">
+          <a href="student-life.html" style="color: #000;">Student Life</a>
+          <div class="mega-menu" id="mega-menu-student-life">
+            <div class="mega-col">
+              <div class="mega-title">Student Life</div>
+              <ul>
+                <li><a href="annual-camps.html">Annual Camps</a></li>
+                <li><a href="service-learning.html">Service Learning</a></li>
+                <li><a href="student-council.html">Student Council</a></li>
+                <li><a href="founders-day.html">Founder's Day</a></li>
+                <li><a href="summer-camp.html">Summer Camp</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown community-link">
+          <a href="community.html" style="color: #000;">Community</a>
+          <div class="mega-menu" id="mega-menu-community">
+            <div class="mega-col">
+              <div class="mega-title">Community</div>
+              <ul>
+                <li><a href="parents-connect.html">Parents Connect</a></li>
+                <li><a href="portals.html">Portals</a></li>
+                <li><a href="alumni.html">Alumni</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown news-events-link">
+          <a href="news-and-events.html" style="color: #000;">News & Events</a>
+          <div class="mega-menu" id="mega-menu-news-events">
+            <div class="mega-col">
+              <div class="mega-title">News & Events</div>
+              <ul>
+                <li><a href="news.html">Newsfeed</a></li>
+                <li><a href="event.html">Upcoming Events</a></li>
+                <li>
+                  <a href="festival-of-the-year.html">Festival of the Year</a>
+                </li>
+
+                <li><a href="magazine.html">Magazine</a></li>
+                <li><a href="gallery.html">Media Coverage</a></li>
+
+                
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown admissions-link">
+          <a href="admissions.html" style="color: #000;">Admissions</a>
+          <div class="mega-menu" id="mega-menu-admissions">
+            <div class="mega-col">
+              <div class="mega-title">Admissions</div>
+              <ul>
+                <li><a href="fee-structure.html">Fee Structure</a></li>
+                <li>
+                  <a href="transport-facility.html">Transport Facility</a>
+                </li>
+                <li><a href="procedure.html">Procedure</a></li>
+                <li><a href="learning-support.html">Learning Support</a></li>
+                <li><a href="scholarship.html">Scholarship</a></li>
+                <li><a href="faq.html">FAQs</a></li>
+                <li><a href="enquire-now.html">Enquire Now</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown kindergarten-link">
+          <a href="primary-school.html" style="color: #000;">Primary School</a>
+          <div class="mega-menu" id="mega-menu-kindergarten">
+            <div class="mega-col">
+              <div class="mega-title">Kindergarten</div>
+              <ul>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li>
+                  <a href="fee-structure.html">Fee Structure</a>
+                </li>
+                <li>
+                  <a href="transport-facility.html"
+                    >Transport Facility</a
+                  >
+                </li>
+                <li><a href="procedure.html">Procedure</a></li>
+                <li>
+                  <a href="learning-support.html"
+                    >Learning Support</a
+                  >
+                </li>
+                <li><a href="scholarship-kindergarten.html">Scholarship</a></li>
+                <li><a href="faq.html">FAQs</a></li>
+                <li><a href="enquire-now.html">Enquire Now</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <a href="contact.html" style="color: #000;">Contact</a>
+      </div>
+
+      <div class="nav-buttons">
+        <a href="enquire-now.html" class="btn-primary-a">Enquire Now</a>
+      </div>
+
+      <div class="mobile-menu">
+        <label for="menu-toggle" class="close-btn">&times;</label>
+        <a href="index.html">Home</a>
+
+        <details class="mobile-dropdown">
+          <summary>About Us</summary>
+          <ul>
+            <li><a href="introduction.html">Introduction</a></li>
+            <details class="mobile-sub-dropdown">
+              <summary>Leadership and Governance</summary>
+              <ul>
+                <li><a href="principal-desk.html">Principal's Desk</a></li>
+                <li><a href="leadership-team.html">Leadership team</a></li>
+                <li><a href="school-annual-report.html">School Annual Report</a></li>
+                <li><a href="teacher-training-program.html">Teacher Training Program</a></li>
+                <li><a href="careers.html">Careers</a></li>
+                <li><a href="mandatory-public-disclosure.html">Mandatory Public Disclosure</a></li>
+                <li>
+                  
+                </li>
+              </ul>
+            </details>
+            <li><a href="faculty.html">Faculty</a></li>
+            <details class="mobile-sub-dropdown">
+              <summary>Infrastructure</summary>
+              <ul>
+                <li>
+                  
+                </li>
+                
+              </ul>
+            </details>
+            <li>
+              <a href="affiliations-and-accreditation.html"
+                >Affiliations & Accreditation</a
+              >
+            </li>
+            <li><a href="awards-and-honors.html">Awards & Honors</a></li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Academics</summary>
+          <ul>
+            <li><a href="school-rules.html">School Rules</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="learning-support.html">Learning Support</a></li>
+            <li><a href="library.html">Library</a></li>
+            <li><a href="sports.html">Sports</a></li>
+            <li><a href="arts.html">Arts</a></li>
+            <li>
+              <a href="list-of-books-and-stationery.html"
+                >List of Books & Stationery</a
+              >
+            </li>
+            <li>
+              <a href="assessment-promotion.html">Assessment Promotion</a>
+            </li>
+            <li><a href="results.html">Results</a></li>
+            <li><a href="#">Academic Calendar</a></li>
+            <details class="mobile-sub-dropdown">
+              <summary>Beyond Academics</summary>
+              <ul>
+                <li><a href="houses.html">Houses</a></li>
+                <li><a href="clubs.html">Clubs</a></li>
+                <li><a href="circular.html">Circular</a></li>
+              </ul>
+            </details>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Student Life</summary>
+          <ul>
+            <li><a href="annual-camps.html">Annual Camps</a></li>
+            <li><a href="service-learning.html">Service Learning</a></li>
+            <li><a href="student-council.html">Student Council</a></li>
+            <li><a href="founders-day.html">Founder's Day</a></li>
+            
+            <li><a href="summer-camp.html">Summer Camp</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Community</summary>
+          <ul>
+            <li><a href="parents-connect.html">Parents Connect</a></li>
+            <li><a href="portals.html">Portals</a></li>
+            <li><a href="alumni.html">Alumni</a></li>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>News & Events</summary>
+          <ul>
+            <li><a href="news.html">Newsfeed</a></li>
+            <li><a href="event.html">Upcoming Events</a></li>
+            <li><a href="festival-of-the-year.html">Festival of the Year</a></li>
+
+            <li><a href="magazine.html">Magazine</a></li>
+            <li><a href="gallery.html">Media Coverage</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Admissions</summary>
+          <ul>
+            <li><a href="fee-structure.html">Fee Structure</a></li>
+            <li><a href="transport-facility.html">Transport Facility</a></li>
+            <li><a href="procedure.html">Procedure</a></li>
+            <li><a href="learning-support.html">Learning Support</a></li>
+            <li><a href="scholarship.html">Scholarship</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="enquire-now.html">Enquire Now</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Kindergarten</summary>
+          <ul>
+            <li><a href="admissions.html">Admissions</a></li>
+            <li><a href="fee-structure.html">Fee Structure</a></li>
+            <li><a href="transport-facility.html">Transport Facility</a></li>
+            <li><a href="procedure.html">Procedure</a></li>
+            <li><a href="learning-support.html">Learning Support</a></li>
+            <li><a href="scholarship.html">Scholarship</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="enquire-now.html">Enquire Now</a></li>
+          </ul>
+        </details>
+
+        <a href="contact.html">Contact</a>
+
+        <div class="mobile-buttons">
+          <a href="enquire-now.html" class="btn-primary-a">Enquire Now</a>
+        </div>
+      </div>
+    </nav>
+
+<section class="mpd-section">
+    <div class="mpd-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header Content -->
+        <header class="mpd-header text-center mb-12">
+            <!-- Text uses the new mpd-primary (deep indigo) -->
+            <h2 class="text-4xl font-extrabold text-mpd-primary mb-4 sm:text-5xl">
+                Mandatory Public Disclosure
+            </h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                These school-related documents are meticulously curated and regularly updated to provide our students and parents with reliable and up-to-date information.
+            </p>
+        </header>
+
+        <!-- Document Grid -->
+        <div class="mpd-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+            <!-- Document Data - Added data-delay for staggered animation -->
+            <a href="https://placehold.co/600x400/005bff/white?text=School+Information+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="0">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-file-alt text-3xl mpd-icon"></i>
+                    <h5 class="text-xl font-semibold text-gray-800">School Information</h5>
+                </div>
+            </a>
+
+            <a href="https://placehold.co/600x400/005bff/white?text=Recognition+Certificate+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="100">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-award text-3xl mpd-icon"></i>
+                    <h5 class="text-xl font-semibold text-gray-800">Recognition Certificate</h5>
+                </div>
+            </a>
+
+            <a href="https://placehold.co/600x400/005bff/white?text=Affiliation+Certificate+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="200">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-sitemap text-3xl mpd-icon"></i>
+                    <h5 class="text-xl font-semibold text-gray-800">Affiliation Certificate</h5>
+                </div>
+            </a>
+
+            <a href="https://placehold.co/600x400/005bff/white?text=Self+Certification+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="300">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-check-double text-3xl mpd-icon"></i>
+                    <h5 class="text-xl font-semibold text-gray-800">Self Certification</h5>
+                </div>
+            </a>
+
+            <a href="https://placehold.co/600x400/005bff/white?text=Health+Certificate+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="400">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-heartbeat text-3xl mpd-icon"></i>
+                    <h5 class="text-xl font-semibold text-gray-800">Health Certificate</h5>
+                </div>
+            </a>
+
+            <a href="https://placehold.co/600x400/005bff/white?text=Structure+Stability+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="500">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-building text-3xl mpd-icon"></i>
+                    <h5 class="text-xl font-semibold text-gray-800">Structure Stability Certificate</h5>
+                </div>
+            </a>
+
+            <a href="https://placehold.co/600x400/005bff/white?text=Fire+Safety+Certificate+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="600">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-fire-extinguisher text-3xl mpd-icon"></i>
+                    <h5 class="text-xl font-semibold text-gray-800">Fire Safety Certificate</h5>
+                </div>
+            </a>
+
+            <a href="https://placehold.co/600x400/005bff/white?text=Water+Certificate+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="700">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-tint text-3xl mpd-icon"></i>
+                    <h5 class="text-xl font-semibold text-gray-800">Water Certificate</h5>
+                </div>
+            </a>
+
+            <a href="https://placehold.co/600x400/005bff/white?text=Society+Registration+Certificate+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="800">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-users text-3xl mpd-icon"></i>
+                    <h5 class="text-xl font-semibold text-gray-800">Society Registration Certificate</h5>
+                </div>
+            </a>
+
+            <a href="https://placehold.co/600x400/005bff/white?text=Lift+Safety+Certificate+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="900">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-elevator text-3xl mpd-icon"></i>
+                    <h5 class="text-xl font-semibold text-gray-800">Lift Safety Certificate</h5>
+                </div>
+            </a>
+
+            <a href="https://placehold.co/600x400/005bff/white?text=Last+Three+Year+Result+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="1000">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-chart-line text-3xl mpd-icon"></i>
+                    <h5 class="text-xl font-semibold text-gray-800">Last Three Year Result</h5>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+
+
+  <!-- Footer Section Start -->
+    <footer class="footer-base">
+      <div
+        class="footer-bg-container"
+        style="
+          background-image: url('https://placehold.co/1920x800/6A95B2/6A95B2?text=School+Campus+Placeholder+Image');
+        "
+      >
+        <!-- Overlay for better text readability -->
+        <div class="footer-overlay"></div>
+
+        <div class="footer-content-wrapper">
+          <!-- 1. NAVIGATION COLUMNS -->
+          <div class="footer-grid">
+            <!-- Helper function to generate link columns -->
+            <script>
+              /**
+               * Renders a footer column from an array of link objects.
+               * @param {string} title - The column title.
+               * @param {string} href - The main link URL for the title.
+               * @param {Array<{label: string, href: string}>} links - Array of link objects.
+               */
+              function renderFooterColumn(title, href, links) {
+                return `
+                            <div class="footer-link-group">
+                                <h5 class="column-title">
+                                    <a href="${href}">${title}</a>
+                                </h5>
+                                ${links
+                                  .map(
+                                    (item) =>
+                                      `<a href="${item.href}">${item.label}</a>`
+                                  )
+                                  .join("")}
+                            </div>
+                        `;
+              }
+
+              // --- Define all link data based on the user's provided navigation structure ---
+
+              const linksAboutUs = [
+                { label: "Introduction", href: "#" },
+                { label: "Leadership and Governance", href: "#" },
+                { label: "Faculty", href: "#" },
+                { label: "Infrastructure", href: "#" },
+                { label: "Affiliations & Accreditation", href: "#" },
+                { label: "Awards & Honors", href: "#" },
+                { label: "Testimonials", href: "#" },
+              ];
+
+              const linksAcademics = [
+                { label: "School Rules", href: "#" },
+                { label: "Technology", href: "#" },
+                { label: "Learning Support", href: "#" },
+                { label: "Library", href: "#" },
+                { label: "Sports", href: "#" },
+                { label: "Arts", href: "#" },
+                { label: "List of Books & Stationery", href: "#" },
+                { label: "Assessment Promotion", href: "#" },
+                { label: "Results", href: "#" },
+                { label: "Academic Calendar", href: "#" },
+                { label: "Beyond Academics", href: "#" },
+              ];
+
+              const linksStudentLife = [
+                { label: "Annual Camps", href: "#" },
+                { label: "Service Learning", href: "#" },
+                { label: "Student Council", href: "#" },
+                { label: "Founder's Day", href: "#" },
+                { label: "International Expeditions", href: "#" },
+                { label: "Calendar", href: "#" },
+                { label: "Summer Camp", href: "#" },
+              ];
+
+              const linksCommunity = [
+                { label: "Parents Connect", href: "#" },
+                { label: "Portals", href: "#" },
+                { label: "Alumni", href: "#" },
+                { label: "AWS Prodigies", href: "#" },
+                { label: "Merchandise", href: "#" },
+              ];
+
+              const linksNewsEvents = [
+                { label: "Newsfeed", href: "news.html" },
+                { label: "Upcoming Events", href: "event.html" },
+                { label: "Festival of the Year", href: "#" },
+                { label: "Magazine", href: "#" },
+                { label: "Media Coverage", href: "gallery.html" },
+              ];
+
+              const linksAdmissions = [
+                { label: "Fee Structure", href: "#" },
+                { label: "Transport Facility", href: "#" },
+                { label: "Procedure", href: "#" },
+                { label: "Learning Support", href: "#" },
+                { label: "Scholarship", href: "#" },
+                { label: "FAQs", href: "faq.html" },
+                { label: "Enquire Now", href: "#" },
+              ];
+
+              // Column based on user's header structure
+              const linksKindergarten = [
+                { label: "Admissions", href: "index-2.html" },
+                { label: "Fee Structure", href: "#" },
+                { label: "Transport Facility", href: "#" },
+                { label: "Procedure", href: "#" },
+                { label: "Learning Support", href: "#" },
+                { label: "Scholarship", href: "#" },
+                { label: "FAQs", href: "faq.html" },
+                { label: "Enquire Now", href: "#" },
+              ];
+
+              const linksContact = [
+                { label: "Contact", href: "contact.html" },
+                { label: "Enquire Now", href: "#" },
+                { label: "Work With Us", href: "#" },
+              ];
+            </script>
+
+            <!-- Column 1: About Us -->
+            <div id="col-about-us"></div>
+            <script>
+              document.getElementById("col-about-us").innerHTML =
+                renderFooterColumn("About Us", "about.html", linksAboutUs);
+            </script>
+
+            <!-- Column 2: Academics -->
+            <div id="col-academics"></div>
+            <script>
+              document.getElementById("col-academics").innerHTML =
+                renderFooterColumn(
+                  "Academics",
+                  "academics.html",
+                  linksAcademics
+                );
+            </script>
+
+            <!-- Column 3: Student Life -->
+            <div id="col-student-life"></div>
+            <script>
+              document.getElementById("col-student-life").innerHTML =
+                renderFooterColumn(
+                  "Student Life",
+                  "student-life.html",
+                  linksStudentLife
+                );
+            </script>
+
+            <!-- Column 4: Community -->
+            <div id="col-community"></div>
+            <script>
+              document.getElementById("col-community").innerHTML =
+                renderFooterColumn("Community", "#", linksCommunity);
+            </script>
+
+            <!-- Column 5: News & Events -->
+            <div id="col-news"></div>
+            <script>
+              document.getElementById("col-news").innerHTML =
+                renderFooterColumn("News & Events", "#", linksNewsEvents);
+            </script>
+
+            <!-- Column 6: Admissions -->
+            <div id="col-admissions"></div>
+            <script>
+              document.getElementById("col-admissions").innerHTML =
+                renderFooterColumn(
+                  "Admissions",
+                  "index-2.html",
+                  linksAdmissions
+                );
+            </script>
+
+            <!-- Column 7: Kindergarten (New Column) -->
+            <div id="col-kindergarten"></div>
+            <script>
+              document.getElementById("col-kindergarten").innerHTML =
+                renderFooterColumn(
+                  "Kindergarten",
+                  "kindergarten.html",
+                  linksKindergarten
+                );
+            </script>
+
+            <!-- Column 8: Contact Us -->
+            <div id="col-contact"></div>
+            <script>
+              document.getElementById("col-contact").innerHTML =
+                renderFooterColumn("Contact Us", "contact.html", linksContact);
+            </script>
+          </div>
+
+          <!-- 2. SOCIAL MEDIA LINKS -->
+          <div class="social-links">
+            <a href="#">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+              <span>Facebook</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>Instagram</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+              <span>Twitter</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>LinkedIn</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. ACCREDITATION LOGOS STRIP & WHATSAPP ICON (Full width white strip) -->
+        <div class="accreditation-strip">
+          <div class="logo-container">
+            <!-- Logos - Using '#' as the requested source placeholder -->
+            <img src="#" alt="IB Logo" class="accreditation-logo" />
+            <img src="#" alt="COIS Logo" class="accreditation-logo" />
+            <img src="#" alt="CIS Logo" class="accreditation-logo" />
+            <img src="#" alt="NEASC Logo" class="accreditation-logo" />
+            <img src="#" alt="SAGE Logo" class="accreditation-logo" />
+            <img src="#" alt="LEED Logo" class="accreditation-logo" />
+            <img
+              src="#"
+              alt="Great Place To Work Logo"
+              class="accreditation-logo"
+            />
+            <img src="#" alt="ECIS Logo" class="accreditation-logo" />
+
+            <!-- WhatsApp Icon -->
+            <a href="https://wa.me/" target="_blank" class="whatsapp-btn">
+              <i data-lucide="message-square" class="w-6 h-6 text-white"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!--
+    *** END OF FOOTER CONTENT ***
+-->
+
+<!-- JavaScript for Intersection Observer -->
+<script>
+    // Wait until the DOM is fully loaded before running the script
+    document.addEventListener('DOMContentLoaded', () => {
+        // Configuration options for the Intersection Observer
+        const observerOptions = {
+            root: null, // Use the viewport as the root
+            rootMargin: '0px',
+            threshold: 0.1 // Trigger when 10% of the item is visible
+        };
+
+        // Create the Intersection Observer instance
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const card = entry.target;
+                    // Get the delay value from the data-delay attribute, defaulting to 0
+                    const delay = parseInt(card.dataset.delay || 0, 10);
+                    
+                    // Add visibility class after a staggered delay
+                    setTimeout(() => {
+                        card.classList.add('is-visible');
+                    }, delay);
+
+                    // Stop observing once the card has been triggered
+                    observer.unobserve(card);
+                }
+            });
+        }, observerOptions);
+
+        // Target all mpd-card elements in the grid
+        const cards = document.querySelectorAll('.mpd-grid .mpd-card');
+        cards.forEach(card => {
+            // Start observing each card
+            observer.observe(card);
+        });
+    });
+</script>
+
+<!-- Script to initialize Lucide icons -->
+    <script>
+      lucide.createIcons();
+    </script>
+
+    <!--<< All JS Plugins >>-->
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <!--<< Bootstrap Js >>-->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <!--<< Nice Select Js >>-->
+    <script src="assets/js/jquery.nice-select.min.js"></script>
+    <!--<< Odometer Js >>-->
+    <script src="assets/js/odometer.min.js"></script>
+    <!--<< Appear Js >>-->
+    <script src="assets/js/jquery.appear.min.js"></script>
+    <!--<< Swiper Slider Js >>-->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <!--<< MeanMenu Js >>-->
+    <script src="assets/js/jquery.meanmenu.min.js"></script>
+    <!--<< Magnific Popup Js >>-->
+    <script src="assets/js/jquery.magnific-popup.min.js"></script>
+    <!--<< Circle Progress Js >>-->
+    <script src="assets/js/circle-progress.js"></script>
+    <!--<< Wow Animation Js >>-->
+    <script src="assets/js/wow.min.js"></script>
+    <!--<< Main.js >>-->
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
