@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!--<< Header Area >>-->
+  <head>
+    <!-- ========== Meta Tags ========== -->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta
+      name="description"
+      content="Adarsh World School - Best School In Dwarka"
+    />
+    <!-- ======== Page title ============ -->
+    <title>Adarsh World School - Best School In Dwarka</title>
+    <!--<< Favicon >>-->
+    <link rel="shortcut icon" href="assets/img/logo/logo.png" />
+    <!--<< Bootstrap min.css >>-->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <!--<< Font Awesome.css >>-->
+    <link rel="stylesheet" href="assets/css/font-awesome.css" />
+    <!--<< Animate.css >>-->
+    <link rel="stylesheet" href="assets/css/animate.css" />
+    <!--<< Magnific Popup.css >>-->
+    <link rel="stylesheet" href="assets/css/magnific-popup.css" />
+    <!--<< MeanMenu.css >>-->
+    <link rel="stylesheet" href="assets/css/meanmenu.css" />
+    <!--<< Odometer.css >>-->
+    <link rel="stylesheet" href="assets/css/odometer.css" />
+    <!--<< Swiper Bundle.css >>-->
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+    <!--<< Nice Select.css >>-->
+    <link rel="stylesheet" href="assets/css/nice-select.css" />
+    <!--<< Main.css >>-->
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <!--<< Style.css >>-->
+    <link rel="stylesheet" href="style.css" />
+    <!--<< Navbar.css >>-->
+    <link rel="stylesheet" href="assets/css/navbar-footer.css" />
+
+    <style>
+      /* House Cards Styling */
+      .house-card {
+        background: var(--white);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(---box-shadow);
+        transition: all 0.3s ease;
+        height: 100%;
+      }
+
+      .house-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .house-header {
+        padding: 30px;
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .house-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("assets/img/houses/celestial-pattern.png");
+        opacity: 0.1;
+      }
+
+      .house-symbol {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        backdrop-filter: blur(10px);
+      }
+
+      .house-info h3 {
+        margin: 0 0 10px 0;
+        font-size: 1.8rem;
+        font-weight: 700;
+      }
+
+      .house-color {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.5);
+      }
+
+      .house-content {
+        padding: 30px;
+        position: relative;
+      }
+
+      .planet-icon {
+        position: absolute;
+        top: -30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .house-description {
+        color: var(--text);
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 25px;
+        padding-right: 80px;
+      }
+
+      .house-qualities h4 {
+        color: var(--header);
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+      }
+
+      .qualities-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 25px;
+      }
+
+      .quality-tag {
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.3s ease;
+      }
+
+      .quality-tag:hover {
+        transform: translateY(-2px);
+      }
+
+      .house-motto {
+        background: var(--bg2);
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 4px solid;
+        position: relative;
+      }
+
+      .house-motto i {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        font-size: 1.2rem;
+      }
+
+      .house-motto p {
+        margin: 0;
+        font-style: italic;
+        color: var(--header);
+        font-weight: 600;
+        padding-left: 30px;
+      }
+
+      /* Benefit Cards Styling */
+      .benefit-card {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: var(---box-shadow);
+        transition: all 0.3s ease;
+        height: 100%;
+      }
+
+      .benefit-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .benefit-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2rem;
+      }
+
+      .benefit-card h4 {
+        color: var(--header);
+        margin-bottom: 15px;
+        font-size: 1.3rem;
+      }
+
+      .benefit-card p {
+        color: var(--text);
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      /* Activity Cards Styling */
+      .activity-card {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: var(---box-shadow);
+        transition: all 0.3s ease;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .activity-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: inherit;
+      }
+
+      .activity-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .activity-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        color: var(--white);
+        font-size: 2rem;
+      }
+
+      .activity-card h4 {
+        color: var(--header);
+        margin-bottom: 15px;
+        font-size: 1.3rem;
+      }
+
+      .activity-card p {
+        color: var(--text);
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .activity-points {
+        background: var(--bg);
+        padding: 10px;
+        border-radius: 8px;
+        font-weight: 600;
+        color: var(--header);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .house-header {
+          flex-direction: column;
+          text-align: center;
+          gap: 15px;
+        }
+
+        .house-description {
+          padding-right: 0;
+        }
+
+        .planet-icon {
+          position: relative;
+          top: 0;
+          right: 0;
+          margin: -40px auto 20px;
+        }
+
+        .qualities-list {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Back To Top start -->
+    <button id="back-top" class="back-to-top">
+      <i class="fas fa-long-arrow-up"></i>
+    </button>
+
+    <!-- Header Section Start -->
+    <nav class="navbar wow fadeInUp">
+      <div class="logo">
+        <a href="index.html">
+          <img src="assets/img/logo/logo.png" alt="AWS Logo" class="logo-img" />
+        </a>
+      </div>
+
+      <label for="menu-toggle" class="hamburger-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </label>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+
+        <div class="dropdown about-us-link">
+          <a href="about.html">About Us</a>
+          <div class="mega-menu" id="mega-menu-about-us">
+            <div class="mega-col">
+              <div class="mega-title">About Us</div>
+              <ul>
+                <li><a href="introduction.html">Introduction</a></li>
+                <li><a href="principal-desk.html">Principal's Desk</a></li>
+
+                <li>
+                  <a href="school-annual-report.html">School Annual Report</a>
+                </li>
+                <li>
+                  <a href="teacher-training-program.html"
+                    >Teacher Training Program</a
+                  >
+                </li>
+                <li><a href="careers.html">Careers</a></li>
+                <li>
+                  <a href="mandatory-public-disclosure.html"
+                    >Mandatory Public Disclosure</a
+                  >
+                </li>
+
+                <li class="has-submenu">
+                  <a href="infrastructure.html">Infrastructure</a>
+                  <ul class="submenu"></ul>
+                </li>
+                <li>
+                  <a href="affiliations-and-accreditation.html"
+                    >Affiliations & Accreditation</a
+                  >
+                </li>
+                <li><a href="awards-and-honors.html">Awards & Honors</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown academics-link">
+          <a href="academics.html">Academics</a>
+          <div class="mega-menu" id="mega-menu-academics">
+            <div class="mega-col">
+              <div class="mega-title">Academics</div>
+              <ul>
+                <li><a href="school-rules.html">School Rules</a></li>
+
+                <li>
+                  <a href="list-of-books-and-stationery.html"
+                    >List of Books & Stationery</a
+                  >
+                </li>
+                <li>
+                  <a href="assessment-promotion.html">Assessment Promotion</a>
+                </li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="student-council.html">Student Council</a></li>
+                <li><a href="academic-calendar.html">Academic Calendar</a></li>
+                <li class="has-submenu">
+                  <ul class="submenu">
+                    <li><a href="houses.html">Houses</a></li>
+                    <li><a href="clubs.html">Clubs</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown community-link">
+          <a href="community.html">Community</a>
+          <div class="mega-menu" id="mega-menu-community">
+            <div class="mega-col">
+              <div class="mega-title">Community</div>
+              <ul>
+                <li><a href="parents-connect.html">Parents Connect</a></li>
+                <li>
+                  <a href="https://skooleasy.in/site/userlogin">Portal Login</a>
+                </li>
+                <li><a href="alumni.html">Alumni</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown news-events-link">
+          <a href="news-and-events.html">News & Events</a>
+          <div class="mega-menu" id="mega-menu-news-events">
+            <div class="mega-col">
+              <div class="mega-title">News & Events</div>
+              <ul>
+                <li><a href="event.html">Upcoming Events</a></li>
+                <li>
+                  <a href="festival-of-the-year.html">Festival of the Year</a>
+                </li>
+
+                <li><a href="magazine.html">Magazine</a></li>
+                <li><a href="gallery.html">Media Coverage</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown admissions-link">
+          <a href="admissions.html">Admissions</a>
+          <div class="mega-menu" id="mega-menu-admissions">
+            <div class="mega-col">
+              <div class="mega-title">Admissions</div>
+              <ul>
+                <li><a href="fee-structure.html">Fee Structure</a></li>
+                <li>
+                  <a href="transport-facility.html">Transport Facility</a>
+                </li>
+
+                <li><a href="faq.html">FAQs</a></li>
+                <li><a href="apply-now.html">Apply Now</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <a href="primary-school.html">Primary School</a>
+
+        <a href="student-life.html">Student Life</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="nav-buttons">
+        <a href="apply-now.html" class="btn-primary-a">Apply Now</a>
+      </div>
+
+      <div class="mobile-menu">
+        <label for="menu-toggle" class="close-btn">&times;</label>
+        <a href="index.html">Home</a>
+
+        <details class="mobile-dropdown">
+          <summary>About Us</summary>
+          <ul>
+            <li><a href="introduction.html">Introduction</a></li>
+            <details class="mobile-sub-dropdown">
+              <summary>Leadership and Governance</summary>
+              <ul>
+                <li><a href="principal-desk.html">Principal's Desk</a></li>
+
+                <li>
+                  <a href="school-annual-report.html">School Annual Report</a>
+                </li>
+                <li>
+                  <a href="teacher-training-program.html"
+                    >Teacher Training Program</a
+                  >
+                </li>
+                <li><a href="careers.html">Careers</a></li>
+                <li>
+                  <a href="mandatory-public-disclosure.html"
+                    >Mandatory Public Disclosure</a
+                  >
+                </li>
+              </ul>
+            </details>
+
+            <details class="mobile-sub-dropdown">
+              <summary>Infrastructure</summary>
+              <ul></ul>
+            </details>
+            <li>
+              <a href="affiliations-and-accreditation.html"
+                >Affiliations & Accreditation</a
+              >
+            </li>
+            <li><a href="awards-and-honors.html">Awards & Honors</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Academics</summary>
+          <ul>
+            <li><a href="school-rules.html">School Rules</a></li>
+
+            <li>
+              <a href="list-of-books-and-stationery.html"
+                >List of Books & Stationery</a
+              >
+            </li>
+            <li>
+              <a href="assessment-promotion.html">Assessment Promotion</a>
+            </li>
+            <li><a href="results.html">Results</a></li>
+            <li><a href="student-council.html">Student Council</a></li>
+            <li><a href="academic-calendar.html">Academic Calendar</a></li>
+            <details class="mobile-sub-dropdown">
+              <ul>
+                <li><a href="houses.html">Houses</a></li>
+                <li><a href="clubs.html">Clubs</a></li>
+              </ul>
+            </details>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Community</summary>
+          <ul>
+            <li><a href="parents-connect.html">Parents Connect</a></li>
+            <li>
+              <a href="https://skooleasy.in/site/userlogin">Portal Login</a>
+            </li>
+            <li><a href="alumni.html">Alumni</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>News & Events</summary>
+          <ul>
+            <li><a href="event.html">Upcoming Events</a></li>
+            <li>
+              <a href="festival-of-the-year.html">Festival of the Year</a>
+            </li>
+
+            <li><a href="magazine.html">Magazine</a></li>
+            <li><a href="gallery.html">Media Coverage</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Admissions</summary>
+          <ul>
+            <li><a href="fee-structure.html">Fee Structure</a></li>
+            <li><a href="transport-facility.html">Transport Facility</a></li>
+
+            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="apply-now.html">Apply Now</a></li>
+          </ul>
+        </details>
+
+        <a href="primary-school.html">Primary School</a>
+
+        <a href="student-life.html">Student Life</a>
+        <a href="contact.html">Contact</a>
+
+        <div class="mobile-buttons">
+          <a href="apply-now.html" class="btn-primary-a">Apply Now</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb-wrapper Start -->
+
+    <section class="breadcrumb-wrapper shop-page-banner">
+      <div class="shape-1">
+        <img src="assets/img/breadcrumb/shape-1.png" alt="img" />
+      </div>
+      <div class="shape-2">
+        <img src="assets/img/breadcrumb/shape-2.png" alt="img" />
+      </div>
+      <div class="shape-3">
+        <img src="assets/img/breadcrumb/shape-3.png" alt="img" />
+      </div>
+      <div class="dot-shape">
+        <img src="assets/img/breadcrumb/dot-shape.png" alt="img" />
+      </div>
+      <div class="vector-shape">
+        <img src="assets/img/breadcrumb/Vector.png" alt="img" />
+      </div>
+      <div class="container">
+        <div class="row">
+          <div class="page-heading">
+            <h1>House System</h1>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Houses Section Start -->
+    <section
+      class="houses-section section-padding"
+      style="background: var(--bg)"
+    >
+      <div class="container">
+        <div class="section-title text-center mb-5">
+          <h6 class="wow fadeInUp" style="color: var(--theme-blue)">
+            Our Celestial Houses
+          </h6>
+          <h2
+            class="wow fadeInUp"
+            data-wow-delay=".3s"
+            style="color: var(--header)"
+          >
+            Inspired by the Wonders of the Universe
+          </h2>
+          <p
+            class="wow fadeInUp"
+            data-wow-delay=".5s"
+            style="color: var(--text); max-width: 700px; margin: 0 auto"
+          >
+            Each house represents celestial qualities that guide our students in
+            their journey of personal growth, academic excellence, and character
+            development.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Mercury House -->
+          <div class="col-lg-6">
+            <div class="house-card wow fadeInUp" data-wow-delay=".1s">
+              <div
+                class="house-header"
+                style="background: linear-gradient(135deg, #dc2626, #ef4444)"
+              >
+                <div class="house-symbol">
+                  <i class="fas fa-bolt"></i>
+                </div>
+                <div class="house-info">
+                  <h3>Mercury House</h3>
+                  <div class="house-color" style="background: #dc2626"></div>
+                </div>
+              </div>
+              <div class="house-content">
+                <div class="planet-icon">
+                  <i class="fas fa-mercury" style="color: #dc2626"></i>
+                </div>
+                <p class="house-description">
+                  Symbolizing agility and intelligence, Mercury House inspires
+                  quick thinking and effective communication.
+                </p>
+                <div class="house-qualities">
+                  <h4>Core Qualities</h4>
+                  <div class="qualities-list">
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(220, 38, 38, 0.1); color: #dc2626"
+                    >
+                      <i class="fas fa-brain"></i> Intelligence
+                    </span>
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(220, 38, 38, 0.1); color: #dc2626"
+                    >
+                      <i class="fas fa-comments"></i> Communication
+                    </span>
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(220, 38, 38, 0.1); color: #dc2626"
+                    >
+                      <i class="fas fa-tachometer-alt"></i> Agility
+                    </span>
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(220, 38, 38, 0.1); color: #dc2626"
+                    >
+                      <i class="fas fa-lightbulb"></i> Quick Thinking
+                    </span>
+                  </div>
+                </div>
+                <div class="house-motto">
+                  <i class="fas fa-quote-left" style="color: #dc2626"></i>
+                  <p>"Swift in thought, eloquent in expression"</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mars House -->
+          <div class="col-lg-6">
+            <div class="house-card wow fadeInUp" data-wow-delay=".2s">
+              <div
+                class="house-header"
+                style="background: linear-gradient(135deg, #eab308, #facc15)"
+              >
+                <div class="house-symbol">
+                  <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="house-info">
+                  <h3>Mars House</h3>
+                  <div class="house-color" style="background: #eab308"></div>
+                </div>
+              </div>
+              <div class="house-content">
+                <div class="planet-icon">
+                  <i class="fas fa-mars" style="color: #eab308"></i>
+                </div>
+                <p class="house-description">
+                  Representing courage and determination, Mars House encourages
+                  resilience and boldness in facing challenges.
+                </p>
+                <div class="house-qualities">
+                  <h4>Core Qualities</h4>
+                  <div class="qualities-list">
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(234, 179, 8, 0.1); color: #eab308"
+                    >
+                      <i class="fas fa-fist-raised"></i> Courage
+                    </span>
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(234, 179, 8, 0.1); color: #eab308"
+                    >
+                      <i class="fas fa-crosshairs"></i> Determination
+                    </span>
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(234, 179, 8, 0.1); color: #eab308"
+                    >
+                      <i class="fas fa-dumbbell"></i> Resilience
+                    </span>
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(234, 179, 8, 0.1); color: #eab308"
+                    >
+                      <i class="fas fa-fire"></i> Boldness
+                    </span>
+                  </div>
+                </div>
+                <div class="house-motto">
+                  <i class="fas fa-quote-left" style="color: #eab308"></i>
+                  <p>"Courageous in spirit, determined in action"</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Uranus House -->
+          <div class="col-lg-6">
+            <div class="house-card wow fadeInUp" data-wow-delay=".3s">
+              <div
+                class="house-header"
+                style="background: linear-gradient(135deg, #16a34a, #22c55e)"
+              >
+                <div class="house-symbol">
+                  <i class="fas fa-atom"></i>
+                </div>
+                <div class="house-info">
+                  <h3>Uranus House</h3>
+                  <div class="house-color" style="background: #16a34a"></div>
+                </div>
+              </div>
+              <div class="house-content">
+                <div class="planet-icon">
+                  <i class="fas fa-globe-americas" style="color: #16a34a"></i>
+                </div>
+                <p class="house-description">
+                  Embodying innovation and creativity, Uranus House fosters
+                  forward-thinking and originality.
+                </p>
+                <div class="house-qualities">
+                  <h4>Core Qualities</h4>
+                  <div class="qualities-list">
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(22, 163, 74, 0.1); color: #16a34a"
+                    >
+                      <i class="fas fa-rocket"></i> Innovation
+                    </span>
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(22, 163, 74, 0.1); color: #16a34a"
+                    >
+                      <i class="fas fa-palette"></i> Creativity
+                    </span>
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(22, 163, 74, 0.1); color: #16a34a"
+                    >
+                      <i class="fas fa-eye"></i> Vision
+                    </span>
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(22, 163, 74, 0.1); color: #16a34a"
+                    >
+                      <i class="fas fa-lightbulb"></i> Originality
+                    </span>
+                  </div>
+                </div>
+                <div class="house-motto">
+                  <i class="fas fa-quote-left" style="color: #16a34a"></i>
+                  <p>"Innovative in approach, creative in execution"</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Neptune House -->
+          <div class="col-lg-6">
+            <div class="house-card wow fadeInUp" data-wow-delay=".4s">
+              <div
+                class="house-header"
+                style="background: linear-gradient(135deg, #2563eb, #3b82f6)"
+              >
+                <div class="house-symbol">
+                  <i class="fas fa-water"></i>
+                </div>
+                <div class="house-info">
+                  <h3>Neptune House</h3>
+                  <div class="house-color" style="background: #2563eb"></div>
+                </div>
+              </div>
+              <div class="house-content">
+                <div class="planet-icon">
+                  <i class="fas fa-neptune" style="color: #2563eb"></i>
+                </div>
+                <p class="house-description">
+                  Reflecting imagination and empathy, Neptune House nurtures
+                  compassion and artistic expression.
+                </p>
+                <div class="house-qualities">
+                  <h4>Core Qualities</h4>
+                  <div class="qualities-list">
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(37, 99, 235, 0.1); color: #2563eb"
+                    >
+                      <i class="fas fa-cloud"></i> Imagination
+                    </span>
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(37, 99, 235, 0.1); color: #2563eb"
+                    >
+                      <i class="fas fa-heart"></i> Empathy
+                    </span>
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(37, 99, 235, 0.1); color: #2563eb"
+                    >
+                      <i class="fas fa-hands-helping"></i> Compassion
+                    </span>
+                    <span
+                      class="quality-tag"
+                      style="background: rgba(37, 99, 235, 0.1); color: #2563eb"
+                    >
+                      <i class="fas fa-paint-brush"></i> Artistic Expression
+                    </span>
+                  </div>
+                </div>
+                <div class="house-motto">
+                  <i class="fas fa-quote-left" style="color: #2563eb"></i>
+                  <p>"Imaginative in vision, compassionate in action"</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- House System Benefits Section -->
+    <section
+      class="benefits-section section-padding"
+      style="background: var(--white)"
+    >
+      <div class="container">
+        <div class="section-title text-center mb-5">
+          <h6 class="wow fadeInUp" style="color: var(--theme-blue)">
+            Why We Have Houses
+          </h6>
+          <h2
+            class="wow fadeInUp"
+            data-wow-delay=".3s"
+            style="color: var(--header)"
+          >
+            Building Well-Rounded Individuals
+          </h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="benefit-card wow fadeInUp" data-wow-delay=".1s">
+              <div
+                class="benefit-icon"
+                style="background: rgba(37, 99, 235, 0.1)"
+              >
+                <i class="fas fa-users" style="color: #2563eb"></i>
+              </div>
+              <h4>Community Building</h4>
+              <p>
+                Fosters a sense of belonging and creates smaller communities
+                within our larger school family
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="benefit-card wow fadeInUp" data-wow-delay=".2s">
+              <div
+                class="benefit-icon"
+                style="background: rgba(220, 38, 38, 0.1)"
+              >
+                <i class="fas fa-trophy" style="color: #dc2626"></i>
+              </div>
+              <h4>Healthy Competition</h4>
+              <p>
+                Encourages students to excel through inter-house competitions in
+                sports, academics, and arts
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="benefit-card wow fadeInUp" data-wow-delay=".3s">
+              <div
+                class="benefit-icon"
+                style="background: rgba(22, 163, 74, 0.1)"
+              >
+                <i class="fas fa-user-plus" style="color: #16a34a"></i>
+              </div>
+              <h4>Leadership Development</h4>
+              <p>
+                Provides opportunities for students to take on leadership roles
+                as house captains and prefects
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="benefit-card wow fadeInUp" data-wow-delay=".4s">
+              <div
+                class="benefit-icon"
+                style="background: rgba(234, 179, 8, 0.1)"
+              >
+                <i class="fas fa-star" style="color: #eab308"></i>
+              </div>
+              <h4>Character Building</h4>
+              <p>
+                Helps develop values like teamwork, responsibility, and school
+                spirit through collective activities
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inter-House Activities Section -->
+    <section
+      class="activities-section section-padding"
+      style="background: var(--bg2)"
+    >
+      <div class="container">
+        <div class="section-title text-center mb-5">
+          <h6 class="wow fadeInUp" style="color: var(--theme-blue)">
+            House Activities
+          </h6>
+          <h2
+            class="wow fadeInUp"
+            data-wow-delay=".3s"
+            style="color: var(--header)"
+          >
+            Thriving Through Healthy Competition
+          </h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="activity-card wow fadeInUp" data-wow-delay=".1s">
+              <div class="activity-icon" style="background: var(--theme-red)">
+                <i class="fas fa-running"></i>
+              </div>
+              <h4>Sports Competitions</h4>
+              <p>
+                Annual sports day, inter-house matches, and athletic
+                championships that showcase physical excellence
+              </p>
+              <div class="activity-points">
+                <span>🏆 Points Awarded</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="activity-card wow fadeInUp" data-wow-delay=".2s">
+              <div class="activity-icon" style="background: var(--theme-blue)">
+                <i class="fas fa-theater-masks"></i>
+              </div>
+              <h4>Cultural Events</h4>
+              <p>
+                Drama competitions, music festivals, dance performances, and
+                literary contests celebrating artistic talents
+              </p>
+              <div class="activity-points">
+                <span>🎭 Points Awarded</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="activity-card wow fadeInUp" data-wow-delay=".3s">
+              <div class="activity-icon" style="background: var(--theme-green)">
+                <i class="fas fa-brain"></i>
+              </div>
+              <h4>Academic Challenges</h4>
+              <p>
+                Quiz competitions, debate tournaments, science exhibitions, and
+                academic olympiads testing intellectual prowess
+              </p>
+              <div class="activity-points">
+                <span>📚 Points Awarded</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section
+      class="quality-coureses-section section-padding fix houses-cta"
+      style="background: var(--theme-blue)"
+    >
+      <div class="container-fluid">
+        <div class="row g-4">
+          <div class="col-xl-2 col-lg-6">
+            <div class="coureses-image float-bob-x">
+              <img
+                src="assets/img/vector270x481px/8.png"
+                alt="House System"
+                class="wow img-custom-anim-left"
+                data-wow-duration="1.5s"
+                data-wow-delay="0.2s"
+              />
+              <div class="bg-shape">
+                <img src="assets/img/courses/bg-shape.png" alt="img" />
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-7 col-lg-6">
+            <div class="quality-coureses-content text-center">
+              <div class="section-title">
+                <h6 class="text-white wow fadeInUp">Join the Spirit</h6>
+                <h2 class="text-white wow fadeInUp" data-wow-delay=".3s">
+                  Be Part of Our Celestial House System
+                </h2>
+              </div>
+              <p
+                class="mt-3 mt-md-0 wow fadeInUp"
+                data-wow-delay=".3s"
+                style="color: var(--white)"
+              >
+                Through our dynamic house system, Adarsh World School aims to
+                cultivate well-rounded individuals who excel academically,
+                socially, and emotionally. Join your house today and become part
+                of this exciting journey of growth and achievement!
+              </p>
+              <div class="cta-buttons">
+                <a
+                  href="#"
+                  class="theme-btn yellow-btn wow fadeInUp"
+                  data-wow-delay=".5s"
+                >
+                  View House Points
+                </a>
+                <a
+                  href="#"
+                  class="theme-btn outline wow fadeInUp"
+                  data-wow-delay=".7s"
+                  style="border: 2px solid var(--white); color: var(--white)"
+                >
+                  House Activities Calendar
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-lg-6">
+            <div class="coureses-image style-2 float-bob-y">
+              <img
+                src="assets/img/vector270x481px/1.png"
+                alt="House Competition"
+                class="wow img-custom-anim-right"
+                data-wow-duration="1.5s"
+                data-wow-delay="0.4s"
+              />
+              <div class="bg-shape">
+                <img src="assets/img/courses/bg-shape-2.png" alt="img" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee Section Start -->
+    <div class="marquee-section">
+      <div
+        class="mycustom-marque theme-green-bg-1"
+        style="background: var(--theme-green-3)"
+      >
+        <div class="scrolling-wrap">
+          <div class="comm">
+            <div></div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-mercury" style="color: #dc2626"></i> Mercury
+              House - Intelligence & Agility
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-mars" style="color: #eab308"></i> Mars House -
+              Courage & Determination
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-uranus" style="color: #16a34a"></i> Uranus House
+              - Innovation & Creativity
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-neptune" style="color: #2563eb"></i> Neptune
+              House - Imagination & Empathy
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-trophy"></i> Annual House Championship
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-users"></i> Building Community Spirit
+            </div>
+          </div>
+          <div class="comm">
+            <div></div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-mercury" style="color: #dc2626"></i> Mercury
+              House - Intelligence & Agility
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-mars" style="color: #eab308"></i> Mars House -
+              Courage & Determination
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-uranus" style="color: #16a34a"></i> Uranus House
+              - Innovation & Creativity
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-neptune" style="color: #2563eb"></i> Neptune
+              House - Imagination & Empathy
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-trophy"></i> Annual House Championship
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-users"></i> Building Community Spirit
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Section Start -->
+    <footer class="footer-base">
+      <div
+        class="footer-bg-container"
+        style="
+          background-image: url('https://placehold.co/1920x800/6A95B2/6A95B2?text=School+Campus+Placeholder+Image');
+        "
+      >
+        <!-- Overlay for better text readability -->
+        <div class="footer-overlay"></div>
+
+        <div class="footer-content-wrapper">
+          <!-- 1. NAVIGATION COLUMNS -->
+          <div class="footer-grid">
+            <!-- Helper function to generate link columns -->
+            <script>
+              /**
+               * Renders a footer column from an array of link objects.
+               * @param {string} title - The column title.
+               * @param {string} href - The main link URL for the title.
+               * @param {Array<{label: string, href: string}>} links - Array of link objects.
+               */
+              function renderFooterColumn(title, href, links) {
+                return `
+                            <div class="footer-link-group">
+                                <h5 class="column-title">
+                                    <a href="${href}">${title}</a>
+                                </h5>
+                                ${links
+                                  .map(
+                                    (item) =>
+                                      `<a href="${item.href}">${item.label}</a>`
+                                  )
+                                  .join("")}
+                            </div>
+                        `;
+              }
+
+              // --- Define all link data based on the user's provided navigation structure ---
+
+              const linksAboutUs = [
+                { label: "Introduction", href: "introduction.html" },
+                { label: "Infrastructure", href: "infrastructure.html" },
+                {
+                  label: "Affiliations & Accreditation",
+                  href: "affiliation-and-accreditation.html",
+                },
+                { label: "Awards & Honors", href: "awards-and-honors.html" },
+              ];
+
+              const linksAcademics = [
+                { label: "School Rules", href: "school-rules.html" },
+                {
+                  label: "List of Books & Stationery",
+                  href: "list-of-books-and-stationery.html",
+                },
+                {
+                  label: "Assessment Promotion",
+                  href: "assessment-promotion.html",
+                },
+                { label: "Results", href: "results.html" },
+                { label: "Academic Calendar", href: "academic-calendar.html" },
+                { label: "Student Council", href: "student-council.html" },
+              ];
+
+              const linksCommunity = [
+                { label: "Parents Connect", href: "parents-connect.html" },
+                {
+                  label: "Portals",
+                  href: "https://skooleasy.in/site/userlogin",
+                },
+                { label: "Alumni", href: "alumni.html" },
+              ];
+
+              const linksNewsEvents = [
+                { label: "Newsfeed", href: "news.html" },
+                { label: "Upcoming Events", href: "event.html" },
+                {
+                  label: "Festival of the Year",
+                  href: "festival-of-the-year.html",
+                },
+                { label: "Magazine", href: "magazine.html" },
+                { label: "Media Coverage", href: "gallery.html" },
+              ];
+
+              const linksAdmissions = [
+                { label: "Fee Structure", href: "fee-structure.html" },
+                {
+                  label: "Transport Facility",
+                  href: "transport-facility.html",
+                },
+                { label: "FAQs", href: "faq.html" },
+                { label: "Apply Now", href: "apply-now.html" },
+              ];
+
+              // Column based on user's header structure
+              const linksKindergarten = [
+                { label: "Admissions", href: "admissions.html" },
+                { label: "Fee Structure", href: "fee-structure.html" },
+                {
+                  label: "Transport Facility",
+                  href: "transport-facility.html",
+                },
+                { label: "FAQs", href: "faq.html" },
+                { label: "Apply Now", href: "apply-now.html" },
+              ];
+
+              const linksContact = [
+                { label: "Contact", href: "contact.html" },
+                { label: "Apply Now", href: "appy-now.html" },
+                { label: "Work With Us", href: "careers.html" },
+              ];
+            </script>
+
+            <!-- Column 1: About Us -->
+            <div id="col-about-us"></div>
+            <script>
+              document.getElementById("col-about-us").innerHTML =
+                renderFooterColumn("About Us", "about.html", linksAboutUs);
+            </script>
+
+            <!-- Column 2: Academics -->
+            <div id="col-academics"></div>
+            <script>
+              document.getElementById("col-academics").innerHTML =
+                renderFooterColumn(
+                  "Academics",
+                  "academics.html",
+                  linksAcademics
+                );
+            </script>
+
+            <!-- Column 3: Student Life -->
+            <div id="col-student-life"></div>
+            <script>
+              document.getElementById("col-student-life").innerHTML =
+                renderFooterColumn(
+                  "Student Life",
+                  "student-life.html",
+                  linksStudentLife
+                );
+            </script>
+
+            <!-- Column 4: Community -->
+            <div id="col-community"></div>
+            <script>
+              document.getElementById("col-community").innerHTML =
+                renderFooterColumn("Community", "#", linksCommunity);
+            </script>
+
+            <!-- Column 5: News & Events -->
+            <div id="col-news"></div>
+            <script>
+              document.getElementById("col-news").innerHTML =
+                renderFooterColumn("News & Events", "#", linksNewsEvents);
+            </script>
+
+            <!-- Column 6: Admissions -->
+            <div id="col-admissions"></div>
+            <script>
+              document.getElementById("col-admissions").innerHTML =
+                renderFooterColumn(
+                  "Admissions",
+                  "admissions.html",
+                  linksAdmissions
+                );
+            </script>
+
+            <!-- Column 7: Kindergarten (New Column) -->
+            <div id="col-kindergarten"></div>
+            <script>
+              document.getElementById("col-kindergarten").innerHTML =
+                renderFooterColumn(
+                  "Primary School",
+                  "Primary School.html",
+                  linksKindergarten
+                );
+            </script>
+
+            <!-- Column 8: Contact Us -->
+            <div id="col-contact"></div>
+            <script>
+              document.getElementById("col-contact").innerHTML =
+                renderFooterColumn("Contact Us", "contact.html", linksContact);
+            </script>
+          </div>
+
+          <!-- 2. SOCIAL MEDIA LINKS -->
+          <div class="social-links">
+            <a href="#">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+              <span>Facebook</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>Instagram</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+              <span>Twitter</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>LinkedIn</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. ACCREDITATION LOGOS STRIP & WHATSAPP ICON (Full width white strip) -->
+        <div class="accreditation-strip">
+          <div class="logo-container">
+            <!-- Logos - Using '#' as the requested source placeholder -->
+            <img src="#" alt="IB Logo" class="accreditation-logo" />
+            <img src="#" alt="COIS Logo" class="accreditation-logo" />
+            <img src="#" alt="CIS Logo" class="accreditation-logo" />
+            <img src="#" alt="NEASC Logo" class="accreditation-logo" />
+            <img src="#" alt="SAGE Logo" class="accreditation-logo" />
+            <img src="#" alt="LEED Logo" class="accreditation-logo" />
+            <img
+              src="#"
+              alt="Great Place To Work Logo"
+              class="accreditation-logo"
+            />
+            <img src="#" alt="ECIS Logo" class="accreditation-logo" />
+
+            <!-- WhatsApp Icon -->
+            <a href="https://wa.me/" target="_blank" class="whatsapp-btn">
+              <i data-lucide="message-square" class="w-6 h-6 text-white"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!--
+    *** END OF FOOTER CONTENT ***
+-->
+
+    <!-- Script to initialize Lucide icons -->
+    <script>
+      lucide.createIcons();
+    </script>
+
+    <!--<< All JS Plugins >>-->
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <!--<< Bootstrap Js >>-->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <!--<< Nice Select Js >>-->
+    <script src="assets/js/jquery.nice-select.min.js"></script>
+    <!--<< Odometer Js >>-->
+    <script src="assets/js/odometer.min.js"></script>
+    <!--<< Appear Js >>-->
+    <script src="assets/js/jquery.appear.min.js"></script>
+    <!--<< Swiper Slider Js >>-->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <!--<< MeanMenu Js >>-->
+    <script src="assets/js/jquery.meanmenu.min.js"></script>
+    <!--<< Magnific Popup Js >>-->
+    <script src="assets/js/jquery.magnific-popup.min.js"></script>
+    <!--<< Circle Progress Js >>-->
+    <script src="assets/js/circle-progress.js"></script>
+    <!--<< Wow Animation Js >>-->
+    <script src="assets/js/wow.min.js"></script>
+    <!--<< Main.js >>-->
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

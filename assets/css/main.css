@@ -11431,9 +11431,9 @@ p {
   .post-box {
   border-radius: 7px;
   font-size: 14px;
-  color: var(--header);
+  color: var(--white);
   line-height: 1;
-  background-color: var(--white);
+  background-color: var(--theme-purple);
   padding: 8px 12px;
   display: inline-block;
 }

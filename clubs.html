@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!--<< Header Area >>-->
+  <head>
+    <!-- ========== Meta Tags ========== -->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta
+      name="description"
+      content="Adarsh World School - Best School In Dwarka"
+    />
+    <!-- ======== Page title ============ -->
+    <title>Adarsh World School - Best School In Dwarka</title>
+    <!--<< Favicon >>-->
+    <link rel="shortcut icon" href="assets/img/logo/logo.png" />
+    <!--<< Bootstrap min.css >>-->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <!--<< Font Awesome.css >>-->
+    <link rel="stylesheet" href="assets/css/font-awesome.css" />
+    <!--<< Animate.css >>-->
+    <link rel="stylesheet" href="assets/css/animate.css" />
+    <!--<< Magnific Popup.css >>-->
+    <link rel="stylesheet" href="assets/css/magnific-popup.css" />
+    <!--<< MeanMenu.css >>-->
+    <link rel="stylesheet" href="assets/css/meanmenu.css" />
+    <!--<< Odometer.css >>-->
+    <link rel="stylesheet" href="assets/css/odometer.css" />
+    <!--<< Swiper Bundle.css >>-->
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+    <!--<< Nice Select.css >>-->
+    <link rel="stylesheet" href="assets/css/nice-select.css" />
+    <!--<< Main.css >>-->
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <!--<< Style.css >>-->
+    <link rel="stylesheet" href="style.css" />
+    <!--<< Navbar.css >>-->
+    <link rel="stylesheet" href="assets/css/navbar-footer.css" />
+
+    <style>
+      /* Club Cards Styling */
+      .club-card {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: var(---box-shadow);
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .club-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--theme-blue);
+        transition: all 0.3s ease;
+      }
+
+      .club-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .club-card:hover::before {
+        height: 6px;
+      }
+
+      .club-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        color: var(--white);
+        font-size: 2rem;
+        transition: all 0.3s ease;
+      }
+
+      .club-card:hover .club-icon {
+        transform: scale(1.1);
+      }
+
+      .club-card h3 {
+        color: var(--header);
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+      }
+
+      .club-card p {
+        color: var(--text);
+        margin-bottom: 20px;
+        line-height: 1.6;
+        flex-grow: 1;
+      }
+
+      .club-features {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 25px;
+      }
+
+      .club-features span {
+        display: flex;
+        align-items: center;
+        color: var(--text);
+        font-size: 0.9rem;
+      }
+
+      .club-features i {
+        color: var(--theme-green);
+        margin-right: 8px;
+        font-size: 0.8rem;
+      }
+
+      .club-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+      }
+
+      .club-btn {
+        background: var(--theme-blue);
+        color: var(--white);
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 2px solid var(--theme-blue);
+      }
+
+      .club-btn:hover {
+        background: transparent;
+        color: var(--theme-blue);
+      }
+
+      .club-link {
+        color: var(--theme-blue);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .club-link:hover {
+        color: var(--theme-dark-blue);
+        gap: 8px;
+      }
+
+      /* Benefits Section Styling */
+      .benefits-list {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .benefit-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .benefit-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--bg2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1.5rem;
+      }
+
+      .benefit-text h4 {
+        color: var(--header);
+        margin-bottom: 8px;
+        font-size: 1.2rem;
+      }
+
+      .benefit-text p {
+        color: var(--text);
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      .benefits-image {
+        position: relative;
+      }
+
+      .floating-elements {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+      }
+
+      .floating-element {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 1.5rem;
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .element-1 {
+        top: 20%;
+        left: -30px;
+        animation-delay: 0s;
+      }
+
+      .element-2 {
+        top: 50%;
+        right: -30px;
+        animation-delay: 1s;
+      }
+
+      .element-3 {
+        bottom: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        animation-delay: 2s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .club-actions {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .club-btn,
+        .club-link {
+          width: 100%;
+          text-align: center;
+          justify-content: center;
+        }
+
+        .benefit-item {
+          flex-direction: column;
+          text-align: center;
+          gap: 15px;
+        }
+
+        .floating-elements {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Back To Top start -->
+    <button id="back-top" class="back-to-top">
+      <i class="fas fa-long-arrow-up"></i>
+    </button>
+
+    <!-- Header Section Start -->
+    <nav class="navbar wow fadeInUp">
+      <div class="logo">
+        <a href="index.html">
+          <img src="assets/img/logo/logo.png" alt="AWS Logo" class="logo-img" />
+        </a>
+      </div>
+
+      <label for="menu-toggle" class="hamburger-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </label>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+
+        <div class="dropdown about-us-link">
+          <a href="about.html">About Us</a>
+          <div class="mega-menu" id="mega-menu-about-us">
+            <div class="mega-col">
+              <div class="mega-title">About Us</div>
+              <ul>
+                <li><a href="introduction.html">Introduction</a></li>
+                <li><a href="principal-desk.html">Principal's Desk</a></li>
+
+                <li>
+                  <a href="school-annual-report.html">School Annual Report</a>
+                </li>
+                <li>
+                  <a href="teacher-training-program.html"
+                    >Teacher Training Program</a
+                  >
+                </li>
+                <li><a href="careers.html">Careers</a></li>
+                <li>
+                  <a href="mandatory-public-disclosure.html"
+                    >Mandatory Public Disclosure</a
+                  >
+                </li>
+
+                <li class="has-submenu">
+                  <a href="infrastructure.html">Infrastructure</a>
+                  <ul class="submenu"></ul>
+                </li>
+                <li>
+                  <a href="affiliations-and-accreditation.html"
+                    >Affiliations & Accreditation</a
+                  >
+                </li>
+                <li><a href="awards-and-honors.html">Awards & Honors</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown academics-link">
+          <a href="academics.html">Academics</a>
+          <div class="mega-menu" id="mega-menu-academics">
+            <div class="mega-col">
+              <div class="mega-title">Academics</div>
+              <ul>
+                <li><a href="school-rules.html">School Rules</a></li>
+
+                <li>
+                  <a href="list-of-books-and-stationery.html"
+                    >List of Books & Stationery</a
+                  >
+                </li>
+                <li>
+                  <a href="assessment-promotion.html">Assessment Promotion</a>
+                </li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="student-council.html">Student Council</a></li>
+                <li><a href="academic-calendar.html">Academic Calendar</a></li>
+                <li class="has-submenu">
+                  <ul class="submenu">
+                    <li><a href="houses.html">Houses</a></li>
+                    <li><a href="clubs.html">Clubs</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown community-link">
+          <a href="community.html">Community</a>
+          <div class="mega-menu" id="mega-menu-community">
+            <div class="mega-col">
+              <div class="mega-title">Community</div>
+              <ul>
+                <li><a href="parents-connect.html">Parents Connect</a></li>
+                <li>
+                  <a href="https://skooleasy.in/site/userlogin">Portal Login</a>
+                </li>
+                <li><a href="alumni.html">Alumni</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown news-events-link">
+          <a href="news-and-events.html">News & Events</a>
+          <div class="mega-menu" id="mega-menu-news-events">
+            <div class="mega-col">
+              <div class="mega-title">News & Events</div>
+              <ul>
+                <li><a href="event.html">Upcoming Events</a></li>
+                <li>
+                  <a href="festival-of-the-year.html">Festival of the Year</a>
+                </li>
+
+                <li><a href="magazine.html">Magazine</a></li>
+                <li><a href="gallery.html">Media Coverage</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown admissions-link">
+          <a href="admissions.html">Admissions</a>
+          <div class="mega-menu" id="mega-menu-admissions">
+            <div class="mega-col">
+              <div class="mega-title">Admissions</div>
+              <ul>
+                <li><a href="fee-structure.html">Fee Structure</a></li>
+                <li>
+                  <a href="transport-facility.html">Transport Facility</a>
+                </li>
+
+                <li><a href="faq.html">FAQs</a></li>
+                <li><a href="apply-now.html">Apply Now</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <a href="primary-school.html">Primary School</a>
+
+        <a href="student-life.html">Student Life</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="nav-buttons">
+        <a href="apply-now.html" class="btn-primary-a">Apply Now</a>
+      </div>
+
+      <div class="mobile-menu">
+        <label for="menu-toggle" class="close-btn">&times;</label>
+        <a href="index.html">Home</a>
+
+        <details class="mobile-dropdown">
+          <summary>About Us</summary>
+          <ul>
+            <li><a href="introduction.html">Introduction</a></li>
+            <details class="mobile-sub-dropdown">
+              <summary>Leadership and Governance</summary>
+              <ul>
+                <li><a href="principal-desk.html">Principal's Desk</a></li>
+
+                <li>
+                  <a href="school-annual-report.html">School Annual Report</a>
+                </li>
+                <li>
+                  <a href="teacher-training-program.html"
+                    >Teacher Training Program</a
+                  >
+                </li>
+                <li><a href="careers.html">Careers</a></li>
+                <li>
+                  <a href="mandatory-public-disclosure.html"
+                    >Mandatory Public Disclosure</a
+                  >
+                </li>
+              </ul>
+            </details>
+
+            <details class="mobile-sub-dropdown">
+              <summary>Infrastructure</summary>
+              <ul></ul>
+            </details>
+            <li>
+              <a href="affiliations-and-accreditation.html"
+                >Affiliations & Accreditation</a
+              >
+            </li>
+            <li><a href="awards-and-honors.html">Awards & Honors</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Academics</summary>
+          <ul>
+            <li><a href="school-rules.html">School Rules</a></li>
+
+            <li>
+              <a href="list-of-books-and-stationery.html"
+                >List of Books & Stationery</a
+              >
+            </li>
+            <li>
+              <a href="assessment-promotion.html">Assessment Promotion</a>
+            </li>
+            <li><a href="results.html">Results</a></li>
+            <li><a href="student-council.html">Student Council</a></li>
+            <li><a href="academic-calendar.html">Academic Calendar</a></li>
+            <details class="mobile-sub-dropdown">
+              <ul>
+                <li><a href="houses.html">Houses</a></li>
+                <li><a href="clubs.html">Clubs</a></li>
+              </ul>
+            </details>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Community</summary>
+          <ul>
+            <li><a href="parents-connect.html">Parents Connect</a></li>
+            <li>
+              <a href="https://skooleasy.in/site/userlogin">Portal Login</a>
+            </li>
+            <li><a href="alumni.html">Alumni</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>News & Events</summary>
+          <ul>
+            <li><a href="event.html">Upcoming Events</a></li>
+            <li>
+              <a href="festival-of-the-year.html">Festival of the Year</a>
+            </li>
+
+            <li><a href="magazine.html">Magazine</a></li>
+            <li><a href="gallery.html">Media Coverage</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Admissions</summary>
+          <ul>
+            <li><a href="fee-structure.html">Fee Structure</a></li>
+            <li><a href="transport-facility.html">Transport Facility</a></li>
+
+            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="apply-now.html">Apply Now</a></li>
+          </ul>
+        </details>
+
+        <a href="primary-school.html">Primary School</a>
+
+        <a href="student-life.html">Student Life</a>
+        <a href="contact.html">Contact</a>
+
+        <div class="mobile-buttons">
+          <a href="apply-now.html" class="btn-primary-a">Apply Now</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb-wrapper Start -->
+    <!-- Breadcrumb-wrapper Start -->
+    <section class="breadcrumb-wrapper shop-page-banner">
+      <div class="shape-1">
+        <img src="assets/img/breadcrumb/shape-1.png" alt="img" />
+      </div>
+      <div class="shape-2">
+        <img src="assets/img/breadcrumb/shape-2.png" alt="img" />
+      </div>
+      <div class="shape-3">
+        <img src="assets/img/breadcrumb/shape-3.png" alt="img" />
+      </div>
+      <div class="dot-shape">
+        <img src="assets/img/breadcrumb/dot-shape.png" alt="img" />
+      </div>
+      <div class="vector-shape">
+        <img src="assets/img/breadcrumb/Vector.png" alt="img" />
+      </div>
+      <div class="container">
+        <div class="row">
+          <div class="page-heading">
+            <h1>Student Clubs</h1>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clubs Section Start -->
+    <section
+      class="clubs-section section-padding"
+      style="background: var(--bg)"
+    >
+      <div class="container">
+        <div class="section-title text-center mb-5">
+          <h6 class="wow fadeInUp" style="color: var(--theme-blue)">
+            Explore Our Clubs
+          </h6>
+          <h2
+            class="wow fadeInUp"
+            data-wow-delay=".3s"
+            style="color: var(--header)"
+          >
+            Where Passion Meets Purpose
+          </h2>
+          <p
+            class="wow fadeInUp"
+            data-wow-delay=".5s"
+            style="color: var(--text); max-width: 700px; margin: 0 auto"
+          >
+            Each club is designed to foster holistic development and nurture
+            diverse talents, helping students grow beyond academics and become
+            well-rounded individuals.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Literary Club -->
+          <div class="col-lg-4 col-md-6">
+            <div class="club-card wow fadeInUp" data-wow-delay=".1s">
+              <div class="club-icon" style="background: var(--theme-purple)">
+                <i class="fas fa-book-open"></i>
+              </div>
+              <h3>Literary Club</h3>
+              <p>
+                To immerse students in the world of literature, writing,
+                speaking, debates, and more.
+              </p>
+              <div class="club-features">
+                <span><i class="fas fa-check"></i> Creative Writing</span>
+                <span><i class="fas fa-check"></i> Debates & Discussions</span>
+                <span><i class="fas fa-check"></i> Poetry Recitations</span>
+              </div>
+              <div class="club-actions">
+                <a href="#" class="club-btn">Join Now</a>
+                <a href="#" class="club-link"
+                  >Learn More <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Electoral Club -->
+          <div class="col-lg-4 col-md-6">
+            <div class="club-card wow fadeInUp" data-wow-delay=".2s">
+              <div class="club-icon" style="background: var(--theme-blue)">
+                <i class="fas fa-vote-yea"></i>
+              </div>
+              <h3>Electoral Club</h3>
+              <p>
+                To educate students about their electoral rights and
+                responsibilities and to encourage critical thinking about
+                democratic values and civic duties.
+              </p>
+              <div class="club-features">
+                <span><i class="fas fa-check"></i> Civic Awareness</span>
+                <span><i class="fas fa-check"></i> Mock Elections</span>
+                <span><i class="fas fa-check"></i> Democratic Values</span>
+              </div>
+              <div class="club-actions">
+                <a href="#" class="club-btn">Join Now</a>
+                <a href="#" class="club-link"
+                  >Learn More <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Art Club -->
+          <div class="col-lg-4 col-md-6">
+            <div class="club-card wow fadeInUp" data-wow-delay=".3s">
+              <div class="club-icon" style="background: var(--theme-red)">
+                <i class="fas fa-palette"></i>
+              </div>
+              <h3>Art Club</h3>
+              <p>
+                To express creativity and bring new ideas to life. To refine
+                their artistic skills and discover new techniques.
+              </p>
+              <div class="club-features">
+                <span><i class="fas fa-check"></i> Painting & Drawing</span>
+                <span><i class="fas fa-check"></i> Craft Work</span>
+                <span><i class="fas fa-check"></i> Creative Expression</span>
+              </div>
+              <div class="club-actions">
+                <a href="#" class="club-btn">Join Now</a>
+                <a href="#" class="club-link"
+                  >Learn More <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sports Club -->
+          <div class="col-lg-4 col-md-6">
+            <div class="club-card wow fadeInUp" data-wow-delay=".4s">
+              <div class="club-icon" style="background: var(--theme-green)">
+                <i class="fas fa-running"></i>
+              </div>
+              <h3>Sports Club</h3>
+              <p>
+                To encourage regular physical activity and fitness, and to
+                develop teamwork, discipline, and leadership skills.
+              </p>
+              <div class="club-features">
+                <span><i class="fas fa-check"></i> Team Sports</span>
+                <span><i class="fas fa-check"></i> Fitness Training</span>
+                <span><i class="fas fa-check"></i> Leadership Skills</span>
+              </div>
+              <div class="club-actions">
+                <a href="#" class="club-btn">Join Now</a>
+                <a href="#" class="club-link"
+                  >Learn More <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Music & Dance Club -->
+          <div class="col-lg-4 col-md-6">
+            <div class="club-card wow fadeInUp" data-wow-delay=".5s">
+              <div class="club-icon" style="background: var(--theme-yellow)">
+                <i class="fas fa-music"></i>
+              </div>
+              <h3>Music & Dance Club</h3>
+              <p>
+                To showcase talents and learn new rhythms. To foster a welcoming
+                environment for students who want to explore the beauty of
+                music.
+              </p>
+              <div class="club-features">
+                <span><i class="fas fa-check"></i> Vocal & Instrumental</span>
+                <span><i class="fas fa-check"></i> Dance Forms</span>
+                <span><i class="fas fa-check"></i> Performance Arts</span>
+              </div>
+              <div class="club-actions">
+                <a href="#" class="club-btn">Join Now</a>
+                <a href="#" class="club-link"
+                  >Learn More <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills Club -->
+          <div class="col-lg-4 col-md-6">
+            <div class="club-card wow fadeInUp" data-wow-delay=".6s">
+              <div class="club-icon" style="background: var(--theme-blue-2)">
+                <i class="fas fa-laptop-code"></i>
+              </div>
+              <h3>Skills Club</h3>
+              <p>
+                To explore the world of technology by providing hands-on
+                experience in fundamental computer operations, including typing,
+                word processing, and internet navigation.
+              </p>
+              <div class="club-features">
+                <span><i class="fas fa-check"></i> Computer Skills</span>
+                <span><i class="fas fa-check"></i> Digital Literacy</span>
+                <span><i class="fas fa-check"></i> Tech Projects</span>
+              </div>
+              <div class="club-actions">
+                <a href="#" class="club-btn">Join Now</a>
+                <a href="#" class="club-link"
+                  >Learn More <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Youth Club -->
+          <div class="col-lg-4 col-md-6">
+            <div class="club-card wow fadeInUp" data-wow-delay=".7s">
+              <div class="club-icon" style="background: var(--theme-orange)">
+                <i class="fas fa-users"></i>
+              </div>
+              <h3>Youth Club</h3>
+              <p>
+                To enhance leadership and communication skills among students
+                and to promote social awareness and community involvement.
+              </p>
+              <div class="club-features">
+                <span><i class="fas fa-check"></i> Leadership Programs</span>
+                <span><i class="fas fa-check"></i> Community Service</span>
+                <span><i class="fas fa-check"></i> Social Awareness</span>
+              </div>
+              <div class="club-actions">
+                <a href="#" class="club-btn">Join Now</a>
+                <a href="#" class="club-link"
+                  >Learn More <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Eco Club -->
+          <div class="col-lg-4 col-md-6">
+            <div class="club-card wow fadeInUp" data-wow-delay=".8s">
+              <div class="club-icon" style="background: var(--theme-green-2)">
+                <i class="fas fa-leaf"></i>
+              </div>
+              <h3>Eco Club</h3>
+              <p>
+                To explore the wonders of science, environment, and ecology
+                through experiments and discussions.
+              </p>
+              <div class="club-features">
+                <span><i class="fas fa-check"></i> Environmental Projects</span>
+                <span><i class="fas fa-check"></i> Science Experiments</span>
+                <span><i class="fas fa-check"></i> Sustainability</span>
+              </div>
+              <div class="club-actions">
+                <a href="#" class="club-btn">Join Now</a>
+                <a href="#" class="club-link"
+                  >Learn More <i class="fas fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Club Benefits Section -->
+    <section
+      class="benefits-section section-padding"
+      style="background: var(--white)"
+    >
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6">
+            <div class="benefits-content">
+              <div class="section-title text-start mb-4">
+                <h6 class="wow fadeInUp" style="color: var(--theme-blue)">
+                  Why Join Our Clubs?
+                </h6>
+                <h2
+                  class="wow fadeInUp"
+                  data-wow-delay=".3s"
+                  style="color: var(--header)"
+                >
+                  Benefits of Club Participation
+                </h2>
+              </div>
+              <div class="benefits-list">
+                <div class="benefit-item wow fadeInUp" data-wow-delay=".1s">
+                  <div class="benefit-icon">
+                    <i
+                      class="fas fa-brain"
+                      style="color: var(--theme-purple)"
+                    ></i>
+                  </div>
+                  <div class="benefit-text">
+                    <h4>Skill Development</h4>
+                    <p>
+                      Enhance critical thinking, creativity, communication, and
+                      technical skills beyond the academic curriculum.
+                    </p>
+                  </div>
+                </div>
+                <div class="benefit-item wow fadeInUp" data-wow-delay=".2s">
+                  <div class="benefit-icon">
+                    <i
+                      class="fas fa-users"
+                      style="color: var(--theme-blue)"
+                    ></i>
+                  </div>
+                  <div class="benefit-text">
+                    <h4>Teamwork & Leadership</h4>
+                    <p>
+                      Learn to collaborate effectively, take initiative, and
+                      develop strong leadership qualities.
+                    </p>
+                  </div>
+                </div>
+                <div class="benefit-item wow fadeInUp" data-wow-delay=".3s">
+                  <div class="benefit-icon">
+                    <i class="fas fa-heart" style="color: var(--theme-red)"></i>
+                  </div>
+                  <div class="benefit-text">
+                    <h4>Personal Growth</h4>
+                    <p>
+                      Build confidence, discover passions, and develop a
+                      well-rounded personality.
+                    </p>
+                  </div>
+                </div>
+                <div class="benefit-item wow fadeInUp" data-wow-delay=".4s">
+                  <div class="benefit-icon">
+                    <i
+                      class="fas fa-trophy"
+                      style="color: var(--theme-yellow)"
+                    ></i>
+                  </div>
+                  <div class="benefit-text">
+                    <h4>Achievement Opportunities</h4>
+                    <p>
+                      Participate in competitions, exhibitions, and showcase
+                      your talents at various platforms.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="benefits-image wow fadeInRight" data-wow-delay=".5s">
+              <img
+                src="assets/img/aws/mind-sync.JPG"
+                alt="Club Benefits"
+                style="
+                  border-radius: 15px;
+                  box-shadow: var(---box-shadow);
+                  width: 700px;
+                  height: 650px;
+                "
+              />
+              <div class="floating-elements">
+                <div
+                  class="floating-element element-1"
+                  style="background: var(--theme-purple)"
+                >
+                  <i class="fas fa-paint-brush"></i>
+                </div>
+                <div
+                  class="floating-element element-2"
+                  style="background: var(--theme-blue)"
+                >
+                  <i class="fas fa-music"></i>
+                </div>
+                <div
+                  class="floating-element element-3"
+                  style="background: var(--theme-green)"
+                >
+                  <i class="fas fa-running"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee Section Start -->
+    <div class="marquee-section">
+      <div
+        class="mycustom-marque theme-green-bg-1"
+        style="background: var(--theme-green-3)"
+      >
+        <div class="scrolling-wrap">
+          <div class="comm">
+            <div></div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-art"></i> Literary Club
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-vote"></i> Electoral Club
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-palette"></i> Art Club
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-sports"></i> Sports Club
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-music"></i> Music & Dance Club
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-technology"></i> Skills Club
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-leadership"></i> Youth Club
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-environment"></i> Eco Club
+            </div>
+          </div>
+          <div class="comm">
+            <div></div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-art"></i> Literary Club
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-vote"></i> Electoral Club
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-palette"></i> Art Club
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-sports"></i> Sports Club
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-music"></i> Music & Dance Club
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-technology"></i> Skills Club
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-leadership"></i> Youth Club
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="flaticon-environment"></i> Eco Club
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Section Start -->
+    <footer class="footer-base">
+      <div
+        class="footer-bg-container"
+        style="
+          background-image: url('https://placehold.co/1920x800/6A95B2/6A95B2?text=School+Campus+Placeholder+Image');
+        "
+      >
+        <!-- Overlay for better text readability -->
+        <div class="footer-overlay"></div>
+
+        <div class="footer-content-wrapper">
+          <!-- 1. NAVIGATION COLUMNS -->
+          <div class="footer-grid">
+            <!-- Helper function to generate link columns -->
+            <script>
+              /**
+               * Renders a footer column from an array of link objects.
+               * @param {string} title - The column title.
+               * @param {string} href - The main link URL for the title.
+               * @param {Array<{label: string, href: string}>} links - Array of link objects.
+               */
+              function renderFooterColumn(title, href, links) {
+                return `
+                            <div class="footer-link-group">
+                                <h5 class="column-title">
+                                    <a href="${href}">${title}</a>
+                                </h5>
+                                ${links
+                                  .map(
+                                    (item) =>
+                                      `<a href="${item.href}">${item.label}</a>`
+                                  )
+                                  .join("")}
+                            </div>
+                        `;
+              }
+
+              // --- Define all link data based on the user's provided navigation structure ---
+
+              const linksAboutUs = [
+                { label: "Introduction", href: "introduction.html" },
+                { label: "Infrastructure", href: "infrastructure.html" },
+                {
+                  label: "Affiliations & Accreditation",
+                  href: "affiliation-and-accreditation.html",
+                },
+                { label: "Awards & Honors", href: "awards-and-honors.html" },
+              ];
+
+              const linksAcademics = [
+                { label: "School Rules", href: "school-rules.html" },
+                {
+                  label: "List of Books & Stationery",
+                  href: "list-of-books-and-stationery.html",
+                },
+                {
+                  label: "Assessment Promotion",
+                  href: "assessment-promotion.html",
+                },
+                { label: "Results", href: "results.html" },
+                { label: "Academic Calendar", href: "academic-calendar.html" },
+                { label: "Student Council", href: "student-council.html" },
+              ];
+
+              const linksCommunity = [
+                { label: "Parents Connect", href: "parents-connect.html" },
+                {
+                  label: "Portals",
+                  href: "https://skooleasy.in/site/userlogin",
+                },
+                { label: "Alumni", href: "alumni.html" },
+              ];
+
+              const linksNewsEvents = [
+                { label: "Newsfeed", href: "news.html" },
+                { label: "Upcoming Events", href: "event.html" },
+                {
+                  label: "Festival of the Year",
+                  href: "festival-of-the-year.html",
+                },
+                { label: "Magazine", href: "magazine.html" },
+                { label: "Media Coverage", href: "gallery.html" },
+              ];
+
+              const linksAdmissions = [
+                { label: "Fee Structure", href: "fee-structure.html" },
+                {
+                  label: "Transport Facility",
+                  href: "transport-facility.html",
+                },
+                { label: "FAQs", href: "faq.html" },
+                { label: "Apply Now", href: "apply-now.html" },
+              ];
+
+              // Column based on user's header structure
+              const linksKindergarten = [
+                { label: "Admissions", href: "admissions.html" },
+                { label: "Fee Structure", href: "fee-structure.html" },
+                {
+                  label: "Transport Facility",
+                  href: "transport-facility.html",
+                },
+                { label: "FAQs", href: "faq.html" },
+                { label: "Apply Now", href: "apply-now.html" },
+              ];
+
+              const linksContact = [
+                { label: "Contact", href: "contact.html" },
+                { label: "Apply Now", href: "appy-now.html" },
+                { label: "Work With Us", href: "careers.html" },
+              ];
+            </script>
+
+            <!-- Column 1: About Us -->
+            <div id="col-about-us"></div>
+            <script>
+              document.getElementById("col-about-us").innerHTML =
+                renderFooterColumn("About Us", "about.html", linksAboutUs);
+            </script>
+
+            <!-- Column 2: Academics -->
+            <div id="col-academics"></div>
+            <script>
+              document.getElementById("col-academics").innerHTML =
+                renderFooterColumn(
+                  "Academics",
+                  "academics.html",
+                  linksAcademics
+                );
+            </script>
+
+            <!-- Column 3: Student Life -->
+            <div id="col-student-life"></div>
+            <script>
+              document.getElementById("col-student-life").innerHTML =
+                renderFooterColumn(
+                  "Student Life",
+                  "student-life.html",
+                  linksStudentLife
+                );
+            </script>
+
+            <!-- Column 4: Community -->
+            <div id="col-community"></div>
+            <script>
+              document.getElementById("col-community").innerHTML =
+                renderFooterColumn("Community", "#", linksCommunity);
+            </script>
+
+            <!-- Column 5: News & Events -->
+            <div id="col-news"></div>
+            <script>
+              document.getElementById("col-news").innerHTML =
+                renderFooterColumn("News & Events", "#", linksNewsEvents);
+            </script>
+
+            <!-- Column 6: Admissions -->
+            <div id="col-admissions"></div>
+            <script>
+              document.getElementById("col-admissions").innerHTML =
+                renderFooterColumn(
+                  "Admissions",
+                  "admissions.html",
+                  linksAdmissions
+                );
+            </script>
+
+            <!-- Column 7: Kindergarten (New Column) -->
+            <div id="col-kindergarten"></div>
+            <script>
+              document.getElementById("col-kindergarten").innerHTML =
+                renderFooterColumn(
+                  "Primary School",
+                  "Primary School.html",
+                  linksKindergarten
+                );
+            </script>
+
+            <!-- Column 8: Contact Us -->
+            <div id="col-contact"></div>
+            <script>
+              document.getElementById("col-contact").innerHTML =
+                renderFooterColumn("Contact Us", "contact.html", linksContact);
+            </script>
+          </div>
+
+          <!-- 2. SOCIAL MEDIA LINKS -->
+          <div class="social-links">
+            <a href="#">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+              <span>Facebook</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>Instagram</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+              <span>Twitter</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>LinkedIn</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. ACCREDITATION LOGOS STRIP & WHATSAPP ICON (Full width white strip) -->
+        <div class="accreditation-strip">
+          <div class="logo-container">
+            <!-- Logos - Using '#' as the requested source placeholder -->
+            <img src="#" alt="IB Logo" class="accreditation-logo" />
+            <img src="#" alt="COIS Logo" class="accreditation-logo" />
+            <img src="#" alt="CIS Logo" class="accreditation-logo" />
+            <img src="#" alt="NEASC Logo" class="accreditation-logo" />
+            <img src="#" alt="SAGE Logo" class="accreditation-logo" />
+            <img src="#" alt="LEED Logo" class="accreditation-logo" />
+            <img
+              src="#"
+              alt="Great Place To Work Logo"
+              class="accreditation-logo"
+            />
+            <img src="#" alt="ECIS Logo" class="accreditation-logo" />
+
+            <!-- WhatsApp Icon -->
+            <a href="https://wa.me/" target="_blank" class="whatsapp-btn">
+              <i data-lucide="message-square" class="w-6 h-6 text-white"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!--
+    *** END OF FOOTER CONTENT ***
+-->
+
+    <!-- Script to initialize Lucide icons -->
+    <script>
+      lucide.createIcons();
+    </script>
+
+    <!--<< All JS Plugins >>-->
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <!--<< Bootstrap Js >>-->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <!--<< Nice Select Js >>-->
+    <script src="assets/js/jquery.nice-select.min.js"></script>
+    <!--<< Odometer Js >>-->
+    <script src="assets/js/odometer.min.js"></script>
+    <!--<< Appear Js >>-->
+    <script src="assets/js/jquery.appear.min.js"></script>
+    <!--<< Swiper Slider Js >>-->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <!--<< MeanMenu Js >>-->
+    <script src="assets/js/jquery.meanmenu.min.js"></script>
+    <!--<< Magnific Popup Js >>-->
+    <script src="assets/js/jquery.magnific-popup.min.js"></script>
+    <!--<< Circle Progress Js >>-->
+    <script src="assets/js/circle-progress.js"></script>
+    <!--<< Wow Animation Js >>-->
+    <script src="assets/js/wow.min.js"></script>
+    <!--<< Main.js >>-->
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

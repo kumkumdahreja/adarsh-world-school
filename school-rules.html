@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!--<< Header Area >>-->
+  <head>
+    <!-- ========== Meta Tags ========== -->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta
+      name="description"
+      content="Adarsh World School - Best School In Dwarka"
+    />
+    <!-- ======== Page title ============ -->
+    <title>Adarsh World School - Best School In Dwarka</title>
+    <!--<< Favicon >>-->
+    <link rel="shortcut icon" href="assets/img/logo/logo.png" />
+    <!--<< Bootstrap min.css >>-->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <!--<< Font Awesome.css >>-->
+    <link rel="stylesheet" href="assets/css/font-awesome.css" />
+    <!--<< Animate.css >>-->
+    <link rel="stylesheet" href="assets/css/animate.css" />
+    <!--<< Magnific Popup.css >>-->
+    <link rel="stylesheet" href="assets/css/magnific-popup.css" />
+    <!--<< MeanMenu.css >>-->
+    <link rel="stylesheet" href="assets/css/meanmenu.css" />
+    <!--<< Odometer.css >>-->
+    <link rel="stylesheet" href="assets/css/odometer.css" />
+    <!--<< Swiper Bundle.css >>-->
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+    <!--<< Nice Select.css >>-->
+    <link rel="stylesheet" href="assets/css/nice-select.css" />
+    <!--<< Main.css >>-->
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <!--<< Style.css >>-->
+    <link rel="stylesheet" href="style.css" />
+    <!--<< Navbar.css >>-->
+    <link rel="stylesheet" href="assets/css/navbar-footer.css" />
+
+    <style>
+      /* Enhanced School Rules Styling */
+      .rules-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        position: relative;
+      }
+
+      .rules-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.02"><polygon fill="%232c5aa0" points="1000,1000 0,1000 0,0 1000,0"/></svg>');
+        pointer-events: none;
+      }
+
+      .rules-wrapper {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Section Title Enhancement */
+      .section-title h2 {
+        background: linear-gradient(135deg, #2c5aa0 0%, #3a7bd5 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(135deg, #2c5aa0 0%, #3a7bd5 100%);
+        border-radius: 2px;
+      }
+
+      /* Rules Category Cards */
+      .rules-category-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e3e6f0;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        height: 100%;
+      }
+
+      .rules-category-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(135deg, #2c5aa0 0%, #3a7bd5 100%);
+        transition: width 0.3s ease;
+      }
+
+      .rules-category-card:hover::before {
+        width: 8px;
+      }
+
+      .rules-category-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 60px rgba(44, 90, 160, 0.15);
+      }
+
+      .rules-category-card.warning-card {
+        border-left: 5px solid #dc3545;
+      }
+
+      .rules-category-card.warning-card::before {
+        background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+      }
+
+      /* Category Header */
+      .rules-category-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 2px solid #f8f9fa;
+        position: relative;
+      }
+
+      .rules-category-header .icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #2c5aa0 0%, #3a7bd5 100%);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1.5rem;
+        color: white;
+        font-size: 2rem;
+        box-shadow: 0 8px 20px rgba(44, 90, 160, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .rules-category-card:hover .rules-category-header .icon {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: 0 12px 30px rgba(44, 90, 160, 0.4);
+      }
+
+      .warning-card .rules-category-header .icon {
+        background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+      }
+
+      .rules-category-header h4 {
+        color: #2c5aa0;
+        font-weight: 700;
+        font-size: 1.5rem;
+        margin: 0;
+        flex: 1;
+      }
+
+      .warning-card .rules-category-header h4 {
+        color: #dc3545;
+      }
+
+      /* Rules Content */
+      .rules-content {
+        position: relative;
+      }
+
+      .rule-item {
+        display: flex;
+        align-items: flex-start;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        background: #f8f9fa;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .rule-item::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(44, 90, 160, 0.05),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .rule-item:hover::before {
+        left: 100%;
+      }
+
+      .rule-item:hover {
+        background: white;
+        border-color: #2c5aa0;
+        transform: translateX(8px);
+        box-shadow: 0 8px 25px rgba(44, 90, 160, 0.1);
+      }
+
+      .rule-icon {
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1.5rem;
+        color: white;
+        font-size: 1rem;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .rule-item:hover .rule-icon {
+        transform: scale(1.1) rotate(360deg);
+        box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+      }
+
+      .rule-text {
+        flex: 1;
+      }
+
+      .rule-text h5 {
+        color: #2c5aa0;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+        position: relative;
+        display: inline-block;
+      }
+
+      .rule-text h5::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(135deg, #2c5aa0 0%, #3a7bd5 100%);
+        transition: width 0.3s ease;
+      }
+
+      .rule-item:hover .rule-text h5::after {
+        width: 100%;
+      }
+
+      .rule-text p {
+        color: #495057;
+        margin-bottom: 0;
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+
+      .rule-text strong {
+        color: #2c5aa0;
+        font-weight: 700;
+      }
+
+      /* Warning Alert Styling */
+      .alert-warning {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+        border: none;
+        border-radius: 15px;
+        padding: 2rem;
+        border-left: 5px solid #ffc107;
+        box-shadow: 0 8px 25px rgba(255, 193, 7, 0.2);
+      }
+
+      .alert-warning h5 {
+        color: #856404;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+      }
+
+      .alert-warning p {
+        color: #856404;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .consequences h6 {
+        color: #856404;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+      }
+
+      .consequences ul {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 0;
+      }
+
+      .consequences li {
+        padding: 0.5rem 0;
+        padding-left: 2rem;
+        position: relative;
+        color: #856404;
+        font-size: 1rem;
+      }
+
+      .consequences li::before {
+        content: "⚠️";
+        position: absolute;
+        left: 0;
+        font-size: 1.2rem;
+      }
+
+      .consequences strong {
+        color: #dc3545;
+      }
+
+      /* Prohibited Items List */
+      .additional-prohibited h6 {
+        color: #495057;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+      }
+
+      .prohibited-list {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .prohibited-list li {
+        padding: 0.75rem 0;
+        padding-left: 2rem;
+        position: relative;
+        color: #495057;
+        font-weight: 500;
+        border-bottom: 1px solid #f8f9fa;
+        transition: all 0.3s ease;
+      }
+
+      .prohibited-list li:hover {
+        color: #dc3545;
+        transform: translateX(5px);
+      }
+
+      .prohibited-list li::before {
+        content: "❌";
+        position: absolute;
+        left: 0;
+        font-size: 1.1rem;
+      }
+
+      /* Parental Cooperation Section */
+      .cooperation-box {
+        background: linear-gradient(
+          135deg,
+          #ffffff 0%,
+          #f8f9fa 100%
+        ) !important;
+        border-radius: 20px !important;
+        padding: 3rem !important;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e3e6f0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cooperation-box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(135deg, #2c5aa0 0%, #3a7bd5 100%);
+      }
+
+      .cooperation-box h4 {
+        color: #2c5aa0;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+      }
+
+      .cooperation-box > p {
+        color: #495057;
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 2rem;
+      }
+
+      /* Parent Responsibilities */
+      .parent-responsibilities {
+        margin: 2rem 0;
+      }
+
+      .responsibility-item {
+        text-align: center;
+        padding: 2rem 1rem;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e3e6f0;
+        transition: all 0.3s ease;
+        height: 100%;
+      }
+
+      .responsibility-item:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(44, 90, 160, 0.15);
+        border-color: #2c5aa0;
+      }
+
+      .responsibility-item i {
+        font-size: 3rem;
+        color: #2c5aa0;
+        margin-bottom: 1rem;
+        display: block;
+        transition: all 0.3s ease;
+      }
+
+      .responsibility-item:hover i {
+        transform: scale(1.2);
+        color: #3a7bd5;
+      }
+
+      .responsibility-item h6 {
+        color: #2c5aa0;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+      }
+
+      .responsibility-item p {
+        color: #6c757d;
+        margin-bottom: 0;
+        font-size: 0.95rem;
+      }
+
+      /* Contact Info */
+      .contact-info {
+        background: linear-gradient(135deg, #2c5aa0 0%, #3a7bd5 100%);
+        padding: 1.5rem 2rem;
+        border-radius: 15px;
+        color: white;
+        margin-top: 2rem;
+      }
+
+      .contact-info p {
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .contact-info strong {
+        color: #ffd700;
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .rules-category-card {
+        animation: fadeInUp 0.6s ease-out;
+      }
+
+      .rules-category-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .rules-category-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .rules-category-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .rules-category-card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(44, 90, 160, 0.4);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(44, 90, 160, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(44, 90, 160, 0);
+        }
+      }
+
+      .rules-category-header .icon {
+        animation: pulse 2s infinite;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .rules-category-card {
+          padding: 1.5rem;
+        }
+
+        .rules-category-header {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .rules-category-header .icon {
+          margin-right: 0;
+          margin-bottom: 1rem;
+        }
+
+        .rule-item {
+          flex-direction: column;
+          text-align: center;
+          padding: 1rem;
+        }
+
+        .rule-icon {
+          margin-right: 0;
+          margin-bottom: 1rem;
+        }
+
+        .cooperation-box {
+          padding: 2rem 1.5rem !important;
+        }
+
+        .responsibility-item {
+          margin-bottom: 1.5rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .rules-category-header h4 {
+          font-size: 1.3rem;
+        }
+
+        .rule-text h5 {
+          font-size: 1rem;
+        }
+
+        .alert-warning {
+          padding: 1.5rem;
+        }
+
+        .contact-info {
+          padding: 1rem 1.5rem;
+        }
+      }
+
+      /* Custom Scrollbar for Rules Content */
+      .rules-content::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .rules-content::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+      }
+
+      .rules-content::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #2c5aa0 0%, #3a7bd5 100%);
+        border-radius: 10px;
+      }
+
+      .rules-content::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      }
+
+      /* Print Styles */
+      @media print {
+        .rules-category-card {
+          box-shadow: none;
+          border: 2px solid #2c5aa0;
+        }
+
+        .rules-category-card:hover {
+          transform: none;
+        }
+
+        .rule-item:hover {
+          transform: none;
+          background: #f8f9fa;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Back To Top start -->
+    <button id="back-top" class="back-to-top">
+      <i class="fas fa-long-arrow-up"></i>
+    </button>
+
+    <nav class="navbar wow fadeInUp">
+      <div class="logo">
+        <a href="index.html">
+          <img src="assets/img/logo/logo.png" alt="AWS Logo" class="logo-img" />
+        </a>
+      </div>
+
+      <label for="menu-toggle" class="hamburger-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </label>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+
+        <div class="dropdown about-us-link">
+          <a href="about.html">About Us</a>
+          <div class="mega-menu" id="mega-menu-about-us">
+            <div class="mega-col">
+              <div class="mega-title">About Us</div>
+              <ul>
+                <li><a href="introduction.html">Introduction</a></li>
+                <li><a href="principal-desk.html">Principal's Desk</a></li>
+
+                <li>
+                  <a href="school-annual-report.html">School Annual Report</a>
+                </li>
+                <li>
+                  <a href="teacher-training-program.html"
+                    >Teacher Training Program</a
+                  >
+                </li>
+                <li><a href="careers.html">Careers</a></li>
+                <li>
+                  <a href="mandatory-public-disclosure.html"
+                    >Mandatory Public Disclosure</a
+                  >
+                </li>
+
+                <li class="has-submenu">
+                  <a href="infrastructure.html">Infrastructure</a>
+                  <ul class="submenu"></ul>
+                </li>
+                <li>
+                  <a href="affiliations-and-accreditation.html"
+                    >Affiliations & Accreditation</a
+                  >
+                </li>
+                <li><a href="awards-and-honors.html">Awards & Honors</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown academics-link">
+          <a href="academics.html">Academics</a>
+          <div class="mega-menu" id="mega-menu-academics">
+            <div class="mega-col">
+              <div class="mega-title">Academics</div>
+              <ul>
+                <li><a href="school-rules.html">School Rules</a></li>
+
+                <li>
+                  <a href="list-of-books-and-stationery.html"
+                    >List of Books & Stationery</a
+                  >
+                </li>
+                <li>
+                  <a href="assessment-promotion.html">Assessment Promotion</a>
+                </li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="student-council.html">Student Council</a></li>
+                <li><a href="academic-calendar.html">Academic Calendar</a></li>
+                <li class="has-submenu">
+                  <ul class="submenu">
+                    <li><a href="houses.html">Houses</a></li>
+                    <li><a href="clubs.html">Clubs</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown community-link">
+          <a href="community.html">Community</a>
+          <div class="mega-menu" id="mega-menu-community">
+            <div class="mega-col">
+              <div class="mega-title">Community</div>
+              <ul>
+                <li><a href="parents-connect.html">Parents Connect</a></li>
+                <li>
+                  <a href="https://skooleasy.in/site/userlogin">Portal Login</a>
+                </li>
+                <li><a href="alumni.html">Alumni</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown news-events-link">
+          <a href="news-and-events.html">News & Events</a>
+          <div class="mega-menu" id="mega-menu-news-events">
+            <div class="mega-col">
+              <div class="mega-title">News & Events</div>
+              <ul>
+                <li><a href="event.html">Upcoming Events</a></li>
+                <li>
+                  <a href="festival-of-the-year.html">Festival of the Year</a>
+                </li>
+
+                <li><a href="magazine.html">Magazine</a></li>
+                <li><a href="gallery.html">Media Coverage</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown admissions-link">
+          <a href="admissions.html">Admissions</a>
+          <div class="mega-menu" id="mega-menu-admissions">
+            <div class="mega-col">
+              <div class="mega-title">Admissions</div>
+              <ul>
+                <li><a href="fee-structure.html">Fee Structure</a></li>
+                <li>
+                  <a href="transport-facility.html">Transport Facility</a>
+                </li>
+
+                <li><a href="faq.html">FAQs</a></li>
+                <li><a href="apply-now.html">Apply Now</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <a href="primary-school.html">Primary School</a>
+
+        <a href="student-life.html">Student Life</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="nav-buttons">
+        <a href="apply-now.html" class="btn-primary-a">Apply Now</a>
+      </div>
+
+      <div class="mobile-menu">
+        <label for="menu-toggle" class="close-btn">&times;</label>
+        <a href="index.html">Home</a>
+
+        <details class="mobile-dropdown">
+          <summary>About Us</summary>
+          <ul>
+            <li><a href="introduction.html">Introduction</a></li>
+            <details class="mobile-sub-dropdown">
+              <summary>Leadership and Governance</summary>
+              <ul>
+                <li><a href="principal-desk.html">Principal's Desk</a></li>
+
+                <li>
+                  <a href="school-annual-report.html">School Annual Report</a>
+                </li>
+                <li>
+                  <a href="teacher-training-program.html"
+                    >Teacher Training Program</a
+                  >
+                </li>
+                <li><a href="careers.html">Careers</a></li>
+                <li>
+                  <a href="mandatory-public-disclosure.html"
+                    >Mandatory Public Disclosure</a
+                  >
+                </li>
+              </ul>
+            </details>
+
+            <details class="mobile-sub-dropdown">
+              <summary>Infrastructure</summary>
+              <ul></ul>
+            </details>
+            <li>
+              <a href="affiliations-and-accreditation.html"
+                >Affiliations & Accreditation</a
+              >
+            </li>
+            <li><a href="awards-and-honors.html">Awards & Honors</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Academics</summary>
+          <ul>
+            <li><a href="school-rules.html">School Rules</a></li>
+
+            <li>
+              <a href="list-of-books-and-stationery.html"
+                >List of Books & Stationery</a
+              >
+            </li>
+            <li>
+              <a href="assessment-promotion.html">Assessment Promotion</a>
+            </li>
+            <li><a href="results.html">Results</a></li>
+            <li><a href="student-council.html">Student Council</a></li>
+            <li><a href="academic-calendar.html">Academic Calendar</a></li>
+            <details class="mobile-sub-dropdown">
+              <ul>
+                <li><a href="houses.html">Houses</a></li>
+                <li><a href="clubs.html">Clubs</a></li>
+              </ul>
+            </details>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Student Life</summary>
+          <ul>
+            <li><a href="service-learning.html">Service Learning</a></li>
+            <li><a href="student-council.html">Student Council</a></li>
+            <li><a href="founders-day.html">Founder's Day</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Community</summary>
+          <ul>
+            <li><a href="parents-connect.html">Parents Connect</a></li>
+            <li>
+              <a href="https://skooleasy.in/site/userlogin">Portal Login</a>
+            </li>
+            <li><a href="alumni.html">Alumni</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>News & Events</summary>
+          <ul>
+            <li><a href="event.html">Upcoming Events</a></li>
+            <li>
+              <a href="festival-of-the-year.html">Festival of the Year</a>
+            </li>
+
+            <li><a href="magazine.html">Magazine</a></li>
+            <li><a href="gallery.html">Media Coverage</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Admissions</summary>
+          <ul>
+            <li><a href="fee-structure.html">Fee Structure</a></li>
+            <li><a href="transport-facility.html">Transport Facility</a></li>
+
+            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="apply-now.html">Apply Now</a></li>
+          </ul>
+        </details>
+
+        <a href="primary-school.html">Primary School</a>
+
+        <a href="student-life.html">Student Life</a>
+        <a href="contact.html">Contact</a>
+
+        <div class="mobile-buttons">
+          <a href="apply-now.html" class="btn-primary-a">Apply Now</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb-wrapper Start -->
+    <section class="breadcrumb-wrapper">
+      <div class="shape-1">
+        <img src="assets/img/breadcrumb/shape-1.png" alt="img" />
+      </div>
+      <div class="shape-2">
+        <img src="assets/img/breadcrumb/shape-2.png" alt="img" />
+      </div>
+      <div class="shape-3">
+        <img src="assets/img/breadcrumb/shape-3.png" alt="img" />
+      </div>
+      <div class="dot-shape">
+        <img src="assets/img/breadcrumb/dot-shape.png" alt="img" />
+      </div>
+      <div class="vector-shape">
+        <img src="assets/img/breadcrumb/Vector.png" alt="img" />
+      </div>
+      <div class="container">
+        <div class="row">
+          <div class="page-heading">
+            <h1>School Rules & Discipline</h1>
+            <ul class="breadcrumb-items">
+              <li><a href="index.html">Home</a></li>
+              <li class="style-2">School Rules</li>
+            </ul>
+            <br />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules-wrapper Start -->
+    <section class="rules-section section-padding pt-0 fix">
+      <div class="rules-wrapper style-5">
+        <div class="container">
+          <div class="section-title text-center">
+            <h6>Maintaining Excellence Through Discipline</h6>
+            <h2>School Rules & Code of Conduct</h2>
+            <p class="mt-3">
+              At Adarsh World School, we believe that discipline and good
+              conduct are essential for creating a conducive learning
+              environment and developing responsible citizens.
+            </p>
+          </div>
+
+          <div class="row g-4">
+            <!-- Punctuality Section -->
+            <div class="col-lg-6">
+              <div class="rules-category-card">
+                <div class="rules-category-header">
+                  <div class="icon">
+                    <i class="flaticon-clock"></i>
+                  </div>
+                  <h4>Punctuality & Attendance</h4>
+                </div>
+                <div class="rules-content">
+                  <div class="rule-item">
+                    <div class="rule-icon">
+                      <i class="flaticon-checkmark"></i>
+                    </div>
+                    <div class="rule-text">
+                      <h5>School Timings</h5>
+                      <p>
+                        The school gate will be closed promptly at
+                        <strong>8:00 a.m.</strong> every day. Students arriving
+                        late will not be permitted to attend classes.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="rule-item">
+                    <div class="rule-icon">
+                      <i class="flaticon-checkmark"></i>
+                    </div>
+                    <div class="rule-text">
+                      <h5>Attendance Regularity</h5>
+                      <p>
+                        Students must maintain
+                        <strong>75% attendance</strong> to be eligible for
+                        examinations and academic assessments.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="rule-item">
+                    <div class="rule-icon">
+                      <i class="flaticon-checkmark"></i>
+                    </div>
+                    <div class="rule-text">
+                      <h5>Leave Application</h5>
+                      <p>
+                        Students who are late or absent without prior permission
+                        must submit a written explanation, countersigned by
+                        their parents, to their respective class teachers.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Uniform Section -->
+            <div class="col-lg-6">
+              <div class="rules-category-card">
+                <div class="rules-category-header">
+                  <div class="icon">
+                    <i class="flaticon-uniform"></i>
+                  </div>
+                  <h4>School Uniform & Appearance</h4>
+                </div>
+                <div class="rules-content">
+                  <div class="rule-item">
+                    <div class="rule-icon">
+                      <i class="flaticon-checkmark"></i>
+                    </div>
+                    <div class="rule-text">
+                      <h5>Proper Uniform</h5>
+                      <p>
+                        Students are required to wear the school uniform as
+                        specified, ensuring it is neat, clean, and properly
+                        maintained.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="rule-item">
+                    <div class="rule-icon">
+                      <i class="flaticon-checkmark"></i>
+                    </div>
+                    <div class="rule-text">
+                      <h5>Uniform Standards</h5>
+                      <p>
+                        The uniform should be freshly laundered, with clean
+                        socks and well-polished shoes. Wearing school uniform is
+                        compulsory for all students attending school for any
+                        purpose.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="rule-item">
+                    <div class="rule-icon">
+                      <i class="flaticon-checkmark"></i>
+                    </div>
+                    <div class="rule-text">
+                      <h5>Grooming Restrictions</h5>
+                      <p>
+                        Wearing ornaments is not allowed. Girl students are
+                        prohibited from wearing nail polish, henna, makeup, or
+                        adopting fancy hairstyles.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code of Conduct Section -->
+          <div class="row g-4 mt-2">
+            <div class="col-12">
+              <div class="rules-category-card">
+                <div class="rules-category-header">
+                  <div class="icon">
+                    <i class="flaticon-discipline"></i>
+                  </div>
+                  <h4>Code of Conduct & Discipline Guidelines</h4>
+                </div>
+                <div class="rules-content">
+                  <div class="row">
+                    <div class="col-lg-6">
+                      <div class="rule-item">
+                        <div class="rule-icon">
+                          <i class="flaticon-checkmark"></i>
+                        </div>
+                        <div class="rule-text">
+                          <h5>Behavior to and from School</h5>
+                          <p>
+                            Loitering while coming to school or returning home
+                            is strictly discouraged. Students are accountable to
+                            school authorities for their behavior both inside
+                            and outside the school premises.
+                          </p>
+                        </div>
+                      </div>
+                      <div class="rule-item">
+                        <div class="rule-icon">
+                          <i class="flaticon-checkmark"></i>
+                        </div>
+                        <div class="rule-text">
+                          <h5>Respect for Property</h5>
+                          <p>
+                            Any damage caused to the school building, library,
+                            furniture, apparatus, or other property by a student
+                            must be repaired or replaced by the parent/guardian.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="rule-item">
+                        <div class="rule-icon">
+                          <i class="flaticon-checkmark"></i>
+                        </div>
+                        <div class="rule-text">
+                          <h5>Academic Integrity</h5>
+                          <p>
+                            Students must refrain from any form of misbehavior
+                            or misconduct, whether in person or online. Unfair
+                            means during assessments or exams are strictly
+                            forbidden.
+                          </p>
+                        </div>
+                      </div>
+                      <div class="rule-item">
+                        <div class="rule-icon">
+                          <i class="flaticon-checkmark"></i>
+                        </div>
+                        <div class="rule-text">
+                          <h5>General Conduct</h5>
+                          <p>
+                            Students must show respect to teachers, staff, and
+                            fellow students at all times. Use of inappropriate
+                            language or behavior will not be tolerated.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prohibited Items Section -->
+          <div class="row g-4 mt-2">
+            <div class="col-12">
+              <div class="rules-category-card warning-card">
+                <div class="rules-category-header">
+                  <div class="icon">
+                    <i class="flaticon-warning"></i>
+                  </div>
+                  <h4>Prohibited Items & Strict Regulations</h4>
+                </div>
+                <div class="rules-content">
+                  <div class="alert alert-warning" role="alert">
+                    <h5>Electronic Devices Policy</h5>
+                    <p>
+                      <strong
+                        >Mobile phones, cameras, and similar electronic devices
+                        are strictly prohibited.</strong
+                      >
+                    </p>
+                    <div class="consequences mt-3">
+                      <h6>Consequences for Violation:</h6>
+                      <ul>
+                        <li>
+                          <strong>First instance:</strong> The item will be
+                          confiscated, and the student will be suspended for 15
+                          working days.
+                        </li>
+                        <li>
+                          <strong>Second instance:</strong> The student may face
+                          expulsion from the school.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="additional-prohibited mt-4">
+                    <h6>Other Prohibited Items:</h6>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <ul class="prohibited-list">
+                          <li>Sharp objects or weapons</li>
+                          <li>Expensive jewelry or valuables</li>
+                          <li>Electronic games or gadgets</li>
+                        </ul>
+                      </div>
+                      <div class="col-md-6">
+                        <ul class="prohibited-list">
+                          <li>Inappropriate reading material</li>
+                          <li>Any form of tobacco or drugs</li>
+                          <li>Large amounts of cash</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Parental Cooperation Section -->
+          <div class="row mt-5">
+            <div class="col-12">
+              <div
+                class="cooperation-box text-center"
+                style="background: #f8f9fa; padding: 30px; border-radius: 10px"
+              >
+                <h4>Parental Cooperation & Support</h4>
+                <p>
+                  We seek the cooperation of parents/guardians in ensuring that
+                  students adhere to the school rules and maintain discipline.
+                  Regular communication between parents and school authorities
+                  is encouraged to support the holistic development of our
+                  students.
+                </p>
+                <div class="parent-responsibilities mt-4">
+                  <div class="row">
+                    <div class="col-md-4">
+                      <div class="responsibility-item">
+                        <i class="flaticon-parents"></i>
+                        <h6>Monitor Attendance</h6>
+                        <p>Ensure regular and punctual attendance</p>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="responsibility-item">
+                        <i class="flaticon-uniform"></i>
+                        <h6>Check Uniform</h6>
+                        <p>Verify proper uniform daily</p>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="responsibility-item">
+                        <i class="flaticon-behavior"></i>
+                        <h6>Reinforce Values</h6>
+                        <p>Support school discipline at home</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="contact-info mt-4">
+                  <p>For any queries regarding school rules, please contact:</p>
+                  <p>
+                    <strong>Phone:</strong> 011-4501 7923, 011-4501 7924 |
+                    <strong>Email:</strong> adarshworldschool@gmail.com
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee Section Start -->
+    <div class="marquee-section">
+      <div class="mycustom-marque theme-green-bg-1">
+        <div class="scrolling-wrap">
+          <div class="comm">
+            <div></div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Discipline & Excellence
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Punctuality Matters
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Proper Uniform Required
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Respect School Property
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> No Mobile Phones
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Academic Integrity
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Good Conduct Expected
+            </div>
+          </div>
+          <div class="comm">
+            <div></div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Discipline & Excellence
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Punctuality Matters
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Proper Uniform Required
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Respect School Property
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> No Mobile Phones
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Academic Integrity
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Good Conduct Expected
+            </div>
+          </div>
+          <div class="comm">
+            <div></div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Discipline & Excellence
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Punctuality Matters
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Proper Uniform Required
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Respect School Property
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> No Mobile Phones
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Academic Integrity
+            </div>
+            <div class="cmn-textslide text-color-2">
+              <i class="flaticon-mortarboard"></i> Good Conduct Expected
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer Section Start -->
+    <footer class="footer-base">
+      <div
+        class="footer-bg-container"
+        style="
+          background-image: url('https://placehold.co/1920x800/6A95B2/6A95B2?text=School+Campus+Placeholder+Image');
+        "
+      >
+        <!-- Overlay for better text readability -->
+        <div class="footer-overlay"></div>
+
+        <div class="footer-content-wrapper">
+          <!-- 1. NAVIGATION COLUMNS -->
+          <div class="footer-grid">
+            <!-- Helper function to generate link columns -->
+            <script>
+              /**
+               * Renders a footer column from an array of link objects.
+               * @param {string} title - The column title.
+               * @param {string} href - The main link URL for the title.
+               * @param {Array<{label: string, href: string}>} links - Array of link objects.
+               */
+              function renderFooterColumn(title, href, links) {
+                return `
+                            <div class="footer-link-group">
+                                <h5 class="column-title">
+                                    <a href="${href}">${title}</a>
+                                </h5>
+                                ${links
+                                  .map(
+                                    (item) =>
+                                      `<a href="${item.href}">${item.label}</a>`
+                                  )
+                                  .join("")}
+                            </div>
+                        `;
+              }
+
+              // --- Define all link data based on the user's provided navigation structure ---
+
+              const linksAboutUs = [
+                { label: "Introduction", href: "introduction.html" },
+                { label: "Infrastructure", href: "infrastructure.html" },
+                {
+                  label: "Affiliations & Accreditation",
+                  href: "affiliation-and-accreditation.html",
+                },
+                { label: "Awards & Honors", href: "awards-and-honors.html" },
+              ];
+
+              const linksAcademics = [
+                { label: "School Rules", href: "school-rules.html" },
+                {
+                  label: "List of Books & Stationery",
+                  href: "list-of-books-and-stationery.html",
+                },
+                {
+                  label: "Assessment Promotion",
+                  href: "assessment-promotion.html",
+                },
+                { label: "Results", href: "results.html" },
+                { label: "Academic Calendar", href: "academic-calendar.html" },
+                { label: "Student Council", href: "student-council.html" },
+              ];
+
+              const linksCommunity = [
+                { label: "Parents Connect", href: "parents-connect.html" },
+                {
+                  label: "Portals",
+                  href: "https://skooleasy.in/site/userlogin",
+                },
+                { label: "Alumni", href: "alumni.html" },
+              ];
+
+              const linksNewsEvents = [
+                { label: "Newsfeed", href: "news.html" },
+                { label: "Upcoming Events", href: "event.html" },
+                {
+                  label: "Festival of the Year",
+                  href: "festival-of-the-year.html",
+                },
+                { label: "Magazine", href: "magazine.html" },
+                { label: "Media Coverage", href: "gallery.html" },
+              ];
+
+              const linksAdmissions = [
+                { label: "Fee Structure", href: "fee-structure.html" },
+                {
+                  label: "Transport Facility",
+                  href: "transport-facility.html",
+                },
+                { label: "FAQs", href: "faq.html" },
+                { label: "Apply Now", href: "apply-now.html" },
+              ];
+
+              // Column based on user's header structure
+              const linksKindergarten = [
+                { label: "Admissions", href: "admissions.html" },
+                { label: "Fee Structure", href: "fee-structure.html" },
+                {
+                  label: "Transport Facility",
+                  href: "transport-facility.html",
+                },
+                { label: "FAQs", href: "faq.html" },
+                { label: "Apply Now", href: "apply-now.html" },
+              ];
+
+              const linksContact = [
+                { label: "Contact", href: "contact.html" },
+                { label: "Apply Now", href: "appy-now.html" },
+                { label: "Work With Us", href: "careers.html" },
+              ];
+            </script>
+
+            <!-- Column 1: About Us -->
+            <div id="col-about-us"></div>
+            <script>
+              document.getElementById("col-about-us").innerHTML =
+                renderFooterColumn("About Us", "about.html", linksAboutUs);
+            </script>
+
+            <!-- Column 2: Academics -->
+            <div id="col-academics"></div>
+            <script>
+              document.getElementById("col-academics").innerHTML =
+                renderFooterColumn(
+                  "Academics",
+                  "academics.html",
+                  linksAcademics
+                );
+            </script>
+
+            <!-- Column 3: Student Life -->
+            <div id="col-student-life"></div>
+            <script>
+              document.getElementById("col-student-life").innerHTML =
+                renderFooterColumn(
+                  "Student Life",
+                  "student-life.html",
+                  linksStudentLife
+                );
+            </script>
+
+            <!-- Column 4: Community -->
+            <div id="col-community"></div>
+            <script>
+              document.getElementById("col-community").innerHTML =
+                renderFooterColumn("Community", "#", linksCommunity);
+            </script>
+
+            <!-- Column 5: News & Events -->
+            <div id="col-news"></div>
+            <script>
+              document.getElementById("col-news").innerHTML =
+                renderFooterColumn("News & Events", "#", linksNewsEvents);
+            </script>
+
+            <!-- Column 6: Admissions -->
+            <div id="col-admissions"></div>
+            <script>
+              document.getElementById("col-admissions").innerHTML =
+                renderFooterColumn(
+                  "Admissions",
+                  "admissions.html",
+                  linksAdmissions
+                );
+            </script>
+
+            <!-- Column 7: Kindergarten (New Column) -->
+            <div id="col-kindergarten"></div>
+            <script>
+              document.getElementById("col-kindergarten").innerHTML =
+                renderFooterColumn(
+                  "Primary School",
+                  "Primary School.html",
+                  linksKindergarten
+                );
+            </script>
+
+            <!-- Column 8: Contact Us -->
+            <div id="col-contact"></div>
+            <script>
+              document.getElementById("col-contact").innerHTML =
+                renderFooterColumn("Contact Us", "contact.html", linksContact);
+            </script>
+          </div>
+
+          <!-- 2. SOCIAL MEDIA LINKS -->
+          <div class="social-links">
+            <a href="#">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+              <span>Facebook</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>Instagram</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+              <span>Twitter</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>LinkedIn</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. ACCREDITATION LOGOS STRIP & WHATSAPP ICON (Full width white strip) -->
+        <div class="accreditation-strip">
+          <div class="logo-container">
+            <!-- Logos - Using '#' as the requested source placeholder -->
+            <img src="#" alt="IB Logo" class="accreditation-logo" />
+            <img src="#" alt="COIS Logo" class="accreditation-logo" />
+            <img src="#" alt="CIS Logo" class="accreditation-logo" />
+            <img src="#" alt="NEASC Logo" class="accreditation-logo" />
+            <img src="#" alt="SAGE Logo" class="accreditation-logo" />
+            <img src="#" alt="LEED Logo" class="accreditation-logo" />
+            <img
+              src="#"
+              alt="Great Place To Work Logo"
+              class="accreditation-logo"
+            />
+            <img src="#" alt="ECIS Logo" class="accreditation-logo" />
+
+            <!-- WhatsApp Icon -->
+            <a href="https://wa.me/" target="_blank" class="whatsapp-btn">
+              <i data-lucide="message-square" class="w-6 h-6 text-white"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!--
+    *** END OF FOOTER CONTENT ***
+-->
+
+    <!-- Script to initialize Lucide icons -->
+    <script>
+      lucide.createIcons();
+    </script>
+
+    <!--<< All JS Plugins >>-->
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <!--<< Bootstrap Js >>-->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <!--<< Nice Select Js >>-->
+    <script src="assets/js/jquery.nice-select.min.js"></script>
+    <!--<< Odometer Js >>-->
+    <script src="assets/js/odometer.min.js"></script>
+    <!--<< Appear Js >>-->
+    <script src="assets/js/jquery.appear.min.js"></script>
+    <!--<< Swiper Slider Js >>-->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <!--<< MeanMenu Js >>-->
+    <script src="assets/js/jquery.meanmenu.min.js"></script>
+    <!--<< Magnific Popup Js >>-->
+    <script src="assets/js/jquery.magnific-popup.min.js"></script>
+    <!--<< Circle Progress Js >>-->
+    <script src="assets/js/circle-progress.js"></script>
+    <!--<< Wow Animation Js >>-->
+    <script src="assets/js/wow.min.js"></script>
+    <!--<< Main.js >>-->
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

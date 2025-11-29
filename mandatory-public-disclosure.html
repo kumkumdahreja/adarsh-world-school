@@ -1,19 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <!--<< Header Area >>-->
+  <head>
     <!-- ========== Meta Tags ========== -->
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
+
     <meta
       name="description"
       content="Adarsh World School - Best School In Dwarka"
     />
     <!-- ======== Page title ============ -->
-    <title>
-      Adarsh World School - Best School In Dwarka
-    </title>
+    <title>Adarsh World School - Best School In Dwarka</title>
     <!--<< Favicon >>-->
     <link rel="shortcut icon" href="assets/img/logo/logo.png" />
     <!--<< Bootstrap min.css >>-->
@@ -34,126 +33,271 @@
     <link rel="stylesheet" href="assets/css/nice-select.css" />
     <!--<< Main.css >>-->
     <link rel="stylesheet" href="assets/css/main.css" />
+    <!--<< Style.css >>-->
     <link rel="stylesheet" href="style.css" />
     <!--<< Navbar.css >>-->
     <link rel="stylesheet" href="assets/css/navbar-footer.css" />
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Configure Tailwind to use Inter font and enable JIT mode -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        // Mapping Tailwind utility colors to the colors derived from the image
-                        'mpd-primary': '#553cdf', // Deep Indigo/Purple (from --theme-blue-2)
-                        'mpd-accent': '#005bff', // Bright Blue (from --theme-blue)
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
-    <!-- Custom CSS for the Section, using the provided CSS variables -->
     <style>
-        :root {
-            /* User's provided colors */
-            --body-bg: #fff;
-            --black: #000;
-            --white: #fff;
-            --theme-blue: #005bff;
-            --theme-blue-2: #553cdf;
-            --theme-green: #00e2c5;
-            --theme-green-2: #c3f499;
-            --theme-green-3: #102f25;
-            --theme-yellow: #ffd25d;
-            --theme-yellow-2: #f69b17;
-            --theme-yellow-3: #fdc500;
-            --theme-yellow-4: #ffd335;
-            --theme-purple: #8f66ff;
-            --theme-red: #ad0119;
-            --theme-pink: #ee4a62;
-            --theme-orange: #f47900;
-            --header: #031f42;
-            --base: #5c30fd;
-            --text: #5b6d84;
-            --border: #e6efff;
-            --border2: #373737;
-            --ratting: #f8bc26;
-            --bg: #f4f9ff;
-            --bg2: #e6efff;
-            --bg3: #f4f0ff;
-            --bg4: #2f584e;
-            --bg5: #09224b;
-            --bg6: #edf3f5;
-            --bg7: #f8f2ec;
-            --bg8: #f3f1fd;
-            --box-shadow: 0px 4px 25px rgba(0, 0, 0, 0.06);
-        }
+      /* Mandatory Public Disclosure Styles */
+      .mpd-section {
+        position: relative;
+        overflow: hidden;
+      }
 
-        /* Define the entrance animation */
-        @keyframes mpd-slide-up {
-            0% {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+      .mpd-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--theme-blue),
+          transparent
+        );
+      }
 
-        .mpd-section {
-            background-color: var(--bg6); /* Using light background from palette */
-            padding: 4rem 0;
-            margin-top: 50px;
-        }
-        
+      /* Document Cards */
+      .mpd-card {
+        background: var(--white);
+        border-radius: 15px;
+        padding: 30px 25px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--border);
+        transition: all 0.3s ease;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mpd-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+          135deg,
+          var(--theme-blue),
+          var(--theme-purple)
+        );
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+      }
+
+      .mpd-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .mpd-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .card-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--theme-blue),
+          var(--theme-purple)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        color: var(--white);
+        font-size: 1.8rem;
+        transition: transform 0.3s ease;
+      }
+
+      .mpd-card:hover .card-icon {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .card-content h4 {
+        color: var(--header);
+        margin-bottom: 12px;
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+
+      .card-content p {
+        color: var(--text);
+        line-height: 1.6;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .view-btn,
+      .download-btn {
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 1;
+        justify-content: center;
+        min-width: 120px;
+      }
+
+      .view-btn {
+        background: var(--theme-blue);
+        color: var(--white);
+        border: 2px solid var(--theme-blue);
+      }
+
+      .view-btn:hover {
+        background: transparent;
+        color: var(--theme-blue);
+      }
+
+      .download-btn {
+        background: var(--bg2);
+        color: var(--text);
+        border: 2px solid var(--border);
+      }
+
+      .download-btn:hover {
+        background: var(--theme-green);
+        color: var(--white);
+        border-color: var(--theme-green);
+      }
+
+      /* Info Cards */
+      .info-card {
+        background: var(--white);
+        border-radius: 12px;
+        padding: 25px;
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        border-left: 4px solid var(--theme-blue);
+        transition: transform 0.3s ease;
+      }
+
+      .info-card:hover {
+        transform: translateX(5px);
+      }
+
+      .info-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--theme-blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 1.3rem;
+        flex-shrink: 0;
+      }
+
+      .info-content h4 {
+        color: var(--header);
+        margin-bottom: 8px;
+        font-size: 1.2rem;
+      }
+
+      .info-content p {
+        color: var(--text);
+        margin: 0;
+        line-height: 1.6;
+        font-size: 0.9rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
         .mpd-card {
-            /* Transition for hover effects */
-            transition: all 0.3s ease;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-
-            /* Initial state for animation */
-            opacity: 0;
-            transform: translateY(20px);
+          padding: 25px 20px;
         }
 
-        /* Final state when the element is visible */
-        .mpd-card.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-            animation: mpd-slide-up 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        .card-actions {
+          flex-direction: column;
         }
 
-        .mpd-card:hover {
-            transform: translateY(-5px);
-            /* Using shadow based on the primary color and the custom shadow variable */
-            box-shadow: 0 15px 30px rgba(85, 60, 223, 0.2); 
-            border-color: var(--theme-blue); /* Bright blue hover border */
+        .view-btn,
+        .download-btn {
+          flex: none;
+          width: 100%;
         }
-        .mpd-icon {
-            color: var(--theme-blue-2); /* Deep indigo/purple color icon */
+
+        .info-card {
+          flex-direction: column;
+          text-align: center;
+          gap: 15px;
         }
-        .mpd-card:hover .mpd-icon {
-            color: var(--theme-blue); /* Bright blue accent color on hover */
+      }
+
+      @media (max-width: 576px) {
+        .card-icon {
+          width: 60px;
+          height: 60px;
+          font-size: 1.5rem;
         }
-        /* Header text color remains deep indigo/purple */
-        .text-mpd-primary {
-            color: var(--theme-blue-2); 
+
+        .card-content h4 {
+          font-size: 1.2rem;
         }
+
+        .info-card {
+          padding: 20px;
+        }
+      }
+
+      /* Animation Classes */
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+      }
+
+      .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .fade-in-left {
+        opacity: 0;
+        transform: translateX(-30px);
+        transition: all 0.6s ease;
+      }
+
+      .fade-in-left.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .fade-in-right {
+        opacity: 0;
+        transform: translateX(30px);
+        transition: all 0.6s ease;
+      }
+
+      .fade-in-right.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
     </style>
-</head>
-<body>
+  </head>
 
+  <body>
     <!-- Back To Top start -->
     <button id="back-top" class="back-to-top">
       <i class="fas fa-long-arrow-up"></i>
@@ -176,76 +320,70 @@
       <input type="checkbox" id="menu-toggle" class="menu-toggle" />
 
       <div class="nav-links">
-        <a href="index.html" style="color: #000;">Home</a>
+        <a href="index.html" style="color: black">Home</a>
 
         <div class="dropdown about-us-link">
-          <a href="about.html" style="color: #000;">About Us</a>
+          <a href="about.html" style="color: black">About Us</a>
           <div class="mega-menu" id="mega-menu-about-us">
             <div class="mega-col">
-              <div class="mega-title" style="color: #000;">About Us</div>
+              <div class="mega-title">About Us</div>
               <ul>
-                <li><a href="introduction.html" style="color: #000;">Introduction</a></li>
-                <li><a href="principal-desk.html" style="color: #000;">Principal's Desk</a></li>
-                <li><a href="leadership-team.html" style="color: #000;">Leadership team</a></li>
-                <li><a href="school-annual-report.html" style="color: #000;">School Annual Report</a></li>
-                <li><a href="teacher-training-program.html" style="color: #000;">Teacher Training Program</a></li>
-                <li><a href="careers.html" style="color: #000;">Careers</a></li>
-                <li><a href="mandatory-public-disclosure.html" style="color: #000;">Mandatory Public Disclosure</a></li>
+                <li><a href="introduction.html">Introduction</a></li>
+                <li><a href="principal-desk.html">Principal's Desk</a></li>
+
                 <li>
-                  
+                  <a href="school-annual-report.html">School Annual Report</a>
                 </li>
-                <li><a href="faculty.html" style="color: #000;">Faculty</a></li>
+                <li>
+                  <a href="teacher-training-program.html"
+                    >Teacher Training Program</a
+                  >
+                </li>
+                <li><a href="careers.html">Careers</a></li>
+                <li>
+                  <a href="mandatory-public-disclosure.html"
+                    >Mandatory Public Disclosure</a
+                  >
+                </li>
+
                 <li class="has-submenu">
-                  <a href="infrastructure.html" style="color: #000;">Infrastructure</a>
-                  <ul class="submenu">
-                    <li>
-                      
-                    </li>
-                    <li>
-                      
-                    </li>
-                  </ul>
+                  <a href="infrastructure.html">Infrastructure</a>
+                  <ul class="submenu"></ul>
                 </li>
                 <li>
                   <a href="affiliations-and-accreditation.html"
-                    style="color: #000;">Affiliations & Accreditation</a
+                    >Affiliations & Accreditation</a
                   >
                 </li>
-                <li><a href="awards-and-honors.html"style="color: #000;">Awards & Honors</a></li>
-                <li><a href="testimonials.html"style="color: #000;">Testimonials</a></li>
+                <li><a href="awards-and-honors.html">Awards & Honors</a></li>
               </ul>
             </div>
           </div>
         </div>
 
         <div class="dropdown academics-link">
-          <a href="academics.html"style="color: #000;">Academics</a>
+          <a href="academics.html" style="color: black">Academics</a>
           <div class="mega-menu" id="mega-menu-academics">
             <div class="mega-col">
-              <div class="mega-title"style="color: #000;">Academics</div>
+              <div class="mega-title">Academics</div>
               <ul>
-                <li><a href="school-rules.html"style="color: #000;">School Rules</a></li>
-                <li><a href="technology.html"style="color: #000;">Technology</a></li>
-                <li><a href="learning-support.html"style="color: #000;">Learning Support</a></li>
-                <li><a href="library.html"style="color: #000;">Library</a></li>
-                <li><a href="sports.html"style="color: #000;">Sports</a></li>
-                <li><a href="arts.html"style="color: #000;">Arts</a></li>
+                <li><a href="school-rules.html">School Rules</a></li>
+
                 <li>
                   <a href="list-of-books-and-stationery.html"
-                    style="color: #000;">List of Books & Stationery</a
+                    >List of Books & Stationery</a
                   >
                 </li>
                 <li>
-                  <a href="assessment-promotion.html"style="color: #000;">Assessment Promotion</a>
+                  <a href="assessment-promotion.html">Assessment Promotion</a>
                 </li>
-                <li><a href="results.html"style="color: #000;">Results</a></li>
-                <li><a href="academic-calendar.html"style="color: #000;">Academic Calendar</a></li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="student-council.html">Student Council</a></li>
+                <li><a href="academic-calendar.html">Academic Calendar</a></li>
                 <li class="has-submenu">
-                  <b>Beyond Academics</b>
                   <ul class="submenu">
                     <li><a href="houses.html">Houses</a></li>
                     <li><a href="clubs.html">Clubs</a></li>
-                    <li><a href="circular.html">Circular</a></li>
                   </ul>
                 </li>
               </ul>
@@ -253,30 +391,16 @@
           </div>
         </div>
 
-        <div class="dropdown student-life-link">
-          <a href="student-life.html" style="color: #000;">Student Life</a>
-          <div class="mega-menu" id="mega-menu-student-life">
-            <div class="mega-col">
-              <div class="mega-title">Student Life</div>
-              <ul>
-                <li><a href="annual-camps.html">Annual Camps</a></li>
-                <li><a href="service-learning.html">Service Learning</a></li>
-                <li><a href="student-council.html">Student Council</a></li>
-                <li><a href="founders-day.html">Founder's Day</a></li>
-                <li><a href="summer-camp.html">Summer Camp</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
         <div class="dropdown community-link">
-          <a href="community.html" style="color: #000;">Community</a>
+          <a href="community.html" style="color: black">Community</a>
           <div class="mega-menu" id="mega-menu-community">
             <div class="mega-col">
               <div class="mega-title">Community</div>
               <ul>
                 <li><a href="parents-connect.html">Parents Connect</a></li>
-                <li><a href="portals.html">Portals</a></li>
+                <li>
+                  <a href="https://skooleasy.in/site/userlogin">Portal Login</a>
+                </li>
                 <li><a href="alumni.html">Alumni</a></li>
               </ul>
             </div>
@@ -284,12 +408,11 @@
         </div>
 
         <div class="dropdown news-events-link">
-          <a href="news-and-events.html" style="color: #000;">News & Events</a>
+          <a href="news-and-events.html" style="color: black">News & Events</a>
           <div class="mega-menu" id="mega-menu-news-events">
             <div class="mega-col">
               <div class="mega-title">News & Events</div>
               <ul>
-                <li><a href="news.html">Newsfeed</a></li>
                 <li><a href="event.html">Upcoming Events</a></li>
                 <li>
                   <a href="festival-of-the-year.html">Festival of the Year</a>
@@ -297,15 +420,13 @@
 
                 <li><a href="magazine.html">Magazine</a></li>
                 <li><a href="gallery.html">Media Coverage</a></li>
-
-                
               </ul>
             </div>
           </div>
         </div>
 
         <div class="dropdown admissions-link">
-          <a href="admissions.html" style="color: #000;">Admissions</a>
+          <a href="admissions.html" style="color: black">Admissions</a>
           <div class="mega-menu" id="mega-menu-admissions">
             <div class="mega-col">
               <div class="mega-title">Admissions</div>
@@ -314,50 +435,22 @@
                 <li>
                   <a href="transport-facility.html">Transport Facility</a>
                 </li>
-                <li><a href="procedure.html">Procedure</a></li>
-                <li><a href="learning-support.html">Learning Support</a></li>
-                <li><a href="scholarship.html">Scholarship</a></li>
+
                 <li><a href="faq.html">FAQs</a></li>
-                <li><a href="enquire-now.html">Enquire Now</a></li>
+                <li><a href="apply-now.html">Apply Now</a></li>
               </ul>
             </div>
           </div>
         </div>
 
-        <div class="dropdown kindergarten-link">
-          <a href="primary-school.html" style="color: #000;">Primary School</a>
-          <div class="mega-menu" id="mega-menu-kindergarten">
-            <div class="mega-col">
-              <div class="mega-title">Kindergarten</div>
-              <ul>
-                <li><a href="admissions.html">Admissions</a></li>
-                <li>
-                  <a href="fee-structure.html">Fee Structure</a>
-                </li>
-                <li>
-                  <a href="transport-facility.html"
-                    >Transport Facility</a
-                  >
-                </li>
-                <li><a href="procedure.html">Procedure</a></li>
-                <li>
-                  <a href="learning-support.html"
-                    >Learning Support</a
-                  >
-                </li>
-                <li><a href="scholarship-kindergarten.html">Scholarship</a></li>
-                <li><a href="faq.html">FAQs</a></li>
-                <li><a href="enquire-now.html">Enquire Now</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <a href="primary-school.html" style="color: black">Primary School</a>
 
-        <a href="contact.html" style="color: #000;">Contact</a>
+        <a href="student-life.html" style="color: black">Student Life</a>
+        <a href="contact.html" style="color: black">Contact</a>
       </div>
 
       <div class="nav-buttons">
-        <a href="enquire-now.html" class="btn-primary-a">Enquire Now</a>
+        <a href="apply-now.html" class="btn-primary-a">Apply Now</a>
       </div>
 
       <div class="mobile-menu">
@@ -372,25 +465,27 @@
               <summary>Leadership and Governance</summary>
               <ul>
                 <li><a href="principal-desk.html">Principal's Desk</a></li>
-                <li><a href="leadership-team.html">Leadership team</a></li>
-                <li><a href="school-annual-report.html">School Annual Report</a></li>
-                <li><a href="teacher-training-program.html">Teacher Training Program</a></li>
-                <li><a href="careers.html">Careers</a></li>
-                <li><a href="mandatory-public-disclosure.html">Mandatory Public Disclosure</a></li>
+
                 <li>
-                  
+                  <a href="school-annual-report.html">School Annual Report</a>
+                </li>
+                <li>
+                  <a href="teacher-training-program.html"
+                    >Teacher Training Program</a
+                  >
+                </li>
+                <li><a href="careers.html">Careers</a></li>
+                <li>
+                  <a href="mandatory-public-disclosure.html"
+                    >Mandatory Public Disclosure</a
+                  >
                 </li>
               </ul>
             </details>
-            <li><a href="faculty.html">Faculty</a></li>
+
             <details class="mobile-sub-dropdown">
               <summary>Infrastructure</summary>
-              <ul>
-                <li>
-                  
-                </li>
-                
-              </ul>
+              <ul></ul>
             </details>
             <li>
               <a href="affiliations-and-accreditation.html"
@@ -398,7 +493,6 @@
               >
             </li>
             <li><a href="awards-and-honors.html">Awards & Honors</a></li>
-            <li><a href="testimonials.html">Testimonials</a></li>
           </ul>
         </details>
 
@@ -406,11 +500,7 @@
           <summary>Academics</summary>
           <ul>
             <li><a href="school-rules.html">School Rules</a></li>
-            <li><a href="technology.html">Technology</a></li>
-            <li><a href="learning-support.html">Learning Support</a></li>
-            <li><a href="library.html">Library</a></li>
-            <li><a href="sports.html">Sports</a></li>
-            <li><a href="arts.html">Arts</a></li>
+
             <li>
               <a href="list-of-books-and-stationery.html"
                 >List of Books & Stationery</a
@@ -420,27 +510,14 @@
               <a href="assessment-promotion.html">Assessment Promotion</a>
             </li>
             <li><a href="results.html">Results</a></li>
-            <li><a href="#">Academic Calendar</a></li>
+            <li><a href="student-council.html">Student Council</a></li>
+            <li><a href="academic-calendar.html">Academic Calendar</a></li>
             <details class="mobile-sub-dropdown">
-              <summary>Beyond Academics</summary>
               <ul>
                 <li><a href="houses.html">Houses</a></li>
                 <li><a href="clubs.html">Clubs</a></li>
-                <li><a href="circular.html">Circular</a></li>
               </ul>
             </details>
-          </ul>
-        </details>
-
-        <details class="mobile-dropdown">
-          <summary>Student Life</summary>
-          <ul>
-            <li><a href="annual-camps.html">Annual Camps</a></li>
-            <li><a href="service-learning.html">Service Learning</a></li>
-            <li><a href="student-council.html">Student Council</a></li>
-            <li><a href="founders-day.html">Founder's Day</a></li>
-            
-            <li><a href="summer-camp.html">Summer Camp</a></li>
           </ul>
         </details>
 
@@ -448,16 +525,20 @@
           <summary>Community</summary>
           <ul>
             <li><a href="parents-connect.html">Parents Connect</a></li>
-            <li><a href="portals.html">Portals</a></li>
+            <li>
+              <a href="https://skooleasy.in/site/userlogin">Portal Login</a>
+            </li>
             <li><a href="alumni.html">Alumni</a></li>
+          </ul>
         </details>
 
         <details class="mobile-dropdown">
           <summary>News & Events</summary>
           <ul>
-            <li><a href="news.html">Newsfeed</a></li>
             <li><a href="event.html">Upcoming Events</a></li>
-            <li><a href="festival-of-the-year.html">Festival of the Year</a></li>
+            <li>
+              <a href="festival-of-the-year.html">Festival of the Year</a>
+            </li>
 
             <li><a href="magazine.html">Magazine</a></li>
             <li><a href="gallery.html">Media Coverage</a></li>
@@ -469,137 +550,423 @@
           <ul>
             <li><a href="fee-structure.html">Fee Structure</a></li>
             <li><a href="transport-facility.html">Transport Facility</a></li>
-            <li><a href="procedure.html">Procedure</a></li>
-            <li><a href="learning-support.html">Learning Support</a></li>
-            <li><a href="scholarship.html">Scholarship</a></li>
+
             <li><a href="faq.html">FAQs</a></li>
-            <li><a href="enquire-now.html">Enquire Now</a></li>
+            <li><a href="apply-now.html">Apply Now</a></li>
           </ul>
         </details>
 
-        <details class="mobile-dropdown">
-          <summary>Kindergarten</summary>
-          <ul>
-            <li><a href="admissions.html">Admissions</a></li>
-            <li><a href="fee-structure.html">Fee Structure</a></li>
-            <li><a href="transport-facility.html">Transport Facility</a></li>
-            <li><a href="procedure.html">Procedure</a></li>
-            <li><a href="learning-support.html">Learning Support</a></li>
-            <li><a href="scholarship.html">Scholarship</a></li>
-            <li><a href="faq.html">FAQs</a></li>
-            <li><a href="enquire-now.html">Enquire Now</a></li>
-          </ul>
-        </details>
+        <a href="primary-school.html">Primary School</a>
 
+        <a href="student-life.html">Student Life</a>
         <a href="contact.html">Contact</a>
 
         <div class="mobile-buttons">
-          <a href="enquire-now.html" class="btn-primary-a">Enquire Now</a>
+          <a href="apply-now.html" class="btn-primary-a">Apply Now</a>
         </div>
       </div>
     </nav>
 
-<section class="mpd-section">
-    <div class="mpd-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Breadcrumb-wrapper Start -->
+    <!-- Mandatory Public Disclosure Section -->
+    <section
+      class="mpd-section section-padding"
+      style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)"
+    >
+      <div class="container">
         <!-- Header Content -->
-        <header class="mpd-header text-center mb-12">
-            <!-- Text uses the new mpd-primary (deep indigo) -->
-            <h2 class="text-4xl font-extrabold text-mpd-primary mb-4 sm:text-5xl">
-                Mandatory Public Disclosure
-            </h2>
-            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
-                These school-related documents are meticulously curated and regularly updated to provide our students and parents with reliable and up-to-date information.
-            </p>
-        </header>
+        <div class="section-title text-center mb-12">
+          <h6 class="wow fadeInUp" style="color: var(--theme-blue)">
+            Transparency & Compliance
+          </h6>
+          <h2
+            class="wow fadeInUp"
+            data-wow-delay=".3s"
+            style="color: var(--header)"
+          >
+            Mandatory Public Disclosure
+          </h2>
+          <p
+            class="wow fadeInUp"
+            data-wow-delay=".5s"
+            style="color: var(--text); max-width: 800px; margin: 0 auto"
+          >
+            These school-related documents are meticulously curated and
+            regularly updated to provide our students and parents with reliable
+            and up-to-date information about our compliance, certifications, and
+            academic performance.
+          </p>
+        </div>
 
         <!-- Document Grid -->
-        <div class="mpd-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-
-            <!-- Document Data - Added data-delay for staggered animation -->
-            <a href="https://placehold.co/600x400/005bff/white?text=School+Information+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="0">
-                <div class="flex items-center space-x-4">
-                    <i class="fas fa-file-alt text-3xl mpd-icon"></i>
-                    <h5 class="text-xl font-semibold text-gray-800">School Information</h5>
+        <div class="mpd-grid">
+          <div class="row g-4">
+            <!-- School Information -->
+            <div class="col-lg-4 col-md-6">
+              <div class="mpd-card wow fadeInUp" data-wow-delay=".1s">
+                <div class="card-icon">
+                  <i class="fas fa-file-alt"></i>
                 </div>
-            </a>
-
-            <a href="https://placehold.co/600x400/005bff/white?text=Recognition+Certificate+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="100">
-                <div class="flex items-center space-x-4">
-                    <i class="fas fa-award text-3xl mpd-icon"></i>
-                    <h5 class="text-xl font-semibold text-gray-800">Recognition Certificate</h5>
+                <div class="card-content">
+                  <h4>School Information</h4>
+                  <p>
+                    Comprehensive details about our institution, facilities, and
+                    infrastructure
+                  </p>
                 </div>
-            </a>
-
-            <a href="https://placehold.co/600x400/005bff/white?text=Affiliation+Certificate+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="200">
-                <div class="flex items-center space-x-4">
-                    <i class="fas fa-sitemap text-3xl mpd-icon"></i>
-                    <h5 class="text-xl font-semibold text-gray-800">Affiliation Certificate</h5>
+                <div class="card-actions">
+                  <a
+                    href="assets/documents/SchoolInfo-1.pdf"
+                    target="_blank"
+                    class="view-btn"
+                  >
+                    <i class="fas fa-eye"></i> View Document
+                  </a>
+                  <a
+                    href="assets/documents/SchoolInfo-1.pdf"
+                    download
+                    class="download-btn"
+                  >
+                    <i class="fas fa-download"></i> Download
+                  </a>
                 </div>
-            </a>
+              </div>
+            </div>
 
-            <a href="https://placehold.co/600x400/005bff/white?text=Self+Certification+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="300">
-                <div class="flex items-center space-x-4">
-                    <i class="fas fa-check-double text-3xl mpd-icon"></i>
-                    <h5 class="text-xl font-semibold text-gray-800">Self Certification</h5>
+            <!-- Recognition Certificate -->
+            <div class="col-lg-4 col-md-6">
+              <div class="mpd-card wow fadeInUp" data-wow-delay=".2s">
+                <div class="card-icon">
+                  <i class="fas fa-award"></i>
                 </div>
-            </a>
-
-            <a href="https://placehold.co/600x400/005bff/white?text=Health+Certificate+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="400">
-                <div class="flex items-center space-x-4">
-                    <i class="fas fa-heartbeat text-3xl mpd-icon"></i>
-                    <h5 class="text-xl font-semibold text-gray-800">Health Certificate</h5>
+                <div class="card-content">
+                  <h4>Recognition Certificate</h4>
+                  <p>
+                    Official recognition from educational authorities and
+                    governing bodies
+                  </p>
                 </div>
-            </a>
-
-            <a href="https://placehold.co/600x400/005bff/white?text=Structure+Stability+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="500">
-                <div class="flex items-center space-x-4">
-                    <i class="fas fa-building text-3xl mpd-icon"></i>
-                    <h5 class="text-xl font-semibold text-gray-800">Structure Stability Certificate</h5>
+                <div class="card-actions">
+                  <a
+                    href="assets/documents/recognition-certificate.pdf"
+                    target="_blank"
+                    class="view-btn"
+                  >
+                    <i class="fas fa-eye"></i> View Document
+                  </a>
+                  <a
+                    href="assets/documents/recognition-certificate.pdf"
+                    download
+                    class="download-btn"
+                  >
+                    <i class="fas fa-download"></i> Download
+                  </a>
                 </div>
-            </a>
+              </div>
+            </div>
 
-            <a href="https://placehold.co/600x400/005bff/white?text=Fire+Safety+Certificate+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="600">
-                <div class="flex items-center space-x-4">
-                    <i class="fas fa-fire-extinguisher text-3xl mpd-icon"></i>
-                    <h5 class="text-xl font-semibold text-gray-800">Fire Safety Certificate</h5>
+            <!-- Affiliation Certificate -->
+            <div class="col-lg-4 col-md-6">
+              <div class="mpd-card wow fadeInUp" data-wow-delay=".3s">
+                <div class="card-icon">
+                  <i class="fas fa-sitemap"></i>
                 </div>
-            </a>
-
-            <a href="https://placehold.co/600x400/005bff/white?text=Water+Certificate+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="700">
-                <div class="flex items-center space-x-4">
-                    <i class="fas fa-tint text-3xl mpd-icon"></i>
-                    <h5 class="text-xl font-semibold text-gray-800">Water Certificate</h5>
+                <div class="card-content">
+                  <h4>Affiliation Certificate</h4>
+                  <p>CBSE affiliation documents and extension certificates</p>
                 </div>
-            </a>
-
-            <a href="https://placehold.co/600x400/005bff/white?text=Society+Registration+Certificate+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="800">
-                <div class="flex items-center space-x-4">
-                    <i class="fas fa-users text-3xl mpd-icon"></i>
-                    <h5 class="text-xl font-semibold text-gray-800">Society Registration Certificate</h5>
+                <div class="card-actions">
+                  <a
+                    href="assets/documents/affiliation-certificate.pdf"
+                    target="_blank"
+                    class="view-btn"
+                  >
+                    <i class="fas fa-eye"></i> View Document
+                  </a>
+                  <a
+                    href="assets/documents/affiliation-certificate.pdf"
+                    download
+                    class="download-btn"
+                  >
+                    <i class="fas fa-download"></i> Download
+                  </a>
                 </div>
-            </a>
+              </div>
+            </div>
 
-            <a href="https://placehold.co/600x400/005bff/white?text=Lift+Safety+Certificate+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="900">
-                <div class="flex items-center space-x-4">
-                    <i class="fas fa-elevator text-3xl mpd-icon"></i>
-                    <h5 class="text-xl font-semibold text-gray-800">Lift Safety Certificate</h5>
+            <!-- Self Certification -->
+            <div class="col-lg-4 col-md-6">
+              <div class="mpd-card wow fadeInUp" data-wow-delay=".4s">
+                <div class="card-icon">
+                  <i class="fas fa-check-double"></i>
                 </div>
-            </a>
-
-            <a href="https://placehold.co/600x400/005bff/white?text=Last+Three+Year+Result+PDF" target="_blank" class="mpd-card bg-white p-6 shadow-xl rounded-xl border-b-4 border-mpd-primary hover:border-mpd-accent" data-delay="1000">
-                <div class="flex items-center space-x-4">
-                    <i class="fas fa-chart-line text-3xl mpd-icon"></i>
-                    <h5 class="text-xl font-semibold text-gray-800">Last Three Year Result</h5>
+                <div class="card-content">
+                  <h4>Self Certification</h4>
+                  <p>Affiliation extension self-certification documents</p>
                 </div>
-            </a>
+                <div class="card-actions">
+                  <a
+                    href="assets/documents/self-certification-affiliation-extension.pdf"
+                    target="_blank"
+                    class="view-btn"
+                  >
+                    <i class="fas fa-eye"></i> View Document
+                  </a>
+                  <a
+                    href="assets/documents/self-certification-affiliation-extension.pdf"
+                    download
+                    class="download-btn"
+                  >
+                    <i class="fas fa-download"></i> Download
+                  </a>
+                </div>
+              </div>
+            </div>
 
+            <!-- Health Certificate -->
+            <div class="col-lg-4 col-md-6">
+              <div class="mpd-card wow fadeInUp" data-wow-delay=".5s">
+                <div class="card-icon">
+                  <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="card-content">
+                  <h4>Health Certificate</h4>
+                  <p>Health and sanitation compliance certificates</p>
+                </div>
+                <div class="card-actions">
+                  <a
+                    href="assets/documents/health-certificate.pdf"
+                    target="_blank"
+                    class="view-btn"
+                  >
+                    <i class="fas fa-eye"></i> View Document
+                  </a>
+                  <a
+                    href="assets/documents/health-certificate.pdf"
+                    download
+                    class="download-btn"
+                  >
+                    <i class="fas fa-download"></i> Download
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Structure Stability Certificate -->
+            <div class="col-lg-4 col-md-6">
+              <div class="mpd-card wow fadeInUp" data-wow-delay=".6s">
+                <div class="card-icon">
+                  <i class="fas fa-building"></i>
+                </div>
+                <div class="card-content">
+                  <h4>Structure Stability Certificate</h4>
+                  <p>Building structural safety and stability certification</p>
+                </div>
+                <div class="card-actions">
+                  <a
+                    href="assets/documents/building-safety-certificate.pdf"
+                    target="_blank"
+                    class="view-btn"
+                  >
+                    <i class="fas fa-eye"></i> View Document
+                  </a>
+                  <a
+                    href="assets/documents/building-safety-certificate.pdf"
+                    download
+                    class="download-btn"
+                  >
+                    <i class="fas fa-download"></i> Download
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fire Safety Certificate -->
+            <div class="col-lg-4 col-md-6">
+              <div class="mpd-card wow fadeInUp" data-wow-delay=".7s">
+                <div class="card-icon">
+                  <i class="fas fa-fire-extinguisher"></i>
+                </div>
+                <div class="card-content">
+                  <h4>Fire Safety Certificate</h4>
+                  <p>Fire safety compliance and NOC from fire department</p>
+                </div>
+                <div class="card-actions">
+                  <a
+                    href="assets/documents/fire-safety-certificate.pdf"
+                    target="_blank"
+                    class="view-btn"
+                  >
+                    <i class="fas fa-eye"></i> View Document
+                  </a>
+                  <a
+                    href="assets/documents/fire-safety-certificate.pdf"
+                    download
+                    class="download-btn"
+                  >
+                    <i class="fas fa-download"></i> Download
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Water Certificate -->
+            <div class="col-lg-4 col-md-6">
+              <div class="mpd-card wow fadeInUp" data-wow-delay=".8s">
+                <div class="card-icon">
+                  <i class="fas fa-tint"></i>
+                </div>
+                <div class="card-content">
+                  <h4>Water Certificate</h4>
+                  <p>Water quality and safety test reports</p>
+                </div>
+                <div class="card-actions">
+                  <a
+                    href="assets/documents/water-safety-certificate.pdf"
+                    target="_blank"
+                    class="view-btn"
+                  >
+                    <i class="fas fa-eye"></i> View Document
+                  </a>
+                  <a
+                    href="assets/documents/water-safety-certificate.pdf"
+                    download
+                    class="download-btn"
+                  >
+                    <i class="fas fa-download"></i> Download
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Society Registration Certificate -->
+            <div class="col-lg-4 col-md-6">
+              <div class="mpd-card wow fadeInUp" data-wow-delay=".9s">
+                <div class="card-icon">
+                  <i class="fas fa-users"></i>
+                </div>
+                <div class="card-content">
+                  <h4>Society Registration Certificate</h4>
+                  <p>Trust/society registration documents</p>
+                </div>
+                <div class="card-actions">
+                  <a
+                    href="assets/documents/society-registration-certificate.pdf"
+                    target="_blank"
+                    class="view-btn"
+                  >
+                    <i class="fas fa-eye"></i> View Document
+                  </a>
+                  <a
+                    href="assets/documents/society-registration-certificate.pdf"
+                    download
+                    class="download-btn"
+                  >
+                    <i class="fas fa-download"></i> Download
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lift Safety Certificate -->
+            <div class="col-lg-4 col-md-6">
+              <div class="mpd-card wow fadeInUp" data-wow-delay="1s">
+                <div class="card-icon">
+                  <i class="fas fa-elevator"></i>
+                </div>
+                <div class="card-content">
+                  <h4>Lift Safety Certificate</h4>
+                  <p>Lift installation and safety compliance certificates</p>
+                </div>
+                <div class="card-actions">
+                  <a
+                    href="assets/documents/lift-certificate.jpeg"
+                    target="_blank"
+                    class="view-btn"
+                  >
+                    <i class="fas fa-eye"></i> View Document
+                  </a>
+                  <a
+                    href="assets/documents/lift-certificate.jpeg"
+                    download
+                    class="download-btn"
+                  >
+                    <i class="fas fa-download"></i> Download
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Last Three Year Result -->
+            <div class="col-lg-4 col-md-6">
+              <div class="mpd-card wow fadeInUp" data-wow-delay="1.1s">
+                <div class="card-icon">
+                  <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="card-content">
+                  <h4>Academic Results</h4>
+                  <p>Last three years' CBSE board examination results</p>
+                </div>
+                <div class="card-actions">
+                  <a
+                    href="assets/documents/LastThreeYearResult.pdf"
+                    target="_blank"
+                    class="view-btn"
+                  >
+                    <i class="fas fa-eye"></i> View Document
+                  </a>
+                  <a
+                    href="assets/documents/LastThreeYearResult.pdf"
+                    download
+                    class="download-btn"
+                  >
+                    <i class="fas fa-download"></i> Download
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-    </div>
-</section>
 
+        <!-- Additional Info Section -->
+        <div class="mpd-info-section mt-8">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="info-card wow fadeInLeft">
+                <div class="info-icon">
+                  <i class="fas fa-sync-alt"></i>
+                </div>
+                <div class="info-content">
+                  <h4>Regular Updates</h4>
+                  <p>
+                    All documents are regularly updated to ensure compliance
+                    with the latest regulations and maintain transparency with
+                    our stakeholders.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="info-card wow fadeInRight">
+                <div class="info-icon">
+                  <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="info-content">
+                  <h4>Legal Compliance</h4>
+                  <p>
+                    We strictly adhere to all regulatory requirements and
+                    maintain all necessary certifications as mandated by
+                    educational authorities.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-
-  <!-- Footer Section Start -->
+    <!-- Footer Section Start -->
     <footer class="footer-base">
       <div
         class="footer-bg-container"
@@ -640,81 +1007,76 @@
               // --- Define all link data based on the user's provided navigation structure ---
 
               const linksAboutUs = [
-                { label: "Introduction", href: "#" },
-                { label: "Leadership and Governance", href: "#" },
-                { label: "Faculty", href: "#" },
-                { label: "Infrastructure", href: "#" },
-                { label: "Affiliations & Accreditation", href: "#" },
-                { label: "Awards & Honors", href: "#" },
-                { label: "Testimonials", href: "#" },
+                { label: "Introduction", href: "introduction.html" },
+                { label: "Infrastructure", href: "infrastructure.html" },
+                {
+                  label: "Affiliations & Accreditation",
+                  href: "affiliation-and-accreditation.html",
+                },
+                { label: "Awards & Honors", href: "awards-and-honors.html" },
               ];
 
               const linksAcademics = [
-                { label: "School Rules", href: "#" },
-                { label: "Technology", href: "#" },
-                { label: "Learning Support", href: "#" },
-                { label: "Library", href: "#" },
-                { label: "Sports", href: "#" },
-                { label: "Arts", href: "#" },
-                { label: "List of Books & Stationery", href: "#" },
-                { label: "Assessment Promotion", href: "#" },
-                { label: "Results", href: "#" },
-                { label: "Academic Calendar", href: "#" },
-                { label: "Beyond Academics", href: "#" },
-              ];
-
-              const linksStudentLife = [
-                { label: "Annual Camps", href: "#" },
-                { label: "Service Learning", href: "#" },
-                { label: "Student Council", href: "#" },
-                { label: "Founder's Day", href: "#" },
-                { label: "International Expeditions", href: "#" },
-                { label: "Calendar", href: "#" },
-                { label: "Summer Camp", href: "#" },
+                { label: "School Rules", href: "school-rules.html" },
+                {
+                  label: "List of Books & Stationery",
+                  href: "list-of-books-and-stationery.html",
+                },
+                {
+                  label: "Assessment Promotion",
+                  href: "assessment-promotion.html",
+                },
+                { label: "Results", href: "results.html" },
+                { label: "Academic Calendar", href: "academic-calendar.html" },
+                { label: "Student Council", href: "student-council.html" },
               ];
 
               const linksCommunity = [
-                { label: "Parents Connect", href: "#" },
-                { label: "Portals", href: "#" },
-                { label: "Alumni", href: "#" },
-                { label: "AWS Prodigies", href: "#" },
-                { label: "Merchandise", href: "#" },
+                { label: "Parents Connect", href: "parents-connect.html" },
+                {
+                  label: "Portals",
+                  href: "https://skooleasy.in/site/userlogin",
+                },
+                { label: "Alumni", href: "alumni.html" },
               ];
 
               const linksNewsEvents = [
                 { label: "Newsfeed", href: "news.html" },
                 { label: "Upcoming Events", href: "event.html" },
-                { label: "Festival of the Year", href: "#" },
-                { label: "Magazine", href: "#" },
+                {
+                  label: "Festival of the Year",
+                  href: "festival-of-the-year.html",
+                },
+                { label: "Magazine", href: "magazine.html" },
                 { label: "Media Coverage", href: "gallery.html" },
               ];
 
               const linksAdmissions = [
-                { label: "Fee Structure", href: "#" },
-                { label: "Transport Facility", href: "#" },
-                { label: "Procedure", href: "#" },
-                { label: "Learning Support", href: "#" },
-                { label: "Scholarship", href: "#" },
+                { label: "Fee Structure", href: "fee-structure.html" },
+                {
+                  label: "Transport Facility",
+                  href: "transport-facility.html",
+                },
                 { label: "FAQs", href: "faq.html" },
-                { label: "Enquire Now", href: "#" },
+                { label: "Apply Now", href: "apply-now.html" },
               ];
 
               // Column based on user's header structure
               const linksKindergarten = [
-                { label: "Admissions", href: "index-2.html" },
-                { label: "Fee Structure", href: "#" },
-                { label: "Transport Facility", href: "#" },
-                { label: "Procedure", href: "#" },
-                { label: "Learning Support", href: "#" },
-                { label: "Scholarship", href: "#" },
+                { label: "Admissions", href: "admissions.html" },
+                { label: "Fee Structure", href: "fee-structure.html" },
+                {
+                  label: "Transport Facility",
+                  href: "transport-facility.html",
+                },
                 { label: "FAQs", href: "faq.html" },
-                { label: "Enquire Now", href: "#" },
+                { label: "Apply Now", href: "apply-now.html" },
               ];
 
               const linksContact = [
                 { label: "Contact", href: "contact.html" },
-                { label: "Enquire Now", href: "#" },
-                { label: "Work With Us", href: "#" },
+                { label: "Apply Now", href: "appy-now.html" },
+                { label: "Work With Us", href: "careers.html" },
               ];
             </script>
 
@@ -767,7 +1129,7 @@
               document.getElementById("col-admissions").innerHTML =
                 renderFooterColumn(
                   "Admissions",
-                  "index-2.html",
+                  "admissions.html",
                   linksAdmissions
                 );
             </script>
@@ -777,8 +1139,8 @@
             <script>
               document.getElementById("col-kindergarten").innerHTML =
                 renderFooterColumn(
-                  "Kindergarten",
-                  "kindergarten.html",
+                  "Primary School",
+                  "Primary School.html",
                   linksKindergarten
                 );
             </script>
@@ -849,48 +1211,58 @@
     *** END OF FOOTER CONTENT ***
 -->
 
-<!-- JavaScript for Intersection Observer -->
-<script>
-    // Wait until the DOM is fully loaded before running the script
-    document.addEventListener('DOMContentLoaded', () => {
-        // Configuration options for the Intersection Observer
-        const observerOptions = {
-            root: null, // Use the viewport as the root
-            rootMargin: '0px',
-            threshold: 0.1 // Trigger when 10% of the item is visible
-        };
-
-        // Create the Intersection Observer instance
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const card = entry.target;
-                    // Get the delay value from the data-delay attribute, defaulting to 0
-                    const delay = parseInt(card.dataset.delay || 0, 10);
-                    
-                    // Add visibility class after a staggered delay
-                    setTimeout(() => {
-                        card.classList.add('is-visible');
-                    }, delay);
-
-                    // Stop observing once the card has been triggered
-                    observer.unobserve(card);
-                }
-            });
-        }, observerOptions);
-
-        // Target all mpd-card elements in the grid
-        const cards = document.querySelectorAll('.mpd-grid .mpd-card');
-        cards.forEach(card => {
-            // Start observing each card
-            observer.observe(card);
-        });
-    });
-</script>
-
-<!-- Script to initialize Lucide icons -->
+    <!-- Script to initialize Lucide icons -->
     <script>
       lucide.createIcons();
+    </script>
+
+    <script>
+      // Intersection Observer for scroll animations
+      document.addEventListener("DOMContentLoaded", function () {
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: "0px 0px -50px 0px",
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        }, observerOptions);
+
+        // Observe all animated elements
+        const animatedElements = document.querySelectorAll(
+          ".fade-in-up, .fade-in-left, .fade-in-right"
+        );
+        animatedElements.forEach((el) => observer.observe(el));
+
+        // Add click tracking for analytics
+        const documentLinks = document.querySelectorAll(
+          ".view-btn, .download-btn"
+        );
+        documentLinks.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            const documentName =
+              this.closest(".mpd-card").querySelector("h4").textContent;
+            const actionType = this.classList.contains("view-btn")
+              ? "view"
+              : "download";
+
+            // Here you can add analytics tracking
+            console.log(`Document ${actionType}: ${documentName}`);
+
+            // Optional: Add slight delay for better UX
+            if (actionType === "download") {
+              e.preventDefault();
+              setTimeout(() => {
+                window.location.href = this.href;
+              }, 300);
+            }
+          });
+        });
+      });
     </script>
 
     <!--<< All JS Plugins >>-->
