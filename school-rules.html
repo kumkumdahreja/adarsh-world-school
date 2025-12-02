@@ -640,7 +640,7 @@
               <ul>
                 <li><a href="introduction.html">Introduction</a></li>
                 <li><a href="principal-desk.html">Principal's Desk</a></li>
-
+                <li><a href="our-philosophy.html">Our Philosophy</a></li>
                 <li>
                   <a href="school-annual-report.html">School Annual Report</a>
                 </li>
@@ -658,7 +658,6 @@
 
                 <li class="has-submenu">
                   <a href="infrastructure.html">Infrastructure</a>
-                  <ul class="submenu"></ul>
                 </li>
                 <li>
                   <a href="affiliations-and-accreditation.html"
@@ -727,9 +726,8 @@
                 <li>
                   <a href="festival-of-the-year.html">Festival of the Year</a>
                 </li>
-
                 <li><a href="magazine.html">Magazine</a></li>
-                <li><a href="gallery.html">Media Coverage</a></li>
+                <li><a href="media-coverage.html">Media Coverage</a></li>
               </ul>
             </div>
           </div>
@@ -771,32 +769,23 @@
           <summary>About Us</summary>
           <ul>
             <li><a href="introduction.html">Introduction</a></li>
-            <details class="mobile-sub-dropdown">
-              <summary>Leadership and Governance</summary>
-              <ul>
-                <li><a href="principal-desk.html">Principal's Desk</a></li>
+            <li><a href="principal-desk.html">Principal's Desk</a></li>
 
-                <li>
-                  <a href="school-annual-report.html">School Annual Report</a>
-                </li>
-                <li>
-                  <a href="teacher-training-program.html"
-                    >Teacher Training Program</a
-                  >
-                </li>
-                <li><a href="careers.html">Careers</a></li>
-                <li>
-                  <a href="mandatory-public-disclosure.html"
-                    >Mandatory Public Disclosure</a
-                  >
-                </li>
-              </ul>
-            </details>
-
-            <details class="mobile-sub-dropdown">
-              <summary>Infrastructure</summary>
-              <ul></ul>
-            </details>
+            <li>
+              <a href="school-annual-report.html">School Annual Report</a>
+            </li>
+            <li>
+              <a href="teacher-training-program.html"
+                >Teacher Training Program</a
+              >
+            </li>
+            <li><a href="careers.html">Careers</a></li>
+            <li>
+              <a href="mandatory-public-disclosure.html"
+                >Mandatory Public Disclosure</a
+              >
+            </li>
+            <li><a href="infrastructure.html">Infrastructure</a></li>
             <li>
               <a href="affiliations-and-accreditation.html"
                 >Affiliations & Accreditation</a
@@ -822,21 +811,8 @@
             <li><a href="results.html">Results</a></li>
             <li><a href="student-council.html">Student Council</a></li>
             <li><a href="academic-calendar.html">Academic Calendar</a></li>
-            <details class="mobile-sub-dropdown">
-              <ul>
-                <li><a href="houses.html">Houses</a></li>
-                <li><a href="clubs.html">Clubs</a></li>
-              </ul>
-            </details>
-          </ul>
-        </details>
-
-        <details class="mobile-dropdown">
-          <summary>Student Life</summary>
-          <ul>
-            <li><a href="service-learning.html">Service Learning</a></li>
-            <li><a href="student-council.html">Student Council</a></li>
-            <li><a href="founders-day.html">Founder's Day</a></li>
+            <li><a href="houses.html">Houses</a></li>
+            <li><a href="clubs.html">Clubs</a></li>
           </ul>
         </details>
 
@@ -860,7 +836,7 @@
             </li>
 
             <li><a href="magazine.html">Magazine</a></li>
-            <li><a href="gallery.html">Media Coverage</a></li>
+            <li><a href="media-coverage.html">Media Coverage</a></li>
           </ul>
         </details>
 
@@ -887,7 +863,7 @@
     </nav>
 
     <!-- Breadcrumb-wrapper Start -->
-    <section class="breadcrumb-wrapper">
+    <section class="breadcrumb-wrapper courses-page-banner">
       <div class="shape-1">
         <img src="assets/img/breadcrumb/shape-1.png" alt="img" />
       </div>
@@ -906,12 +882,7 @@
       <div class="container">
         <div class="row">
           <div class="page-heading">
-            <h1>School Rules & Discipline</h1>
-            <ul class="breadcrumb-items">
-              <li><a href="index.html">Home</a></li>
-              <li class="style-2">School Rules</li>
-            </ul>
-            <br />
+            <h1>School Rules</h1>
           </div>
         </div>
       </div>
@@ -922,7 +893,10 @@
       <div class="rules-wrapper style-5">
         <div class="container">
           <div class="section-title text-center">
-            <h6>Maintaining Excellence Through Discipline</h6>
+            <br />
+            <h6 style="margin-top: 45px">
+              Maintaining Excellence Through Discipline
+            </h6>
             <h2>School Rules & Code of Conduct</h2>
             <p class="mt-3">
               At Adarsh World School, we believe that discipline and good
@@ -1389,7 +1363,7 @@
                   href: "festival-of-the-year.html",
                 },
                 { label: "Magazine", href: "magazine.html" },
-                { label: "Media Coverage", href: "gallery.html" },
+                { label: "Media Coverage", href: "media-coverage.html" },
               ];
 
               const linksAdmissions = [
@@ -1416,7 +1390,7 @@
 
               const linksContact = [
                 { label: "Contact", href: "contact.html" },
-                { label: "Apply Now", href: "appy-now.html" },
+                { label: "Apply Now", href: "apply-now.html" },
                 { label: "Work With Us", href: "careers.html" },
               ];
             </script>
@@ -1440,7 +1414,7 @@
             </script>
 
             <!-- Column 3: Student Life -->
-            <div id="col-student-life"></div>
+            <!-- <div id="col-student-life"></div>
             <script>
               document.getElementById("col-student-life").innerHTML =
                 renderFooterColumn(
@@ -1448,20 +1422,28 @@
                   "student-life.html",
                   linksStudentLife
                 );
-            </script>
+            </script> -->
 
             <!-- Column 4: Community -->
             <div id="col-community"></div>
             <script>
               document.getElementById("col-community").innerHTML =
-                renderFooterColumn("Community", "#", linksCommunity);
+                renderFooterColumn(
+                  "Community",
+                  "community.html",
+                  linksCommunity
+                );
             </script>
 
             <!-- Column 5: News & Events -->
             <div id="col-news"></div>
             <script>
               document.getElementById("col-news").innerHTML =
-                renderFooterColumn("News & Events", "#", linksNewsEvents);
+                renderFooterColumn(
+                  "News & Events",
+                  "news-and-events.html",
+                  linksNewsEvents
+                );
             </script>
 
             <!-- Column 6: Admissions -->
@@ -1501,7 +1483,9 @@
               <span>Facebook</span>
             </a>
             <span class="social-divider">|</span>
-            <a href="#">
+            <a
+              href="https://www.instagram.com/adarshworldschooldwarka?igsh=MWRjeHc4dWhkZWZrcA=="
+            >
               <i data-lucide="instagram" class="w-4 h-4"></i>
               <span>Instagram</span>
             </a>

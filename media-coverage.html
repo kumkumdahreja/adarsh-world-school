@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!--<< Header Area >>-->
+  <head>
+    <!-- ========== Meta Tags ========== -->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta
+      name="description"
+      content="Adarsh World School - Best School In Dwarka"
+    />
+    <!-- ======== Page title ============ -->
+    <title>Adarsh World School - Best School In Dwarka</title>
+    <!--<< Favicon >>-->
+    <link rel="shortcut icon" href="assets/img/logo/logo.png" />
+    <!--<< Bootstrap min.css >>-->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <!--<< Font Awesome.css >>-->
+    <link rel="stylesheet" href="assets/css/font-awesome.css" />
+    <!--<< Animate.css >>-->
+    <link rel="stylesheet" href="assets/css/animate.css" />
+    <!--<< Magnific Popup.css >>-->
+    <link rel="stylesheet" href="assets/css/magnific-popup.css" />
+    <!--<< MeanMenu.css >>-->
+    <link rel="stylesheet" href="assets/css/meanmenu.css" />
+    <!--<< Odometer.css >>-->
+    <link rel="stylesheet" href="assets/css/odometer.css" />
+    <!--<< Swiper Bundle.css >>-->
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+    <!--<< Nice Select.css >>-->
+    <link rel="stylesheet" href="assets/css/nice-select.css" />
+    <!--<< Main.css >>-->
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <!--<< Style.css >>-->
+    <link rel="stylesheet" href="style.css" />
+    <!--<< Navbar.css >>-->
+    <link rel="stylesheet" href="assets/css/navbar-footer.css" />
+
+    <style>
+      /* Media Gallery Specific Styles */
+      .gallery-hero {
+        background: linear-gradient(135deg, var(--theme-blue) 0%, #1a56db 100%);
+        color: var(--white);
+        padding: 100px 0 50px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .gallery-hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .gallery-hero p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto 30px;
+      }
+
+      /* Category Navigation */
+      .category-navigation {
+        background: var(--bg);
+        padding: 20px 0;
+        position: sticky;
+        top: 80px;
+        z-index: 100;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .category-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .category-tab {
+        background: var(--white);
+        border: 2px solid var(--border);
+        padding: 12px 25px;
+        border-radius: 25px;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        min-width: 160px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .category-tab:hover,
+      .category-tab.active {
+        background: var(--theme-blue);
+        color: var(--white);
+        border-color: var(--theme-blue);
+        transform: translateY(-2px);
+      }
+
+      .category-tab .category-name {
+        display: block;
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      .category-tab .photo-count {
+        display: block;
+        font-size: 0.8rem;
+        opacity: 0.8;
+        margin-top: 5px;
+      }
+
+      /* Gallery Grid */
+      .gallery-section {
+        background: var(--bg2);
+        padding: 80px 0;
+      }
+
+      .category-section {
+        margin-bottom: 60px;
+        display: none;
+      }
+
+      .category-section.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .category-header {
+        background: var(--white);
+        padding: 25px 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .category-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: var(--white);
+        flex-shrink: 0;
+      }
+
+      .category-title {
+        flex: 1;
+      }
+
+      .category-title h2 {
+        color: var(--header);
+        margin-bottom: 5px;
+      }
+
+      .category-title p {
+        color: var(--text);
+        margin: 0;
+        font-size: 0.95rem;
+      }
+
+      .photo-count-badge {
+        background: var(--theme-green);
+        color: var(--white);
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        white-space: nowrap;
+      }
+
+      /* Gallery Grid */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+      }
+
+      .gallery-item {
+        position: relative;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+
+      .gallery-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      .gallery-item:hover .gallery-image img {
+        transform: scale(1.05);
+      }
+
+      .gallery-image {
+        height: 250px;
+        overflow: hidden;
+      }
+
+      .gallery-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .gallery-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        padding: 20px;
+        color: var(--white);
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+      }
+
+      .gallery-item:hover .gallery-overlay {
+        transform: translateY(0);
+      }
+
+      .gallery-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .gallery-description {
+        font-size: 0.9rem;
+        opacity: 0.9;
+      }
+
+      /* Modal Styles */
+      .gallery-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .modal-content {
+        max-width: 90%;
+        max-height: 90%;
+        position: relative;
+      }
+
+      .modal-image {
+        max-width: 100%;
+        max-height: 80vh;
+        border-radius: 10px;
+      }
+
+      .modal-info {
+        background: var(--white);
+        padding: 20px;
+        border-radius: 0 0 10px 10px;
+        margin-top: -5px;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: -40px;
+        right: 0;
+        background: var(--white);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .modal-close:hover {
+        background: var(--theme-blue);
+        color: var(--white);
+      }
+
+      .modal-nav {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        transform: translateY(-50%);
+        padding: 0 20px;
+      }
+
+      .modal-nav button {
+        background: var(--white);
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .modal-nav button:hover {
+        background: var(--theme-blue);
+        color: var(--white);
+      }
+
+      /* Color Coding for Categories */
+      .infrastructure {
+        background: #4ecdc4;
+      }
+      .spardha {
+        background: #ff6b6b;
+      }
+      .picnic {
+        background: #ffd166;
+      }
+      .graduation {
+        background: #06d6a0;
+      }
+      .sports {
+        background: #118ab2;
+      }
+      .activities {
+        background: #073b4c;
+      }
+      .festivals {
+        background: #ef476f;
+      }
+      .workshops {
+        background: #8338ec;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1200px) {
+        .gallery-grid {
+          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        }
+      }
+
+      @media (max-width: 992px) {
+        .gallery-hero h1 {
+          font-size: 2.8rem;
+        }
+
+        .category-header {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .category-tabs {
+          gap: 10px;
+        }
+
+        .category-tab {
+          padding: 10px 20px;
+          min-width: 140px;
+        }
+
+        .gallery-grid {
+          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        .gallery-hero {
+          padding: 80px 0 40px;
+        }
+
+        .gallery-hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .category-tabs {
+          gap: 8px;
+        }
+
+        .category-tab {
+          padding: 8px 15px;
+          min-width: 120px;
+          font-size: 0.9rem;
+        }
+
+        .category-tab .category-name {
+          font-size: 1rem;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .gallery-image {
+          height: 200px;
+        }
+
+        .category-icon {
+          width: 60px;
+          height: 60px;
+          font-size: 1.5rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .gallery-hero h1 {
+          font-size: 1.8rem;
+        }
+
+        .category-tabs {
+          gap: 5px;
+        }
+
+        .category-tab {
+          padding: 6px 12px;
+          min-width: 100px;
+        }
+
+        .modal-nav {
+          padding: 0 10px;
+        }
+
+        .modal-nav button {
+          width: 40px;
+          height: 40px;
+          font-size: 1.2rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Back To Top start -->
+    <button id="back-top" class="back-to-top">
+      <i class="fas fa-long-arrow-up"></i>
+    </button>
+
+    <!-- Header Section Start -->
+    <nav class="navbar wow fadeInUp">
+      <div class="logo">
+        <a href="index.html">
+          <img src="assets/img/logo/logo.png" alt="AWS Logo" class="logo-img" />
+        </a>
+      </div>
+
+      <label for="menu-toggle" class="hamburger-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </label>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+
+        <div class="dropdown about-us-link">
+          <a href="about.html">About Us</a>
+          <div class="mega-menu" id="mega-menu-about-us">
+            <div class="mega-col">
+              <div class="mega-title">About Us</div>
+              <ul>
+                <li><a href="introduction.html">Introduction</a></li>
+                <li><a href="principal-desk.html">Principal's Desk</a></li>
+
+                <li>
+                  <a href="school-annual-report.html">School Annual Report</a>
+                </li>
+                <li>
+                  <a href="teacher-training-program.html"
+                    >Teacher Training Program</a
+                  >
+                </li>
+                <li><a href="careers.html">Careers</a></li>
+                <li>
+                  <a href="mandatory-public-disclosure.html"
+                    >Mandatory Public Disclosure</a
+                  >
+                </li>
+
+                <li class="has-submenu">
+                  <a href="infrastructure.html">Infrastructure</a>
+                  <ul class="submenu"></ul>
+                </li>
+                <li>
+                  <a href="affiliations-and-accreditation.html"
+                    >Affiliations & Accreditation</a
+                  >
+                </li>
+                <li><a href="awards-and-honors.html">Awards & Honors</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown academics-link">
+          <a href="academics.html">Academics</a>
+          <div class="mega-menu" id="mega-menu-academics">
+            <div class="mega-col">
+              <div class="mega-title">Academics</div>
+              <ul>
+                <li><a href="school-rules.html">School Rules</a></li>
+
+                <li>
+                  <a href="list-of-books-and-stationery.html"
+                    >List of Books & Stationery</a
+                  >
+                </li>
+                <li>
+                  <a href="assessment-promotion.html">Assessment Promotion</a>
+                </li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="student-council.html">Student Council</a></li>
+                <li><a href="academic-calendar.html">Academic Calendar</a></li>
+                <li class="has-submenu">
+                  <ul class="submenu">
+                    <li><a href="houses.html">Houses</a></li>
+                    <li><a href="clubs.html">Clubs</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown community-link">
+          <a href="community.html">Community</a>
+          <div class="mega-menu" id="mega-menu-community">
+            <div class="mega-col">
+              <div class="mega-title">Community</div>
+              <ul>
+                <li><a href="parents-connect.html">Parents Connect</a></li>
+                <li><a href="portals.html">Portals</a></li>
+                <li><a href="alumni.html">Alumni</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown news-events-link">
+          <a href="news-and-events.html">News & Events</a>
+          <div class="mega-menu" id="mega-menu-news-events">
+            <div class="mega-col">
+              <div class="mega-title">News & Events</div>
+              <ul>
+                <li><a href="event.html">Upcoming Events</a></li>
+                <li>
+                  <a href="festival-of-the-year.html">Festival of the Year</a>
+                </li>
+
+                <li><a href="magazine.html">Magazine</a></li>
+                <li><a href="media-coverage.html">Media Coverage</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown admissions-link">
+          <a href="admissions.html">Admissions</a>
+          <div class="mega-menu" id="mega-menu-admissions">
+            <div class="mega-col">
+              <div class="mega-title">Admissions</div>
+              <ul>
+                <li><a href="fee-structure.html">Fee Structure</a></li>
+                <li>
+                  <a href="transport-facility.html">Transport Facility</a>
+                </li>
+
+                <li><a href="faq.html">FAQs</a></li>
+                <li><a href="apply-now.html">Apply Now</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <a href="primary-school.html">Primary School</a>
+
+        <a href="student-life.html">Student Life</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="nav-buttons">
+        <a href="apply-now.html" class="btn-primary-a">Apply Now</a>
+      </div>
+
+      <div class="mobile-menu">
+        <label for="menu-toggle" class="close-btn">&times;</label>
+        <a href="index.html">Home</a>
+
+        <details class="mobile-dropdown">
+          <summary>About Us</summary>
+          <ul>
+            <li><a href="introduction.html">Introduction</a></li>
+            <details class="mobile-sub-dropdown">
+              <summary>Leadership and Governance</summary>
+              <ul>
+                <li><a href="principal-desk.html">Principal's Desk</a></li>
+
+                <li>
+                  <a href="school-annual-report.html">School Annual Report</a>
+                </li>
+                <li>
+                  <a href="teacher-training-program.html"
+                    >Teacher Training Program</a
+                  >
+                </li>
+                <li><a href="careers.html">Careers</a></li>
+                <li>
+                  <a href="mandatory-public-disclosure.html"
+                    >Mandatory Public Disclosure</a
+                  >
+                </li>
+              </ul>
+            </details>
+
+            <details class="mobile-sub-dropdown">
+              <summary>Infrastructure</summary>
+              <ul></ul>
+            </details>
+            <li>
+              <a href="affiliations-and-accreditation.html"
+                >Affiliations & Accreditation</a
+              >
+            </li>
+            <li><a href="awards-and-honors.html">Awards & Honors</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Academics</summary>
+          <ul>
+            <li><a href="school-rules.html">School Rules</a></li>
+
+            <li>
+              <a href="list-of-books-and-stationery.html"
+                >List of Books & Stationery</a
+              >
+            </li>
+            <li>
+              <a href="assessment-promotion.html">Assessment Promotion</a>
+            </li>
+            <li><a href="results.html">Results</a></li>
+            <li><a href="student-council.html">Student Council</a></li>
+            <li><a href="academic-calendar.html">Academic Calendar</a></li>
+            <details class="mobile-sub-dropdown">
+              <ul>
+                <li><a href="houses.html">Houses</a></li>
+                <li><a href="clubs.html">Clubs</a></li>
+              </ul>
+            </details>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Community</summary>
+          <ul>
+            <li><a href="parents-connect.html">Parents Connect</a></li>
+            <li><a href="portals.html">Portals</a></li>
+            <li><a href="alumni.html">Alumni</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>News & Events</summary>
+          <ul>
+            <li><a href="event.html">Upcoming Events</a></li>
+            <li>
+              <a href="festival-of-the-year.html">Festival of the Year</a>
+            </li>
+
+            <li><a href="magazine.html">Magazine</a></li>
+            <li><a href="media-coverage.html">Media Coverage</a></li>
+          </ul>
+        </details>
+
+        <details class="mobile-dropdown">
+          <summary>Admissions</summary>
+          <ul>
+            <li><a href="fee-structure.html">Fee Structure</a></li>
+            <li><a href="transport-facility.html">Transport Facility</a></li>
+
+            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="apply-now.html">Apply Now</a></li>
+          </ul>
+        </details>
+
+        <a href="primary-school.html">Primary School</a>
+
+        <a href="student-life.html">Student Life</a>
+        <a href="contact.html">Contact</a>
+
+        <div class="mobile-buttons">
+          <a href="apply-now.html" class="btn-primary-a">Apply Now</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb-wrapper Start -->
+    <section class="breadcrumb-wrapper shop-page-banner">
+      <div class="shape-1">
+        <img src="assets/img/breadcrumb/shape-1.png" alt="img" />
+      </div>
+      <div class="shape-2">
+        <img src="assets/img/breadcrumb/shape-2.png" alt="img" />
+      </div>
+      <div class="shape-3">
+        <img src="assets/img/breadcrumb/shape-3.png" alt="img" />
+      </div>
+      <div class="dot-shape">
+        <img src="assets/img/breadcrumb/dot-shape.png" alt="img" />
+      </div>
+      <div class="vector-shape">
+        <img src="assets/img/breadcrumb/Vector.png" alt="img" />
+      </div>
+      <div class="container">
+        <div class="row">
+          <div class="page-heading">
+            <h1>Media Gallery</h1>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Category Navigation -->
+    <section class="category-navigation">
+      <div class="container">
+        <div class="category-tabs">
+          <button class="category-tab active" data-category="infrastructure">
+            <span class="category-name">Infrastructure</span>
+            <span class="photo-count">6 Photos</span>
+          </button>
+          <button class="category-tab" data-category="spardha">
+            <span class="category-name">Spardha</span>
+            <span class="photo-count">5 Photos</span>
+          </button>
+          <button class="category-tab" data-category="picnic">
+            <span class="category-name">Picnic</span>
+            <span class="photo-count">5 Photos</span>
+          </button>
+          <button class="category-tab" data-category="graduation">
+            <span class="category-name">Graduation Day</span>
+            <span class="photo-count">5 Photos</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Sections -->
+    <section class="gallery-section">
+      <div class="container">
+        <!-- Infrastructure Section -->
+        <div class="category-section active" id="infrastructure-section">
+          <div class="category-header">
+            <div class="category-icon infrastructure">
+              <i class="fas fa-school"></i>
+            </div>
+            <div class="category-title">
+              <h2>Infrastructure</h2>
+              <p>
+                Our state-of-the-art facilities that provide an ideal learning
+                environment
+              </p>
+            </div>
+            <div class="photo-count-badge">
+              <i class="fas fa-camera"></i> 6 Photos
+            </div>
+          </div>
+
+          <div class="gallery-grid">
+            <!-- Image 1 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-src="assets/img/aws/infrastructure/school-building.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/infrastructure/school-building.jpg"
+                  alt="Main School Building"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Main School Building</div>
+                <div class="gallery-description">
+                  Modern architecture with spacious classrooms
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 2 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".1s"
+              data-src="assets/img/aws/infrastructure/science-lab.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/infrastructure/science-lab.jpg"
+                  alt="Science Laboratory"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Science Laboratory</div>
+                <div class="gallery-description">
+                  Fully equipped for practical learning
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 3 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".2s"
+              data-src="assets/img/aws/infrastructure/library.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/infrastructure/library.jpg"
+                  alt="School Library"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">School Library</div>
+                <div class="gallery-description">
+                  Collection of 14,000+ books
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 4 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".3s"
+              data-src="assets/img/aws/infrastructure/computer-lab.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/infrastructure/computer-lab.jpg"
+                  alt="Computer Lab"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Computer Lab</div>
+                <div class="gallery-description">
+                  Technology-enabled learning space
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 5 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".4s"
+              data-src="assets/img/aws/infrastructure/playground.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/infrastructure/playground.jpg"
+                  alt="Sports Ground"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Sports Ground</div>
+                <div class="gallery-description">
+                  Spacious outdoor play area
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 6 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".5s"
+              data-src="assets/img/aws/infrastructure/auditorium.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/infrastructure/auditorium.jpg"
+                  alt="School Auditorium"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">School Auditorium</div>
+                <div class="gallery-description">Venue for cultural events</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spardha Section -->
+        <div class="category-section" id="spardha-section">
+          <div class="category-header">
+            <div class="category-icon spardha">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <div class="category-title">
+              <h2>Spardha - Inter-school Competitions</h2>
+              <p>Where talent meets intellect in our annual competition</p>
+            </div>
+            <div class="photo-count-badge">
+              <i class="fas fa-camera"></i> 5 Photos
+            </div>
+          </div>
+
+          <div class="gallery-grid">
+            <!-- Image 1 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-src="assets/img/aws/spardha/spardha-2025-1.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/spardha/spardha-2025-1.jpg"
+                  alt="Spardha 2025 Opening"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Spardha 2025 Opening</div>
+                <div class="gallery-description">Grand opening ceremony</div>
+              </div>
+            </div>
+
+            <!-- Image 2 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".1s"
+              data-src="assets/img/aws/spardha/spardha-2025-2.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/spardha/spardha-2025-2.jpg"
+                  alt="Cultural Performance"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Cultural Performance</div>
+                <div class="gallery-description">
+                  Students showcasing talents
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 3 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".2s"
+              data-src="assets/img/aws/spardha/spardha-2025-3.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/spardha/spardha-2025-3.jpg"
+                  alt="Quiz Competition"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Quiz Competition</div>
+                <div class="gallery-description">
+                  Testing knowledge and quick thinking
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 4 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".3s"
+              data-src="assets/img/aws/spardha/spardha-2025-4.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/spardha/spardha-2025-4.jpg"
+                  alt="Debate Competition"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Debate Competition</div>
+                <div class="gallery-description">
+                  Eloquent speakers in action
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 5 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".4s"
+              data-src="assets/img/aws/spardha/spardha-2025-5.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/spardha/spardha-2025-5.jpg"
+                  alt="Award Ceremony"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Award Ceremony</div>
+                <div class="gallery-description">
+                  Recognizing outstanding performers
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Picnic Section -->
+        <div class="category-section" id="picnic-section">
+          <div class="category-header">
+            <div class="category-icon picnic">
+              <i class="fas fa-hiking"></i>
+            </div>
+            <div class="category-title">
+              <h2>School Picnics</h2>
+              <p>Fun-filled educational trips and outdoor adventures</p>
+            </div>
+            <div class="photo-count-badge">
+              <i class="fas fa-camera"></i> 5 Photos
+            </div>
+          </div>
+
+          <div class="gallery-grid">
+            <!-- Image 1 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-src="assets/img/aws/picnic/picnic-2024-1.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/picnic/picnic-2024-1.jpg"
+                  alt="Picnic Group Photo"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Picnic Group Photo</div>
+                <div class="gallery-description">
+                  Students and teachers enjoying together
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 2 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".1s"
+              data-src="assets/img/aws/picnic/picnic-2024-2.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/picnic/picnic-2024-2.jpg"
+                  alt="Outdoor Games"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Outdoor Games</div>
+                <div class="gallery-description">Team building activities</div>
+              </div>
+            </div>
+
+            <!-- Image 3 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".2s"
+              data-src="assets/img/aws/picnic/picnic-2024-3.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/picnic/picnic-2024-3.jpg"
+                  alt="Nature Walk"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Nature Walk</div>
+                <div class="gallery-description">
+                  Exploring and learning in nature
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 4 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".3s"
+              data-src="assets/img/aws/picnic/picnic-2024-4.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/picnic/picnic-2024-4.jpg"
+                  alt="Lunch Time Fun"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Lunch Time Fun</div>
+                <div class="gallery-description">
+                  Sharing meals and laughter
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 5 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".4s"
+              data-src="assets/img/aws/picnic/picnic-2024-5.webp"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/picnic/picnic-2024-5.webp"
+                  alt="Educational Visit"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Educational Visit</div>
+                <div class="gallery-description">
+                  Learning outside the classroom
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Graduation Day Section -->
+        <div class="category-section" id="graduation-section">
+          <div class="category-header">
+            <div class="category-icon graduation">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="category-title">
+              <h2>Graduation Day</h2>
+              <p>Celebrating achievements and new beginnings</p>
+            </div>
+            <div class="photo-count-badge">
+              <i class="fas fa-camera"></i> 5 Photos
+            </div>
+          </div>
+
+          <div class="gallery-grid">
+            <!-- Image 1 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-src="assets/img/aws/graduation/graduation-2024-1.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/graduation/graduation-2024-1.jpg"
+                  alt="Graduation Ceremony"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Graduation Ceremony</div>
+                <div class="gallery-description">
+                  Students receiving certificates
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 2 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".1s"
+              data-src="assets/img/aws/graduation/graduation-2024-2.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/graduation/graduation-2024-2.jpg"
+                  alt="Cap Throw"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Cap Throw Celebration</div>
+                <div class="gallery-description">
+                  Traditional graduation moment
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 3 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".2s"
+              data-src="assets/img/aws/graduation/graduation-2024-3.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/graduation/graduation-2024-3.jpg"
+                  alt="Graduation Group Photo"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Class of 2024</div>
+                <div class="gallery-description">
+                  Graduating students together
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 4 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".3s"
+              data-src="assets/img/aws/graduation/graduation-2024-4.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/graduation/graduation-2024-4.jpg"
+                  alt="Award Distribution"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Award Distribution</div>
+                <div class="gallery-description">
+                  Recognizing academic excellence
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 5 -->
+            <div
+              class="gallery-item wow fadeInUp"
+              data-wow-delay=".4s"
+              data-src="assets/img/aws/graduation/graduation-2024-5.jpg"
+            >
+              <div class="gallery-image">
+                <img
+                  src="assets/img/aws/graduation/graduation-2024-5.jpg"
+                  alt="Cultural Program"
+                />
+              </div>
+              <div class="gallery-overlay">
+                <div class="gallery-title">Cultural Program</div>
+                <div class="gallery-description">Farewell performances</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+
+    <!-- Image Modal -->
+    <div class="gallery-modal" id="imageModal">
+      <div class="modal-content">
+        <div class="modal-close" id="modalClose">&times;</div>
+        <div class="modal-nav">
+          <button id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+          <button id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <img class="modal-image" id="modalImage" src="" alt="" />
+        <div class="modal-info" id="modalInfo">
+          <h4 id="modalTitle">Image Title</h4>
+          <p id="modalDescription">Image description goes here</p>
+        </div>
+      </div>
+    </div>
+
+    </div>
+    </section>
+
+        <!-- Marquee Section -->
+    <div class="marquee-section">
+      <div
+        class="mycustom-marque theme-green-bg-1"
+        style="background: var(--theme-blue)"
+      >
+        <div class="scrolling-wrap">
+          <div class="comm">
+            <div></div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-school"></i> Explore Our Infrastructure Gallery
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-trophy"></i> Spardha 2025 Highlights
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-hiking"></i> School Picnic Memories
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-graduation-cap"></i> Graduation Day 2024
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-running"></i> Sports Activities Gallery
+            </div>
+          </div>
+          <div class="comm">
+            <div></div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-school"></i> Explore Our Infrastructure Gallery
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-trophy"></i> Spardha 2025 Highlights
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-hiking"></i> School Picnic Memories
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-graduation-cap"></i> Graduation Day 2024
+            </div>
+            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+              <i class="fas fa-running"></i> Sports Activities Gallery
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer Section Start -->
+    <footer class="footer-base">
+      <div
+        class="footer-bg-container"
+        style="
+          background-image: url('https://placehold.co/1920x800/6A95B2/6A95B2?text=School+Campus+Placeholder+Image');
+        "
+      >
+        <!-- Overlay for better text readability -->
+        <div class="footer-overlay"></div>
+
+        <div class="footer-content-wrapper">
+          <!-- 1. NAVIGATION COLUMNS -->
+          <div class="footer-grid">
+            <!-- Helper function to generate link columns -->
+            <script>
+              /**
+               * Renders a footer column from an array of link objects.
+               * @param {string} title - The column title.
+               * @param {string} href - The main link URL for the title.
+               * @param {Array<{label: string, href: string}>} links - Array of link objects.
+               */
+              function renderFooterColumn(title, href, links) {
+                return `
+                            <div class="footer-link-group">
+                                <h5 class="column-title">
+                                    <a href="${href}">${title}</a>
+                                </h5>
+                                ${links
+                                  .map(
+                                    (item) =>
+                                      `<a href="${item.href}">${item.label}</a>`
+                                  )
+                                  .join("")}
+                            </div>
+                        `;
+              }
+
+              // --- Define all link data based on the user's provided navigation structure ---
+
+              const linksAboutUs = [
+                { label: "Introduction", href: "introduction.html" },
+                { label: "Infrastructure", href: "infrastructure.html" },
+                {
+                  label: "Affiliations & Accreditation",
+                  href: "affiliation-and-accreditation.html",
+                },
+                { label: "Awards & Honors", href: "awards-and-honors.html" },
+              ];
+
+              const linksAcademics = [
+                { label: "School Rules", href: "school-rules.html" },
+                {
+                  label: "List of Books & Stationery",
+                  href: "list-of-books-and-stationery.html",
+                },
+                {
+                  label: "Assessment Promotion",
+                  href: "assessment-promotion.html",
+                },
+                { label: "Results", href: "results.html" },
+                { label: "Academic Calendar", href: "academic-calendar.html" },
+                { label: "Student Council", href: "student-council.html" },
+              ];
+
+              const linksCommunity = [
+                { label: "Parents Connect", href: "parents-connect.html" },
+                {
+                  label: "Portals",
+                  href: "https://skooleasy.in/site/userlogin",
+                },
+                { label: "Alumni", href: "alumni.html" },
+              ];
+
+              const linksNewsEvents = [
+                { label: "Newsfeed", href: "news.html" },
+                { label: "Upcoming Events", href: "event.html" },
+                {
+                  label: "Festival of the Year",
+                  href: "festival-of-the-year.html",
+                },
+                { label: "Magazine", href: "magazine.html" },
+                { label: "Media Coverage", href: "media-coverage.html" },
+              ];
+
+              const linksAdmissions = [
+                { label: "Fee Structure", href: "fee-structure.html" },
+                {
+                  label: "Transport Facility",
+                  href: "transport-facility.html",
+                },
+                { label: "FAQs", href: "faq.html" },
+                { label: "Apply Now", href: "apply-now.html" },
+              ];
+
+              // Column based on user's header structure
+              const linksKindergarten = [
+                { label: "Admissions", href: "admissions.html" },
+                { label: "Fee Structure", href: "fee-structure.html" },
+                {
+                  label: "Transport Facility",
+                  href: "transport-facility.html",
+                },
+                { label: "FAQs", href: "faq.html" },
+                { label: "Apply Now", href: "apply-now.html" },
+              ];
+
+              const linksContact = [
+                { label: "Contact", href: "contact.html" },
+                { label: "Apply Now", href: "apply-now.html" },
+                { label: "Work With Us", href: "careers.html" },
+              ];
+            </script>
+
+            <!-- Column 1: About Us -->
+            <div id="col-about-us"></div>
+            <script>
+              document.getElementById("col-about-us").innerHTML =
+                renderFooterColumn("About Us", "about.html", linksAboutUs);
+            </script>
+
+            <!-- Column 2: Academics -->
+            <div id="col-academics"></div>
+            <script>
+              document.getElementById("col-academics").innerHTML =
+                renderFooterColumn(
+                  "Academics",
+                  "academics.html",
+                  linksAcademics
+                );
+            </script>
+
+            <!-- Column 3: Student Life -->
+            <!-- <div id="col-student-life"></div>
+            <script>
+              document.getElementById("col-student-life").innerHTML =
+                renderFooterColumn(
+                  "Student Life",
+                  "student-life.html",
+                  linksStudentLife
+                );
+            </script> -->
+
+            <!-- Column 4: Community -->
+            <div id="col-community"></div>
+            <script>
+              document.getElementById("col-community").innerHTML =
+                renderFooterColumn(
+                  "Community",
+                  "community.html",
+                  linksCommunity
+                );
+            </script>
+
+            <!-- Column 5: News & Events -->
+            <div id="col-news"></div>
+            <script>
+              document.getElementById("col-news").innerHTML =
+                renderFooterColumn(
+                  "News & Events",
+                  "news-and-events.html",
+                  linksNewsEvents
+                );
+            </script>
+
+            <!-- Column 6: Admissions -->
+            <div id="col-admissions"></div>
+            <script>
+              document.getElementById("col-admissions").innerHTML =
+                renderFooterColumn(
+                  "Admissions",
+                  "admissions.html",
+                  linksAdmissions
+                );
+            </script>
+
+            <!-- Column 7: Kindergarten (New Column) -->
+            <div id="col-kindergarten"></div>
+            <script>
+              document.getElementById("col-kindergarten").innerHTML =
+                renderFooterColumn(
+                  "Primary School",
+                  "Primary School.html",
+                  linksKindergarten
+                );
+            </script>
+
+            <!-- Column 8: Contact Us -->
+            <div id="col-contact"></div>
+            <script>
+              document.getElementById("col-contact").innerHTML =
+                renderFooterColumn("Contact Us", "contact.html", linksContact);
+            </script>
+          </div>
+
+          <!-- 2. SOCIAL MEDIA LINKS -->
+          <div class="social-links">
+            <a href="#">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+              <span>Facebook</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a
+              href="https://www.instagram.com/adarshworldschooldwarka?igsh=MWRjeHc4dWhkZWZrcA=="
+            >
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>Instagram</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+              <span>Twitter</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>LinkedIn</span>
+            </a>
+            <span class="social-divider">|</span>
+            <a href="#">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. ACCREDITATION LOGOS STRIP & WHATSAPP ICON (Full width white strip) -->
+        <div class="accreditation-strip">
+          <div class="logo-container">
+            <!-- Logos - Using '#' as the requested source placeholder -->
+            <img src="#" alt="IB Logo" class="accreditation-logo" />
+            <img src="#" alt="COIS Logo" class="accreditation-logo" />
+            <img src="#" alt="CIS Logo" class="accreditation-logo" />
+            <img src="#" alt="NEASC Logo" class="accreditation-logo" />
+            <img src="#" alt="SAGE Logo" class="accreditation-logo" />
+            <img src="#" alt="LEED Logo" class="accreditation-logo" />
+            <img
+              src="#"
+              alt="Great Place To Work Logo"
+              class="accreditation-logo"
+            />
+            <img src="#" alt="ECIS Logo" class="accreditation-logo" />
+
+            <!-- WhatsApp Icon -->
+            <a href="https://wa.me/" target="_blank" class="whatsapp-btn">
+              <i data-lucide="message-square" class="w-6 h-6 text-white"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!--
+    *** END OF FOOTER CONTENT ***
+-->
+
+    <!-- Script to initialize Lucide icons -->
+    <script>
+      lucide.createIcons();
+    </script>
+    <script>
+      // Category Tab Navigation
+      document.addEventListener("DOMContentLoaded", function () {
+        const categoryTabs = document.querySelectorAll(".category-tab");
+        const categorySections = document.querySelectorAll(".category-section");
+        const galleryItems = document.querySelectorAll(".gallery-item");
+        const modal = document.getElementById("imageModal");
+        const modalImage = document.getElementById("modalImage");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalDescription = document.getElementById("modalDescription");
+        const modalClose = document.getElementById("modalClose");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+
+        let currentCategory = "infrastructure";
+        let currentImages = [];
+        let currentIndex = 0;
+
+        // Show Infrastructure by default
+        document
+          .getElementById("infrastructure-section")
+          .classList.add("active");
+        document
+          .querySelector('.category-tab[data-category="infrastructure"]')
+          .classList.add("active");
+
+        // Category tab click event
+        categoryTabs.forEach((tab) => {
+          tab.addEventListener("click", function () {
+            const category = this.getAttribute("data-category");
+
+            // Remove active class from all tabs and sections
+            categoryTabs.forEach((t) => t.classList.remove("active"));
+            categorySections.forEach((s) => s.classList.remove("active"));
+
+            // Add active class to clicked tab and corresponding section
+            this.classList.add("active");
+            document
+              .getElementById(`${category}-section`)
+              .classList.add("active");
+
+            // Update current category
+            currentCategory = category;
+
+            // Scroll to section
+            document.getElementById(`${category}-section`).scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          });
+        });
+
+        // Gallery image click event
+        galleryItems.forEach((item, index) => {
+          item.addEventListener("click", function () {
+            const src = this.getAttribute("data-src");
+            const title = this.querySelector(".gallery-title").textContent;
+            const description = this.querySelector(
+              ".gallery-description"
+            ).textContent;
+
+            // Get all images in current category
+            const currentSection = document.getElementById(
+              `${currentCategory}-section`
+            );
+            const currentGalleryItems =
+              currentSection.querySelectorAll(".gallery-item");
+            currentImages = Array.from(currentGalleryItems).map((img) => ({
+              src: img.getAttribute("data-src"),
+              title: img.querySelector(".gallery-title").textContent,
+              description: img.querySelector(".gallery-description")
+                .textContent,
+            }));
+
+            // Find current index
+            currentIndex = Array.from(currentGalleryItems).indexOf(this);
+
+            // Update modal content
+            updateModalContent();
+
+            // Show modal
+            modal.style.display = "flex";
+            document.body.style.overflow = "hidden";
+          });
+        });
+
+        // Update modal content
+        function updateModalContent() {
+          if (currentImages.length > 0) {
+            modalImage.src = currentImages[currentIndex].src;
+            modalTitle.textContent = currentImages[currentIndex].title;
+            modalDescription.textContent =
+              currentImages[currentIndex].description;
+          }
+        }
+
+        // Modal navigation
+        prevBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (currentImages.length > 0) {
+            currentIndex =
+              (currentIndex - 1 + currentImages.length) % currentImages.length;
+            updateModalContent();
+          }
+        });
+
+        nextBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (currentImages.length > 0) {
+            currentIndex = (currentIndex + 1) % currentImages.length;
+            updateModalContent();
+          }
+        });
+
+        // Close modal
+        modalClose.addEventListener("click", function () {
+          modal.style.display = "none";
+          document.body.style.overflow = "auto";
+        });
+
+        // Close modal when clicking outside
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) {
+            modal.style.display = "none";
+            document.body.style.overflow = "auto";
+          }
+        });
+
+        // Keyboard navigation
+        document.addEventListener("keydown", function (e) {
+          if (modal.style.display === "flex") {
+            if (e.key === "Escape") {
+              modal.style.display = "none";
+              document.body.style.overflow = "auto";
+            } else if (e.key === "ArrowLeft") {
+              prevBtn.click();
+            } else if (e.key === "ArrowRight") {
+              nextBtn.click();
+            }
+          }
+        });
+
+        // Initialize Wow.js for animations
+        new WOW().init();
+      });
+    </script>
+
+    <!--<< All JS Plugins >>-->
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <!--<< Bootstrap Js >>-->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <!--<< Nice Select Js >>-->
+    <script src="assets/js/jquery.nice-select.min.js"></script>
+    <!--<< Odometer Js >>-->
+    <script src="assets/js/odometer.min.js"></script>
+    <!--<< Appear Js >>-->
+    <script src="assets/js/jquery.appear.min.js"></script>
+    <!--<< Swiper Slider Js >>-->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <!--<< MeanMenu Js >>-->
+    <script src="assets/js/jquery.meanmenu.min.js"></script>
+    <!--<< Magnific Popup Js >>-->
+    <script src="assets/js/jquery.magnific-popup.min.js"></script>
+    <!--<< Circle Progress Js >>-->
+    <script src="assets/js/circle-progress.js"></script>
+    <!--<< Wow Animation Js >>-->
+    <script src="assets/js/wow.min.js"></script>
+    <!--<< Main.js >>-->
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

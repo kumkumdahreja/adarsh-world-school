@@ -161,7 +161,7 @@
                 </li>
 
                 <li><a href="magazine.html">Magazine</a></li>
-                <li><a href="gallery.html">Media Coverage</a></li>
+                <li><a href="media-coverage.html">Media Coverage</a></li>
               </ul>
             </div>
           </div>
@@ -291,7 +291,7 @@
             </li>
 
             <li><a href="magazine.html">Magazine</a></li>
-            <li><a href="gallery.html">Media Coverage</a></li>
+            <li><a href="media-coverage.html">Media Coverage</a></li>
           </ul>
         </details>
 
@@ -599,7 +599,7 @@
                   href: "festival-of-the-year.html",
                 },
                 { label: "Magazine", href: "magazine.html" },
-                { label: "Media Coverage", href: "gallery.html" },
+                { label: "Media Coverage", href: "media-coverage.html" },
               ];
 
               const linksAdmissions = [
@@ -626,7 +626,7 @@
 
               const linksContact = [
                 { label: "Contact", href: "contact.html" },
-                { label: "Apply Now", href: "appy-now.html" },
+                { label: "Apply Now", href: "apply-now.html" },
                 { label: "Work With Us", href: "careers.html" },
               ];
             </script>
@@ -650,7 +650,7 @@
             </script>
 
             <!-- Column 3: Student Life -->
-            <div id="col-student-life"></div>
+            <!-- <div id="col-student-life"></div>
             <script>
               document.getElementById("col-student-life").innerHTML =
                 renderFooterColumn(
@@ -658,20 +658,28 @@
                   "student-life.html",
                   linksStudentLife
                 );
-            </script>
+            </script> -->
 
             <!-- Column 4: Community -->
             <div id="col-community"></div>
             <script>
               document.getElementById("col-community").innerHTML =
-                renderFooterColumn("Community", "#", linksCommunity);
+                renderFooterColumn(
+                  "Community",
+                  "community.html",
+                  linksCommunity
+                );
             </script>
 
             <!-- Column 5: News & Events -->
             <div id="col-news"></div>
             <script>
               document.getElementById("col-news").innerHTML =
-                renderFooterColumn("News & Events", "#", linksNewsEvents);
+                renderFooterColumn(
+                  "News & Events",
+                  "news-and-events.html",
+                  linksNewsEvents
+                );
             </script>
 
             <!-- Column 6: Admissions -->
@@ -711,7 +719,9 @@
               <span>Facebook</span>
             </a>
             <span class="social-divider">|</span>
-            <a href="#">
+            <a
+              href="https://www.instagram.com/adarshworldschooldwarka?igsh=MWRjeHc4dWhkZWZrcA=="
+            >
               <i data-lucide="instagram" class="w-4 h-4"></i>
               <span>Instagram</span>
             </a>

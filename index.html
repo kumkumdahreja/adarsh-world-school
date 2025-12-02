@@ -219,7 +219,7 @@
                   <a href="festival-of-the-year.html">Festival of the Year</a>
                 </li>
                 <li><a href="magazine.html">Magazine</a></li>
-                <li><a href="gallery.html">Media Coverage</a></li>
+                <li><a href="media-coverage.html">Media Coverage</a></li>
               </ul>
             </div>
           </div>
@@ -261,32 +261,23 @@
           <summary>About Us</summary>
           <ul>
             <li><a href="introduction.html">Introduction</a></li>
-            <details class="mobile-sub-dropdown">
-              <summary>Leadership and Governance</summary>
-              <ul>
-                <li><a href="principal-desk.html">Principal's Desk</a></li>
+            <li><a href="principal-desk.html">Principal's Desk</a></li>
 
-                <li>
-                  <a href="school-annual-report.html">School Annual Report</a>
-                </li>
-                <li>
-                  <a href="teacher-training-program.html"
-                    >Teacher Training Program</a
-                  >
-                </li>
-                <li><a href="careers.html">Careers</a></li>
-                <li>
-                  <a href="mandatory-public-disclosure.html"
-                    >Mandatory Public Disclosure</a
-                  >
-                </li>
-              </ul>
-            </details>
-
-            <details class="mobile-sub-dropdown">
-              <summary>Infrastructure</summary>
-              <ul></ul>
-            </details>
+            <li>
+              <a href="school-annual-report.html">School Annual Report</a>
+            </li>
+            <li>
+              <a href="teacher-training-program.html"
+                >Teacher Training Program</a
+              >
+            </li>
+            <li><a href="careers.html">Careers</a></li>
+            <li>
+              <a href="mandatory-public-disclosure.html"
+                >Mandatory Public Disclosure</a
+              >
+            </li>
+            <li><a href="infrastructure.html">Infrastructure</a></li>
             <li>
               <a href="affiliations-and-accreditation.html"
                 >Affiliations & Accreditation</a
@@ -312,21 +303,8 @@
             <li><a href="results.html">Results</a></li>
             <li><a href="student-council.html">Student Council</a></li>
             <li><a href="academic-calendar.html">Academic Calendar</a></li>
-            <details class="mobile-sub-dropdown">
-              <ul>
-                <li><a href="houses.html">Houses</a></li>
-                <li><a href="clubs.html">Clubs</a></li>
-              </ul>
-            </details>
-          </ul>
-        </details>
-
-        <details class="mobile-dropdown">
-          <summary>Student Life</summary>
-          <ul>
-            <li><a href="service-learning.html">Service Learning</a></li>
-            <li><a href="student-council.html">Student Council</a></li>
-            <li><a href="founders-day.html">Founder's Day</a></li>
+            <li><a href="houses.html">Houses</a></li>
+            <li><a href="clubs.html">Clubs</a></li>
           </ul>
         </details>
 
@@ -350,7 +328,7 @@
             </li>
 
             <li><a href="magazine.html">Magazine</a></li>
-            <li><a href="gallery.html">Media Coverage</a></li>
+            <li><a href="media-coverage.html">Media Coverage</a></li>
           </ul>
         </details>
 
@@ -1646,7 +1624,7 @@
           <div class="swiper-slide">
             <div class="instagram-image">
               <img src="assets/img/instagram/01.jpg" alt="img" />
-              <a href="gallery.html" class="icon"
+              <a href="media-coverage.html" class="icon"
                 ><i class="far fa-arrow-right"></i
               ></a>
             </div>
@@ -1654,7 +1632,7 @@
           <div class="swiper-slide">
             <div class="instagram-image">
               <img src="assets/img/instagram/02.jpg" alt="img" />
-              <a href="gallery.html" class="icon"
+              <a href="media-coverage.html" class="icon"
                 ><i class="far fa-arrow-right"></i
               ></a>
             </div>
@@ -1662,7 +1640,7 @@
           <div class="swiper-slide">
             <div class="instagram-image">
               <img src="assets/img/instagram/03.jpg" alt="img" />
-              <a href="gallery.html" class="icon"
+              <a href="media-coverage.html" class="icon"
                 ><i class="far fa-arrow-right"></i
               ></a>
             </div>
@@ -1670,7 +1648,7 @@
           <div class="swiper-slide">
             <div class="instagram-image">
               <img src="assets/img/instagram/04.jpg" alt="img" />
-              <a href="gallery.html" class="icon"
+              <a href="media-coverage.html" class="icon"
                 ><i class="far fa-arrow-right"></i
               ></a>
             </div>
@@ -1678,7 +1656,7 @@
           <div class="swiper-slide">
             <div class="instagram-image">
               <img src="assets/img/instagram/05.jpg" alt="img" />
-              <a href="gallery.html" class="icon"
+              <a href="media-coverage.html" class="icon"
                 ><i class="far fa-arrow-right"></i
               ></a>
             </div>
@@ -1864,7 +1842,7 @@
                   href: "festival-of-the-year.html",
                 },
                 { label: "Magazine", href: "magazine.html" },
-                { label: "Media Coverage", href: "gallery.html" },
+                { label: "Media Coverage", href: "media-coverage.html" },
               ];
 
               const linksAdmissions = [
@@ -1891,7 +1869,7 @@
 
               const linksContact = [
                 { label: "Contact", href: "contact.html" },
-                { label: "Apply Now", href: "appy-now.html" },
+                { label: "Apply Now", href: "apply-now.html" },
                 { label: "Work With Us", href: "careers.html" },
               ];
             </script>
@@ -1915,7 +1893,7 @@
             </script>
 
             <!-- Column 3: Student Life -->
-            <div id="col-student-life"></div>
+            <!-- <div id="col-student-life"></div>
             <script>
               document.getElementById("col-student-life").innerHTML =
                 renderFooterColumn(
@@ -1923,20 +1901,28 @@
                   "student-life.html",
                   linksStudentLife
                 );
-            </script>
+            </script> -->
 
             <!-- Column 4: Community -->
             <div id="col-community"></div>
             <script>
               document.getElementById("col-community").innerHTML =
-                renderFooterColumn("Community", "#", linksCommunity);
+                renderFooterColumn(
+                  "Community",
+                  "community.html",
+                  linksCommunity
+                );
             </script>
 
             <!-- Column 5: News & Events -->
             <div id="col-news"></div>
             <script>
               document.getElementById("col-news").innerHTML =
-                renderFooterColumn("News & Events", "#", linksNewsEvents);
+                renderFooterColumn(
+                  "News & Events",
+                  "news-and-events.html",
+                  linksNewsEvents
+                );
             </script>
 
             <!-- Column 6: Admissions -->
@@ -1976,7 +1962,9 @@
               <span>Facebook</span>
             </a>
             <span class="social-divider">|</span>
-            <a href="#">
+            <a
+              href="https://www.instagram.com/adarshworldschooldwarka?igsh=MWRjeHc4dWhkZWZrcA=="
+            >
               <i data-lucide="instagram" class="w-4 h-4"></i>
               <span>Instagram</span>
             </a>

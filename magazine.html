@@ -39,61 +39,553 @@
     <link rel="stylesheet" href="assets/css/navbar-footer.css" />
 
     <style>
-/* Coming Soon Section Styles */
-.coming-soon-section {
-    position: relative;
-    overflow: hidden;
-}
+      /* Magazine Section Styles */
+      :root {
+        --primary-blue: #2563eb;
+        --primary-dark: #1e40af;
+        --primary-light: #dbeafe;
+        --secondary-green: #10b981;
+        --secondary-orange: #f59e0b;
+        --accent-red: #ef4444;
+        --accent-purple: #8b5cf6;
+        --text-dark: #1f2937;
+        --text-light: #6b7280;
+        --bg-light: #f8fafc;
+        --bg-white: #ffffff;
+        --border-light: #e5e7eb;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+          0 2px 4px -2px rgb(0 0 0 / 0.1);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+          0 4px 6px -4px rgb(0 0 0 / 0.1);
+        --border-radius: 12px;
+        --border-radius-lg: 16px;
+      }
 
-.coming-soon-content {
-    position: relative;
-    z-index: 2;
-}
+      .magazine-section {
+        background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 100%);
+        position: relative;
+        overflow: hidden;
+      }
 
-.btn-light {
-    background: rgba(255, 255, 255, 0.95);
-    border: none;
-    color: var(--theme-blue);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
+      .magazine-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 300px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-blue),
+          var(--primary-dark)
+        );
+        opacity: 0.05;
+        clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
+      }
 
-.btn-light:hover {
-    background: white;
-    color: var(--theme-purple);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
-}
+      .magazine-cards {
+        position: relative;
+        z-index: 1;
+      }
 
-/* Animation for the icon */
-.coming-soon-icon {
-    animation: float 3s ease-in-out infinite;
-}
+      .magazine-card {
+        background: var(--bg-white);
+        border-radius: var(--border-radius-lg);
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        border: 1px solid var(--border-light);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        height: 100%;
+      }
 
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
-}
+      .magazine-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1),
+          0 8px 10px -6px rgb(0 0 0 / 0.1);
+      }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .coming-soon-content h1 {
-        font-size: 2.5rem !important;
-    }
-    
-    .coming-soon-content p.lead {
-        font-size: 1.1rem !important;
-    }
-    
-    .btn-lg {
-        padding: 12px 30px !important;
-        font-size: 1rem !important;
-    }
-}
-</style>
+      .magazine-cover {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cover-image {
+        height: 280px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cover-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .magazine-card:hover .cover-image img {
+        transform: scale(1.05);
+      }
+
+      .cover-overlay {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+      }
+
+      .issue-tag {
+        background: var(--primary-blue);
+        color: white;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: var(--shadow-md);
+      }
+
+      .cover-details {
+        padding: 1.25rem;
+        background: var(--bg-light);
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .issue-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.75rem;
+      }
+
+      .issue-number {
+        color: var(--primary-blue);
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .issue-date {
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      .magazine-stats {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.85rem;
+        color: var(--text-light);
+      }
+
+      .stat-item i {
+        color: var(--primary-blue);
+      }
+
+      .magazine-content {
+        padding: 2rem;
+      }
+
+      .magazine-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+        line-height: 1.2;
+      }
+
+      .magazine-subtitle {
+        color: var(--primary-blue);
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--primary-light);
+      }
+
+      .magazine-description {
+        margin-bottom: 1.5rem;
+      }
+
+      .magazine-description p {
+        color: var(--text-light);
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .magazine-highlights {
+        margin-bottom: 1.5rem;
+        padding: 1.25rem;
+        background: var(--bg-light);
+        border-radius: var(--border-radius);
+        border-left: 4px solid var(--primary-blue);
+      }
+
+      .magazine-highlights h5 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 0.75rem;
+      }
+
+      .highlight-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .highlight-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-dark);
+        font-size: 0.95rem;
+      }
+
+      .highlight-list i {
+        color: var(--secondary-green);
+        font-size: 0.8rem;
+        margin-top: 0.25rem;
+      }
+
+      .magazine-authors {
+        margin-bottom: 1.5rem;
+      }
+
+      .magazine-authors h5 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 0.75rem;
+      }
+
+      .authors-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .author-tag {
+        background: var(--primary-light);
+        color: var(--primary-blue);
+        padding: 4px 12px;
+        border-radius: 16px;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+
+      .magazine-features {
+        margin-bottom: 1.5rem;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem;
+        background: var(--bg-light);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .feature-item:hover {
+        background: var(--primary-light);
+        transform: translateY(-2px);
+      }
+
+      .feature-item i {
+        color: var(--primary-blue);
+        font-size: 1.1rem;
+      }
+
+      .feature-item span {
+        color: var(--text-dark);
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+
+      .magazine-testimonial {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary-light) 0%,
+          #f0f9ff 100%
+        );
+        border-radius: var(--border-radius);
+        border-left: 4px solid var(--secondary-orange);
+      }
+
+      .testimonial-quote {
+        position: relative;
+      }
+
+      .testimonial-quote i {
+        color: var(--secondary-orange);
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+        opacity: 0.7;
+      }
+
+      .testimonial-quote p {
+        color: var(--text-dark);
+        font-style: italic;
+        line-height: 1.6;
+        margin-bottom: 0.75rem;
+      }
+
+      .quote-author {
+        color: var(--text-light);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-align: right;
+      }
+
+      .magazine-actions {
+        text-align: center;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .btn-download-pdf {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-blue),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 14px 28px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow-md);
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .btn-download-pdf:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+        background: linear-gradient(135deg, var(--primary-dark), #1e3a8a);
+      }
+
+      .btn-download-pdf i {
+        font-size: 1.1rem;
+      }
+
+      .file-info {
+        margin-top: 0.75rem;
+      }
+
+      .file-info small {
+        color: var(--text-light);
+        font-size: 0.85rem;
+      }
+
+      .file-info i {
+        color: var(--primary-blue);
+        margin-right: 4px;
+      }
+
+      /* Additional Resources */
+      .additional-resources {
+        margin-top: 4rem;
+        padding-top: 3rem;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .resource-card {
+        text-align: center;
+        padding: 2rem;
+        background: var(--bg-white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-light);
+        transition: all 0.3s ease;
+        height: 100%;
+      }
+
+      .resource-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary-blue);
+      }
+
+      .resource-icon {
+        width: 70px;
+        height: 70px;
+        background: var(--primary-light);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+      }
+
+      .resource-icon i {
+        font-size: 1.75rem;
+        color: var(--primary-blue);
+      }
+
+      .resource-card h4 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: var(--text-dark);
+      }
+
+      .resource-card p {
+        color: var(--text-light);
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+
+      .resource-link {
+        color: var(--primary-blue);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+      }
+
+      .resource-link:hover {
+        color: var(--primary-dark);
+        gap: 8px;
+      }
+
+      /* Download Animation */
+      @keyframes downloadPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .btn-download-pdf.downloading {
+        animation: downloadPulse 1s ease-in-out infinite;
+      }
+
+      /* Download Progress Indicator */
+      .download-progress {
+        width: 100%;
+        height: 4px;
+        background: var(--border-light);
+        border-radius: 2px;
+        margin-top: 0.75rem;
+        overflow: hidden;
+        display: none;
+      }
+
+      .progress-bar {
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--primary-blue),
+          var(--secondary-green)
+        );
+        width: 0%;
+        transition: width 0.3s ease;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .magazine-card {
+          margin-bottom: 2rem;
+        }
+
+        .cover-image {
+          height: 220px;
+        }
+
+        .magazine-title {
+          font-size: 1.5rem;
+        }
+
+        .magazine-content {
+          padding: 1.5rem;
+        }
+
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .btn-download-pdf {
+          padding: 12px 20px;
+          font-size: 0.95rem;
+        }
+
+        .additional-resources .col-lg-4 {
+          margin-bottom: 1.5rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .magazine-stats {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .authors-list {
+          justify-content: center;
+        }
+
+        .cover-details {
+          padding: 1rem;
+        }
+      }
+
+      /* Magazine Colors */
+      .magazine-card:nth-child(1) {
+        border-top: 4px solid var(--accent-purple);
+      }
+
+      .magazine-card:nth-child(2) {
+        border-top: 4px solid var(--secondary-green);
+      }
+
+      .magazine-card:nth-child(1) .issue-tag {
+        background: var(--accent-purple);
+      }
+
+      .magazine-card:nth-child(2) .issue-tag {
+        background: var(--secondary-green);
+      }
+
+      /* Print Styles */
+      @media print {
+        .magazine-actions,
+        .additional-resources {
+          display: none;
+        }
+
+        .magazine-card {
+          break-inside: avoid;
+          box-shadow: none;
+          border: 1px solid #ddd;
+        }
+      }
+    </style>
   </head>
 
   <body>
@@ -111,25 +603,25 @@
       </div>
 
       <label for="menu-toggle" class="hamburger-menu">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
+        <span class="bar" style="background-color: black"></span>
+        <span class="bar" style="background-color: black"></span>
+        <span class="bar" style="background-color: black"></span>
       </label>
 
       <input type="checkbox" id="menu-toggle" class="menu-toggle" />
 
       <div class="nav-links">
-        <a href="index.html">Home</a>
+        <a href="index.html" style="color: black">Home</a>
 
         <div class="dropdown about-us-link">
-          <a href="about.html">About Us</a>
+          <a href="about.html" style="color: black">About Us</a>
           <div class="mega-menu" id="mega-menu-about-us">
             <div class="mega-col">
               <div class="mega-title">About Us</div>
               <ul>
                 <li><a href="introduction.html">Introduction</a></li>
                 <li><a href="principal-desk.html">Principal's Desk</a></li>
-
+                <li><a href="our-philosophy.html">Our Philosophy</a></li>
                 <li>
                   <a href="school-annual-report.html">School Annual Report</a>
                 </li>
@@ -147,7 +639,6 @@
 
                 <li class="has-submenu">
                   <a href="infrastructure.html">Infrastructure</a>
-                  <ul class="submenu"></ul>
                 </li>
                 <li>
                   <a href="affiliations-and-accreditation.html"
@@ -161,7 +652,7 @@
         </div>
 
         <div class="dropdown academics-link">
-          <a href="academics.html">Academics</a>
+          <a href="academics.html" style="color: black">Academics</a>
           <div class="mega-menu" id="mega-menu-academics">
             <div class="mega-col">
               <div class="mega-title">Academics</div>
@@ -191,13 +682,15 @@
         </div>
 
         <div class="dropdown community-link">
-          <a href="community.html">Community</a>
+          <a href="community.html" style="color: black">Community</a>
           <div class="mega-menu" id="mega-menu-community">
             <div class="mega-col">
               <div class="mega-title">Community</div>
               <ul>
                 <li><a href="parents-connect.html">Parents Connect</a></li>
-                <li><a href="https://skooleasy.in/site/userlogin">Portal Login</a></li>
+                <li>
+                  <a href="https://skooleasy.in/site/userlogin">Portal Login</a>
+                </li>
                 <li><a href="alumni.html">Alumni</a></li>
               </ul>
             </div>
@@ -205,7 +698,7 @@
         </div>
 
         <div class="dropdown news-events-link">
-          <a href="news-and-events.html">News & Events</a>
+          <a href="news-and-events.html" style="color: black">News & Events</a>
           <div class="mega-menu" id="mega-menu-news-events">
             <div class="mega-col">
               <div class="mega-title">News & Events</div>
@@ -214,16 +707,15 @@
                 <li>
                   <a href="festival-of-the-year.html">Festival of the Year</a>
                 </li>
-
                 <li><a href="magazine.html">Magazine</a></li>
-                <li><a href="gallery.html">Media Coverage</a></li>
+                <li><a href="media-coverage.html">Media Coverage</a></li>
               </ul>
             </div>
           </div>
         </div>
 
         <div class="dropdown admissions-link">
-          <a href="admissions.html">Admissions</a>
+          <a href="admissions.html" style="color: black">Admissions</a>
           <div class="mega-menu" id="mega-menu-admissions">
             <div class="mega-col">
               <div class="mega-title">Admissions</div>
@@ -232,7 +724,7 @@
                 <li>
                   <a href="transport-facility.html">Transport Facility</a>
                 </li>
-                
+
                 <li><a href="faq.html">FAQs</a></li>
                 <li><a href="apply-now.html">Apply Now</a></li>
               </ul>
@@ -240,10 +732,10 @@
           </div>
         </div>
 
-        <a href="primary-school.html">Primary School</a>
+        <a href="primary-school.html" style="color: black">Primary School</a>
 
-        <a href="student-life.html">Student Life</a>
-        <a href="contact.html">Contact</a>
+        <a href="student-life.html" style="color: black">Student Life</a>
+        <a href="contact.html" style="color: black">Contact</a>
       </div>
 
       <div class="nav-buttons">
@@ -258,32 +750,23 @@
           <summary>About Us</summary>
           <ul>
             <li><a href="introduction.html">Introduction</a></li>
-            <details class="mobile-sub-dropdown">
-              <summary>Leadership and Governance</summary>
-              <ul>
-                <li><a href="principal-desk.html">Principal's Desk</a></li>
+            <li><a href="principal-desk.html">Principal's Desk</a></li>
 
-                <li>
-                  <a href="school-annual-report.html">School Annual Report</a>
-                </li>
-                <li>
-                  <a href="teacher-training-program.html"
-                    >Teacher Training Program</a
-                  >
-                </li>
-                <li><a href="careers.html">Careers</a></li>
-                <li>
-                  <a href="mandatory-public-disclosure.html"
-                    >Mandatory Public Disclosure</a
-                  >
-                </li>
-              </ul>
-            </details>
-
-            <details class="mobile-sub-dropdown">
-              <summary>Infrastructure</summary>
-              <ul></ul>
-            </details>
+            <li>
+              <a href="school-annual-report.html">School Annual Report</a>
+            </li>
+            <li>
+              <a href="teacher-training-program.html"
+                >Teacher Training Program</a
+              >
+            </li>
+            <li><a href="careers.html">Careers</a></li>
+            <li>
+              <a href="mandatory-public-disclosure.html"
+                >Mandatory Public Disclosure</a
+              >
+            </li>
+            <li><a href="infrastructure.html">Infrastructure</a></li>
             <li>
               <a href="affiliations-and-accreditation.html"
                 >Affiliations & Accreditation</a
@@ -309,12 +792,8 @@
             <li><a href="results.html">Results</a></li>
             <li><a href="student-council.html">Student Council</a></li>
             <li><a href="academic-calendar.html">Academic Calendar</a></li>
-            <details class="mobile-sub-dropdown">
-              <ul>
-                <li><a href="houses.html">Houses</a></li>
-                <li><a href="clubs.html">Clubs</a></li>
-              </ul>
-            </details>
+            <li><a href="houses.html">Houses</a></li>
+            <li><a href="clubs.html">Clubs</a></li>
           </ul>
         </details>
 
@@ -322,7 +801,9 @@
           <summary>Community</summary>
           <ul>
             <li><a href="parents-connect.html">Parents Connect</a></li>
-            <li><a href="https://skooleasy.in/site/userlogin">Portal Login</a></li>
+            <li>
+              <a href="https://skooleasy.in/site/userlogin">Portal Login</a>
+            </li>
             <li><a href="alumni.html">Alumni</a></li>
           </ul>
         </details>
@@ -336,7 +817,7 @@
             </li>
 
             <li><a href="magazine.html">Magazine</a></li>
-            <li><a href="gallery.html">Media Coverage</a></li>
+            <li><a href="media-coverage.html">Media Coverage</a></li>
           </ul>
         </details>
 
@@ -345,7 +826,7 @@
           <ul>
             <li><a href="fee-structure.html">Fee Structure</a></li>
             <li><a href="transport-facility.html">Transport Facility</a></li>
-            
+
             <li><a href="faq.html">FAQs</a></li>
             <li><a href="apply-now.html">Apply Now</a></li>
           </ul>
@@ -362,48 +843,290 @@
       </div>
     </nav>
 
-<!-- Coming Soon Section -->
-<section class="coming-soon-section" style="background: linear-gradient(135deg, var(--theme-blue) 0%, var(--theme-purple) 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative;">
-    <!-- Background Pattern -->
-    <div class="bg-pattern" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.1; background-image: url('data:image/svg+xml,<svg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"none\" fill-rule=\"evenodd\"><circle fill=\"%23FFFFFF\" cx=\"30\" cy=\"30\" r=\"2\"/></g></svg>');"></div>
-    
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-8 col-md-10 text-center">
-                <!-- Main Content -->
-                <div class="coming-soon-content text-white">
-                    <!-- Icon -->
-                    <div class="coming-soon-icon mb-4">
-                        <i class="fas fa-cogs" style="font-size: 4rem; opacity: 0.8;"></i>
-                    </div>
-                    
-                    <!-- Heading -->
-                    <h1 class="display-4 fw-bold mb-4">Coming Soon</h1>
-                    
-                    <!-- Message -->
-                    <p class="lead mb-5" style="font-size: 1.25rem; opacity: 0.9;">
-                        We're working hard to bring you something amazing. This section is currently under development and will be available shortly.
-                    </p>
-                    
-                    <!-- Back to Home Button -->
-                    <div class="action-buttons">
-                        <a href="index.html" class="btn btn-light btn-lg px-5 py-3 fw-semibold" style="border-radius: 50px; transition: all 0.3s ease;">
-                            <i class="fas fa-home me-2"></i>
-                            Back to Home
-                        </a>
-                    </div>
-                    
-                    <!-- Additional Info -->
-                    <div class="additional-info mt-5 pt-4" style="border-top: 1px solid rgba(255,255,255,0.2);">
-                        <p class="mb-0" style="opacity: 0.7; font-size: 0.9rem;">
-                            Thank you for your patience. We'll be back soon!
-                        </p>
-                    </div>
-                </div>
-            </div>
+    <!-- Magazine Section Start -->
+    <section class="magazine-section section-padding fix">
+      <div class="container">
+        <div class="section-title text-center">
+          <h6 class="wow fadeInUp">School Magazine</h6>
+          <h2 class="wow fadeInUp" data-wow-delay=".3s">
+            Student Publications & Career Insights
+          </h2>
+          <p class="wow fadeInUp" data-wow-delay=".5s">
+            Explore our student publications and career guidance resources.
+            Download insightful magazines created by our talented students and
+            explore career opportunities.
+          </p>
         </div>
-    </div>
-</section>
+
+        <div class="magazine-cards">
+          <div class="row g-5 justify-content-center">
+            <!-- Magazine Card 1 -->
+            <div class="col-lg-6 col-md-6">
+              <div class="magazine-card wow fadeInUp" data-wow-delay=".3s">
+                <div class="magazine-cover">
+                  <div class="cover-image">
+                    <img
+                      src="assets/img/aws/PHOTO-2025-05-27-19-34-52-1.jpg"
+                      alt="I'm Not Really Into Politics Magazine"
+                    />
+                    <div class="cover-overlay">
+                      <span class="issue-tag">Student Edition</span>
+                    </div>
+                  </div>
+                  <!-- <div class="cover-details">
+                                <div class="issue-info">
+                                    <span class="issue-number">Vol. 3, Issue 1</span>
+                                    <span class="issue-date">March 2024</span>
+                                </div>
+                                <div class="magazine-stats">
+                                    <div class="stat-item">
+                                        <i class="fas fa-file-pdf"></i>
+                                        <span>24 Pages</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <i class="fas fa-download"></i>
+                                        <span>850+ Downloads</span>
+                                    </div>
+                                </div>
+                            </div> -->
+                </div>
+
+                <div class="magazine-content">
+                  <h3 class="magazine-title">"I'm Not Really Into Politics"</h3>
+                  <div class="magazine-subtitle">
+                    A Youth Perspective on Civic Engagement
+                  </div>
+
+                  <div class="magazine-description">
+                    <p>
+                      This thought-provoking magazine challenges the notion that
+                      young people are apathetic about politics. Created
+                      entirely by AWS students, it explores what politics means
+                      to today's youth and how they engage with civic issues in
+                      their own unique ways.
+                    </p>
+                  </div>
+
+                  <div class="magazine-highlights">
+                    <h5>Inside This Issue:</h5>
+                    <ul class="highlight-list">
+                      <li>
+                        <i class="fas fa-check"></i> Interviews with young
+                        activists
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i> Understanding local
+                        governance
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i> Student opinions on current
+                        affairs
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i> How to make your voice
+                        heard
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="magazine-authors">
+                    <h5>Student Editorial Team:</h5>
+                    <div class="authors-list">
+                      <span class="author-tag">Adhya Sharma (Editor)</span>
+                      <span class="author-tag">Deeksha Middha</span>
+                      <span class="author-tag">Ira Pandey</span>
+                      <span class="author-tag">+ 8 Contributors</span>
+                    </div>
+                  </div>
+
+                  <div class="magazine-actions">
+                    <a
+                      href="assets/documents/im-not-really-into-politics.pdf"
+                      class="btn-download-pdf"
+                      download
+                    >
+                      <i class="fas fa-download"></i>
+                      Download Magazine
+                    </a>
+                    <div class="file-info">
+                      <small
+                        ><i class="fas fa-info-circle"></i> High-quality
+                        print-ready PDF</small
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Magazine Card 2 -->
+            <div class="col-lg-6 col-md-6">
+              <div class="magazine-card wow fadeInUp" data-wow-delay=".5s">
+                <div class="magazine-cover">
+                  <div class="cover-image">
+                    <img
+                      src="assets/img/aws/IMG_9694.jpg"
+                      alt="Career Fair 2024 Magazine"
+                    />
+                    <div class="cover-overlay">
+                      <span class="issue-tag">Special Edition</span>
+                    </div>
+                  </div>
+                  <!-- <div class="cover-details">
+                                <div class="issue-info">
+                                    <span class="issue-number">Career Guide 2024</span>
+                                    <span class="issue-date">November 2024</span>
+                                </div>
+                                <div class="magazine-stats">
+                                    <div class="stat-item">
+                                        <i class="fas fa-file-pdf"></i>
+                                        <span>32 Pages</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <i class="fas fa-download"></i>
+                                        <span>1200+ Downloads</span>
+                                    </div>
+                                </div>
+                            </div> -->
+                </div>
+
+                <div class="magazine-content">
+                  <h3 class="magazine-title">"Career Fair 2024"</h3>
+                  <div class="magazine-subtitle">
+                    Your Guide to Future Opportunities
+                  </div>
+
+                  <div class="magazine-description">
+                    <p>
+                      Comprehensive coverage of AWS Career Fair 2024 featuring
+                      industry experts, alumni success stories, and essential
+                      career guidance for students. This magazine serves as a
+                      valuable resource for career planning and professional
+                      development.
+                    </p>
+                  </div>
+
+                  <div class="magazine-highlights">
+                    <h5>Featured Content:</h5>
+                    <ul class="highlight-list">
+                      <li>
+                        <i class="fas fa-check"></i> Interviews with industry
+                        leaders
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i> Emerging career trends
+                        2024-25
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i> Alumni success stories
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i> College admission guidance
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="magazine-features">
+                    <div class="feature-grid">
+                      <div class="feature-item">
+                        <i class="fas fa-user-tie"></i>
+                        <span>15+ Industries</span>
+                      </div>
+                      <div class="feature-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>25+ Colleges</span>
+                      </div>
+                      <div class="feature-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Career Trends</span>
+                      </div>
+                      <div class="feature-item">
+                        <i class="fas fa-handshake"></i>
+                        <span>Networking Tips</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="magazine-testimonial">
+                    <div class="testimonial-quote">
+                      <i class="fas fa-quote-left"></i>
+                      <p>
+                        "The Career Fair magazine was instrumental in helping me
+                        choose my career path. The alumni interviews were
+                        particularly inspiring!"
+                      </p>
+                      <div class="quote-author">- Class XII Student</div>
+                    </div>
+                  </div>
+
+                  <div class="magazine-actions">
+                    <a
+                      href="assets/documents/career-fair-2024.pdf"
+                      class="btn-download-pdf"
+                      download
+                    >
+                      <i class="fas fa-download"></i>
+                      Download Guide
+                    </a>
+                    <div class="file-info">
+                      <small
+                        ><i class="fas fa-info-circle"></i> Includes interactive
+                        elements</small
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Resources -->
+        <div class="additional-resources">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="resource-card wow fadeInUp" data-wow-delay=".3s">
+                <div class="resource-icon">
+                  <i class="fas fa-history"></i>
+                </div>
+                <h4>Archive</h4>
+                <p>
+                  Access previous issues of AWS student magazines and
+                  publications
+                </p>
+                <a href="#" class="resource-link">Browse Archive →</a>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="resource-card wow fadeInUp" data-wow-delay=".5s">
+                <div class="resource-icon">
+                  <i class="fas fa-pen-nib"></i>
+                </div>
+                <h4>Contribute</h4>
+                <p>
+                  Interested in writing for our next magazine? Submit your
+                  articles here
+                </p>
+                <a href="#" class="resource-link">Submit Article →</a>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="resource-card wow fadeInUp" data-wow-delay=".7s">
+                <div class="resource-icon">
+                  <i class="fas fa-newspaper"></i>
+                </div>
+                <h4>Subscribe</h4>
+                <p>
+                  Get notified when new magazines are published. Join our
+                  mailing list
+                </p>
+                <a href="#" class="resource-link">Subscribe Now →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Marquee Section Start -->
     <div class="marquee-section">
@@ -485,7 +1208,7 @@
       </div>
     </div>
 
-        <!-- Footer Section Start -->
+    <!-- Footer Section Start -->
     <footer class="footer-base">
       <div
         class="footer-bg-container"
@@ -528,37 +1251,54 @@
               const linksAboutUs = [
                 { label: "Introduction", href: "introduction.html" },
                 { label: "Infrastructure", href: "infrastructure.html" },
-                { label: "Affiliations & Accreditation", href: "affiliation-and-accreditation.html" },
+                {
+                  label: "Affiliations & Accreditation",
+                  href: "affiliation-and-accreditation.html",
+                },
                 { label: "Awards & Honors", href: "awards-and-honors.html" },
               ];
 
               const linksAcademics = [
                 { label: "School Rules", href: "school-rules.html" },
-                { label: "List of Books & Stationery", href: "list-of-books-and-stationery.html" },
-                { label: "Assessment Promotion", href: "assessment-promotion.html" },
+                {
+                  label: "List of Books & Stationery",
+                  href: "list-of-books-and-stationery.html",
+                },
+                {
+                  label: "Assessment Promotion",
+                  href: "assessment-promotion.html",
+                },
                 { label: "Results", href: "results.html" },
                 { label: "Academic Calendar", href: "academic-calendar.html" },
                 { label: "Student Council", href: "student-council.html" },
               ];
 
-
               const linksCommunity = [
                 { label: "Parents Connect", href: "parents-connect.html" },
-                { label: "Portals", href: "https://skooleasy.in/site/userlogin" },
+                {
+                  label: "Portals",
+                  href: "https://skooleasy.in/site/userlogin",
+                },
                 { label: "Alumni", href: "alumni.html" },
               ];
 
               const linksNewsEvents = [
                 { label: "Newsfeed", href: "news.html" },
                 { label: "Upcoming Events", href: "event.html" },
-                { label: "Festival of the Year", href: "festival-of-the-year.html" },
+                {
+                  label: "Festival of the Year",
+                  href: "festival-of-the-year.html",
+                },
                 { label: "Magazine", href: "magazine.html" },
-                { label: "Media Coverage", href: "gallery.html" },
+                { label: "Media Coverage", href: "media-coverage.html" },
               ];
 
               const linksAdmissions = [
                 { label: "Fee Structure", href: "fee-structure.html" },
-                { label: "Transport Facility", href: "transport-facility.html" },
+                {
+                  label: "Transport Facility",
+                  href: "transport-facility.html",
+                },
                 { label: "FAQs", href: "faq.html" },
                 { label: "Apply Now", href: "apply-now.html" },
               ];
@@ -567,14 +1307,17 @@
               const linksKindergarten = [
                 { label: "Admissions", href: "admissions.html" },
                 { label: "Fee Structure", href: "fee-structure.html" },
-                { label: "Transport Facility", href: "transport-facility.html" },
+                {
+                  label: "Transport Facility",
+                  href: "transport-facility.html",
+                },
                 { label: "FAQs", href: "faq.html" },
                 { label: "Apply Now", href: "apply-now.html" },
               ];
 
               const linksContact = [
                 { label: "Contact", href: "contact.html" },
-                { label: "Apply Now", href: "appy-now.html" },
+                { label: "Apply Now", href: "apply-now.html" },
                 { label: "Work With Us", href: "careers.html" },
               ];
             </script>
@@ -598,7 +1341,7 @@
             </script>
 
             <!-- Column 3: Student Life -->
-            <div id="col-student-life"></div>
+            <!-- <div id="col-student-life"></div>
             <script>
               document.getElementById("col-student-life").innerHTML =
                 renderFooterColumn(
@@ -606,20 +1349,28 @@
                   "student-life.html",
                   linksStudentLife
                 );
-            </script>
+            </script> -->
 
             <!-- Column 4: Community -->
             <div id="col-community"></div>
             <script>
               document.getElementById("col-community").innerHTML =
-                renderFooterColumn("Community", "#", linksCommunity);
+                renderFooterColumn(
+                  "Community",
+                  "community.html",
+                  linksCommunity
+                );
             </script>
 
             <!-- Column 5: News & Events -->
             <div id="col-news"></div>
             <script>
               document.getElementById("col-news").innerHTML =
-                renderFooterColumn("News & Events", "#", linksNewsEvents);
+                renderFooterColumn(
+                  "News & Events",
+                  "news-and-events.html",
+                  linksNewsEvents
+                );
             </script>
 
             <!-- Column 6: Admissions -->
@@ -659,7 +1410,9 @@
               <span>Facebook</span>
             </a>
             <span class="social-divider">|</span>
-            <a href="#">
+            <a
+              href="https://www.instagram.com/adarshworldschooldwarka?igsh=MWRjeHc4dWhkZWZrcA=="
+            >
               <i data-lucide="instagram" class="w-4 h-4"></i>
               <span>Instagram</span>
             </a>
@@ -713,6 +1466,162 @@
     <!-- Script to initialize Lucide icons -->
     <script>
       lucide.createIcons();
+    </script>
+    <script>
+      // Magazine Section Interactive Features
+      document.addEventListener("DOMContentLoaded", function () {
+        // PDF Download with Progress Indicator
+        const downloadButtons = document.querySelectorAll(".btn-download-pdf");
+
+        downloadButtons.forEach((button) => {
+          button.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const pdfUrl = this.getAttribute("href");
+            const fileName = this.textContent.includes("Politics")
+              ? "AWS-Magazine-Politics.pdf"
+              : "AWS-Career-Fair-2024.pdf";
+
+            // Create progress indicator
+            const progressDiv = document.createElement("div");
+            progressDiv.className = "download-progress";
+            progressDiv.innerHTML = '<div class="progress-bar"></div>';
+
+            this.parentNode.appendChild(progressDiv);
+            progressDiv.style.display = "block";
+
+            // Show downloading state
+            const originalText = this.innerHTML;
+            this.innerHTML =
+              '<i class="fas fa-spinner fa-spin"></i> Preparing Download...';
+            this.classList.add("downloading");
+            this.disabled = true;
+
+            // Simulate download progress
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+              progress += 5;
+              progressDiv.querySelector(".progress-bar").style.width =
+                progress + "%";
+
+              if (progress >= 95) {
+                clearInterval(progressInterval);
+
+                // Create download link
+                const link = document.createElement("a");
+                link.href = pdfUrl;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // Complete download
+                setTimeout(() => {
+                  progressDiv.querySelector(".progress-bar").style.width =
+                    "100%";
+                  this.innerHTML =
+                    '<i class="fas fa-check"></i> Download Complete!';
+                  this.classList.remove("downloading");
+
+                  // Reset after 2 seconds
+                  setTimeout(() => {
+                    progressDiv.style.display = "none";
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                  }, 2000);
+                }, 500);
+              }
+            }, 50);
+          });
+        });
+
+        // Magazine Card Hover Effects
+        const magazineCards = document.querySelectorAll(".magazine-card");
+
+        magazineCards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.zIndex = "10";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.zIndex = "1";
+          });
+        });
+
+        // Resource Card Animations
+        const resourceCards = document.querySelectorAll(".resource-card");
+
+        resourceCards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            const icon = this.querySelector(".resource-icon i");
+            icon.style.transform = "scale(1.1)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            const icon = this.querySelector(".resource-icon i");
+            icon.style.transform = "scale(1)";
+          });
+        });
+
+        // Smooth Scroll for Links
+        const resourceLinks = document.querySelectorAll(".resource-link");
+
+        resourceLinks.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            if (this.getAttribute("href").startsWith("#")) {
+              e.preventDefault();
+              const targetId = this.getAttribute("href");
+              const targetSection = document.querySelector(targetId);
+
+              if (targetSection) {
+                targetSection.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
+              }
+            }
+          });
+        });
+
+        // Magazine Statistics Counter
+        const statNumbers = document.querySelectorAll(".stat-item span");
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const statSpan = entry.target;
+                const text = statSpan.textContent;
+                const numberMatch = text.match(/\d+/);
+
+                if (numberMatch) {
+                  const target = parseInt(numberMatch[0]);
+                  let current = 0;
+                  const duration = 2000;
+                  const increment = target / (duration / 16);
+
+                  const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                      statSpan.textContent = text;
+                      clearInterval(timer);
+                    } else {
+                      statSpan.textContent = text.replace(
+                        /\d+/,
+                        Math.floor(current) + "+"
+                      );
+                    }
+                  }, 16);
+                }
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.5 }
+        );
+
+        statNumbers.forEach((stat) => observer.observe(stat));
+      });
     </script>
 
     <!--<< All JS Plugins >>-->

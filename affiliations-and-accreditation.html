@@ -129,7 +129,7 @@
               <ul>
                 <li><a href="introduction.html">Introduction</a></li>
                 <li><a href="principal-desk.html">Principal's Desk</a></li>
-
+                <li><a href="our-philosophy.html">Our Philosophy</a></li>
                 <li>
                   <a href="school-annual-report.html">School Annual Report</a>
                 </li>
@@ -147,7 +147,6 @@
 
                 <li class="has-submenu">
                   <a href="infrastructure.html">Infrastructure</a>
-                  <ul class="submenu"></ul>
                 </li>
                 <li>
                   <a href="affiliations-and-accreditation.html"
@@ -197,7 +196,9 @@
               <div class="mega-title">Community</div>
               <ul>
                 <li><a href="parents-connect.html">Parents Connect</a></li>
-                <li><a href="https://skooleasy.in/site/userlogin">Portal Login</a></li>
+                <li>
+                  <a href="https://skooleasy.in/site/userlogin">Portal Login</a>
+                </li>
                 <li><a href="alumni.html">Alumni</a></li>
               </ul>
             </div>
@@ -214,9 +215,8 @@
                 <li>
                   <a href="festival-of-the-year.html">Festival of the Year</a>
                 </li>
-
                 <li><a href="magazine.html">Magazine</a></li>
-                <li><a href="gallery.html">Media Coverage</a></li>
+                <li><a href="media-coverage.html">Media Coverage</a></li>
               </ul>
             </div>
           </div>
@@ -232,7 +232,7 @@
                 <li>
                   <a href="transport-facility.html">Transport Facility</a>
                 </li>
-                
+
                 <li><a href="faq.html">FAQs</a></li>
                 <li><a href="apply-now.html">Apply Now</a></li>
               </ul>
@@ -258,10 +258,7 @@
           <summary>About Us</summary>
           <ul>
             <li><a href="introduction.html">Introduction</a></li>
-            <details class="mobile-sub-dropdown">
-              <summary>Leadership and Governance</summary>
-              <ul>
-                <li><a href="principal-desk.html">Principal's Desk</a></li>
+            <li><a href="principal-desk.html">Principal's Desk</a></li>
 
                 <li>
                   <a href="school-annual-report.html">School Annual Report</a>
@@ -277,13 +274,7 @@
                     >Mandatory Public Disclosure</a
                   >
                 </li>
-              </ul>
-            </details>
-
-            <details class="mobile-sub-dropdown">
-              <summary>Infrastructure</summary>
-              <ul></ul>
-            </details>
+                <li><a href="infrastructure.html">Infrastructure</a></li>
             <li>
               <a href="affiliations-and-accreditation.html"
                 >Affiliations & Accreditation</a
@@ -309,20 +300,19 @@
             <li><a href="results.html">Results</a></li>
             <li><a href="student-council.html">Student Council</a></li>
             <li><a href="academic-calendar.html">Academic Calendar</a></li>
-            <details class="mobile-sub-dropdown">
-              <ul>
-                <li><a href="houses.html">Houses</a></li>
+            <li><a href="houses.html">Houses</a></li>
                 <li><a href="clubs.html">Clubs</a></li>
-              </ul>
-            </details>
           </ul>
         </details>
+
 
         <details class="mobile-dropdown">
           <summary>Community</summary>
           <ul>
             <li><a href="parents-connect.html">Parents Connect</a></li>
-            <li><a href="https://skooleasy.in/site/userlogin">Portal Login</a></li>
+            <li>
+              <a href="https://skooleasy.in/site/userlogin">Portal Login</a>
+            </li>
             <li><a href="alumni.html">Alumni</a></li>
           </ul>
         </details>
@@ -336,7 +326,7 @@
             </li>
 
             <li><a href="magazine.html">Magazine</a></li>
-            <li><a href="gallery.html">Media Coverage</a></li>
+            <li><a href="media-coverage.html">Media Coverage</a></li>
           </ul>
         </details>
 
@@ -345,7 +335,7 @@
           <ul>
             <li><a href="fee-structure.html">Fee Structure</a></li>
             <li><a href="transport-facility.html">Transport Facility</a></li>
-            
+
             <li><a href="faq.html">FAQs</a></li>
             <li><a href="apply-now.html">Apply Now</a></li>
           </ul>
@@ -528,37 +518,54 @@
               const linksAboutUs = [
                 { label: "Introduction", href: "introduction.html" },
                 { label: "Infrastructure", href: "infrastructure.html" },
-                { label: "Affiliations & Accreditation", href: "affiliation-and-accreditation.html" },
+                {
+                  label: "Affiliations & Accreditation",
+                  href: "affiliation-and-accreditation.html",
+                },
                 { label: "Awards & Honors", href: "awards-and-honors.html" },
               ];
 
               const linksAcademics = [
                 { label: "School Rules", href: "school-rules.html" },
-                { label: "List of Books & Stationery", href: "list-of-books-and-stationery.html" },
-                { label: "Assessment Promotion", href: "assessment-promotion.html" },
+                {
+                  label: "List of Books & Stationery",
+                  href: "list-of-books-and-stationery.html",
+                },
+                {
+                  label: "Assessment Promotion",
+                  href: "assessment-promotion.html",
+                },
                 { label: "Results", href: "results.html" },
                 { label: "Academic Calendar", href: "academic-calendar.html" },
                 { label: "Student Council", href: "student-council.html" },
               ];
 
-
               const linksCommunity = [
                 { label: "Parents Connect", href: "parents-connect.html" },
-                { label: "Portals", href: "https://skooleasy.in/site/userlogin" },
+                {
+                  label: "Portals",
+                  href: "https://skooleasy.in/site/userlogin",
+                },
                 { label: "Alumni", href: "alumni.html" },
               ];
 
               const linksNewsEvents = [
                 { label: "Newsfeed", href: "news.html" },
                 { label: "Upcoming Events", href: "event.html" },
-                { label: "Festival of the Year", href: "festival-of-the-year.html" },
+                {
+                  label: "Festival of the Year",
+                  href: "festival-of-the-year.html",
+                },
                 { label: "Magazine", href: "magazine.html" },
-                { label: "Media Coverage", href: "gallery.html" },
+                { label: "Media Coverage", href: "media-coverage.html" },
               ];
 
               const linksAdmissions = [
                 { label: "Fee Structure", href: "fee-structure.html" },
-                { label: "Transport Facility", href: "transport-facility.html" },
+                {
+                  label: "Transport Facility",
+                  href: "transport-facility.html",
+                },
                 { label: "FAQs", href: "faq.html" },
                 { label: "Apply Now", href: "apply-now.html" },
               ];
@@ -567,14 +574,17 @@
               const linksKindergarten = [
                 { label: "Admissions", href: "admissions.html" },
                 { label: "Fee Structure", href: "fee-structure.html" },
-                { label: "Transport Facility", href: "transport-facility.html" },
+                {
+                  label: "Transport Facility",
+                  href: "transport-facility.html",
+                },
                 { label: "FAQs", href: "faq.html" },
                 { label: "Apply Now", href: "apply-now.html" },
               ];
 
               const linksContact = [
                 { label: "Contact", href: "contact.html" },
-                { label: "Apply Now", href: "appy-now.html" },
+                { label: "Apply Now", href: "apply-now.html" },
                 { label: "Work With Us", href: "careers.html" },
               ];
             </script>
@@ -598,7 +608,7 @@
             </script>
 
             <!-- Column 3: Student Life -->
-            <div id="col-student-life"></div>
+            <!-- <div id="col-student-life"></div>
             <script>
               document.getElementById("col-student-life").innerHTML =
                 renderFooterColumn(
@@ -606,20 +616,20 @@
                   "student-life.html",
                   linksStudentLife
                 );
-            </script>
+            </script> -->
 
             <!-- Column 4: Community -->
             <div id="col-community"></div>
             <script>
               document.getElementById("col-community").innerHTML =
-                renderFooterColumn("Community", "#", linksCommunity);
+                renderFooterColumn("Community", "community.html", linksCommunity);
             </script>
 
             <!-- Column 5: News & Events -->
             <div id="col-news"></div>
             <script>
               document.getElementById("col-news").innerHTML =
-                renderFooterColumn("News & Events", "#", linksNewsEvents);
+                renderFooterColumn("News & Events", "news-and-events.html", linksNewsEvents);
             </script>
 
             <!-- Column 6: Admissions -->
@@ -659,7 +669,7 @@
               <span>Facebook</span>
             </a>
             <span class="social-divider">|</span>
-            <a href="#">
+            <a href="https://www.instagram.com/adarshworldschooldwarka?igsh=MWRjeHc4dWhkZWZrcA==">
               <i data-lucide="instagram" class="w-4 h-4"></i>
               <span>Instagram</span>
             </a>

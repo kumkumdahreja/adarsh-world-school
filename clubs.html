@@ -39,6 +39,31 @@
     <link rel="stylesheet" href="assets/css/navbar-footer.css" />
 
     <style>
+      /* Define CSS Variables */
+      :root {
+        /* Primary Colors */
+        --theme-blue: #2c5aa0;
+        --theme-dark-blue: #1a3a6b;
+        --theme-green: #28a745;
+        --theme-green-2: #20c997;
+        --theme-green-3: #198754;
+        --theme-red: #dc3545;
+        --theme-yellow: #ffc107;
+        --theme-orange: #fd7e14;
+        --theme-purple: #6f42c1;
+        --theme-blue-2: #17a2b8;
+
+        /* Neutral Colors */
+        --white: #ffffff;
+        --bg: #f8f9fa;
+        --bg2: #e9ecef;
+        --header: #343a40;
+        --text: #6c757d;
+
+        /* Shadows */
+        ---box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
       /* Club Cards Styling */
       .club-card {
         background: var(--white);
@@ -52,6 +77,7 @@
         flex-direction: column;
         position: relative;
         overflow: hidden;
+        border: 1px solid #e9ecef;
       }
 
       .club-card::before {
@@ -67,7 +93,7 @@
 
       .club-card:hover {
         transform: translateY(-10px);
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
       }
 
       .club-card:hover::before {
@@ -85,6 +111,7 @@
         color: var(--white);
         font-size: 2rem;
         transition: all 0.3s ease;
+        background: var(--theme-blue);
       }
 
       .club-card:hover .club-icon {
@@ -95,6 +122,7 @@
         color: var(--header);
         margin-bottom: 15px;
         font-size: 1.5rem;
+        font-weight: 700;
       }
 
       .club-card p {
@@ -102,6 +130,7 @@
         margin-bottom: 20px;
         line-height: 1.6;
         flex-grow: 1;
+        font-size: 0.95rem;
       }
 
       .club-features {
@@ -109,6 +138,7 @@
         flex-direction: column;
         gap: 8px;
         margin-bottom: 25px;
+        text-align: left;
       }
 
       .club-features span {
@@ -122,6 +152,7 @@
         color: var(--theme-green);
         margin-right: 8px;
         font-size: 0.8rem;
+        min-width: 16px;
       }
 
       .club-actions {
@@ -129,6 +160,7 @@
         justify-content: space-between;
         align-items: center;
         margin-top: auto;
+        gap: 15px;
       }
 
       .club-btn {
@@ -140,11 +172,15 @@
         font-weight: 600;
         transition: all 0.3s ease;
         border: 2px solid var(--theme-blue);
+        font-size: 0.9rem;
+        flex: 1;
+        text-align: center;
       }
 
       .club-btn:hover {
         background: transparent;
         color: var(--theme-blue);
+        transform: translateY(-2px);
       }
 
       .club-link {
@@ -155,6 +191,9 @@
         display: flex;
         align-items: center;
         gap: 5px;
+        font-size: 0.9rem;
+        flex: 1;
+        justify-content: center;
       }
 
       .club-link:hover {
@@ -173,6 +212,15 @@
         display: flex;
         align-items: flex-start;
         gap: 20px;
+        padding: 20px;
+        background: var(--white);
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+      }
+
+      .benefit-item:hover {
+        transform: translateX(10px);
       }
 
       .benefit-icon {
@@ -191,16 +239,31 @@
         color: var(--header);
         margin-bottom: 8px;
         font-size: 1.2rem;
+        font-weight: 700;
       }
 
       .benefit-text p {
         color: var(--text);
         margin: 0;
         line-height: 1.6;
+        font-size: 0.95rem;
       }
 
       .benefits-image {
         position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+      }
+
+      .benefits-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 15px;
+        transition: transform 0.3s ease;
+      }
+
+      .benefits-image:hover img {
+        transform: scale(1.05);
       }
 
       .floating-elements {
@@ -222,6 +285,7 @@
         color: var(--white);
         font-size: 1.5rem;
         animation: float 3s ease-in-out infinite;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
       }
 
       .element-1 {
@@ -253,11 +317,29 @@
         }
       }
 
+      /* Section Styling */
+      .clubs-section {
+        background: var(--bg) !important;
+      }
+
+      .benefits-section {
+        background: var(--white) !important;
+      }
+
+      /* Marquee Section */
+      .marquee-section {
+        overflow: hidden;
+      }
+
       /* Responsive Design */
       @media (max-width: 768px) {
+        .club-card {
+          padding: 20px;
+        }
+
         .club-actions {
           flex-direction: column;
-          gap: 15px;
+          gap: 10px;
         }
 
         .club-btn,
@@ -265,17 +347,75 @@
           width: 100%;
           text-align: center;
           justify-content: center;
+          padding: 12px;
         }
 
         .benefit-item {
           flex-direction: column;
           text-align: center;
           gap: 15px;
+          padding: 15px;
+        }
+
+        .benefit-icon {
+          margin: 0 auto;
         }
 
         .floating-elements {
           display: none;
         }
+
+        .club-features {
+          text-align: center;
+        }
+
+        .club-features span {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .club-card h3 {
+          font-size: 1.3rem;
+        }
+
+        .club-card p {
+          font-size: 0.9rem;
+        }
+
+        .club-icon {
+          width: 70px;
+          height: 70px;
+          font-size: 1.5rem;
+        }
+
+        .benefit-text h4 {
+          font-size: 1.1rem;
+        }
+
+        .benefit-text p {
+          font-size: 0.9rem;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .club-card {
+          padding: 15px;
+        }
+
+        .club-actions {
+          flex-direction: column;
+        }
+
+        .club-btn,
+        .club-link {
+          width: 100%;
+        }
+      }
+
+      /* Animation Classes */
+      .wow {
+        visibility: hidden;
       }
     </style>
   </head>
@@ -313,7 +453,7 @@
               <ul>
                 <li><a href="introduction.html">Introduction</a></li>
                 <li><a href="principal-desk.html">Principal's Desk</a></li>
-
+                <li><a href="our-philosophy.html">Our Philosophy</a></li>
                 <li>
                   <a href="school-annual-report.html">School Annual Report</a>
                 </li>
@@ -331,7 +471,6 @@
 
                 <li class="has-submenu">
                   <a href="infrastructure.html">Infrastructure</a>
-                  <ul class="submenu"></ul>
                 </li>
                 <li>
                   <a href="affiliations-and-accreditation.html"
@@ -400,9 +539,8 @@
                 <li>
                   <a href="festival-of-the-year.html">Festival of the Year</a>
                 </li>
-
                 <li><a href="magazine.html">Magazine</a></li>
-                <li><a href="gallery.html">Media Coverage</a></li>
+                <li><a href="media-coverage.html">Media Coverage</a></li>
               </ul>
             </div>
           </div>
@@ -444,32 +582,23 @@
           <summary>About Us</summary>
           <ul>
             <li><a href="introduction.html">Introduction</a></li>
-            <details class="mobile-sub-dropdown">
-              <summary>Leadership and Governance</summary>
-              <ul>
-                <li><a href="principal-desk.html">Principal's Desk</a></li>
+            <li><a href="principal-desk.html">Principal's Desk</a></li>
 
-                <li>
-                  <a href="school-annual-report.html">School Annual Report</a>
-                </li>
-                <li>
-                  <a href="teacher-training-program.html"
-                    >Teacher Training Program</a
-                  >
-                </li>
-                <li><a href="careers.html">Careers</a></li>
-                <li>
-                  <a href="mandatory-public-disclosure.html"
-                    >Mandatory Public Disclosure</a
-                  >
-                </li>
-              </ul>
-            </details>
-
-            <details class="mobile-sub-dropdown">
-              <summary>Infrastructure</summary>
-              <ul></ul>
-            </details>
+            <li>
+              <a href="school-annual-report.html">School Annual Report</a>
+            </li>
+            <li>
+              <a href="teacher-training-program.html"
+                >Teacher Training Program</a
+              >
+            </li>
+            <li><a href="careers.html">Careers</a></li>
+            <li>
+              <a href="mandatory-public-disclosure.html"
+                >Mandatory Public Disclosure</a
+              >
+            </li>
+            <li><a href="infrastructure.html">Infrastructure</a></li>
             <li>
               <a href="affiliations-and-accreditation.html"
                 >Affiliations & Accreditation</a
@@ -495,12 +624,8 @@
             <li><a href="results.html">Results</a></li>
             <li><a href="student-council.html">Student Council</a></li>
             <li><a href="academic-calendar.html">Academic Calendar</a></li>
-            <details class="mobile-sub-dropdown">
-              <ul>
-                <li><a href="houses.html">Houses</a></li>
-                <li><a href="clubs.html">Clubs</a></li>
-              </ul>
-            </details>
+            <li><a href="houses.html">Houses</a></li>
+            <li><a href="clubs.html">Clubs</a></li>
           </ul>
         </details>
 
@@ -524,7 +649,7 @@
             </li>
 
             <li><a href="magazine.html">Magazine</a></li>
-            <li><a href="gallery.html">Media Coverage</a></li>
+            <li><a href="media-coverage.html">Media Coverage</a></li>
           </ul>
         </details>
 
@@ -550,7 +675,6 @@
       </div>
     </nav>
 
-    <!-- Breadcrumb-wrapper Start -->
     <!-- Breadcrumb-wrapper Start -->
     <section class="breadcrumb-wrapper shop-page-banner">
       <div class="shape-1">
@@ -578,26 +702,17 @@
     </section>
 
     <!-- Clubs Section Start -->
-    <section
-      class="clubs-section section-padding"
-      style="background: var(--bg)"
-    >
+    <section class="clubs-section section-padding">
       <div class="container">
         <div class="section-title text-center mb-5">
-          <h6 class="wow fadeInUp" style="color: var(--theme-blue)">
-            Explore Our Clubs
-          </h6>
-          <h2
-            class="wow fadeInUp"
-            data-wow-delay=".3s"
-            style="color: var(--header)"
-          >
+          <h6 class="wow fadeInUp" style="color: #2c5aa0">Explore Our Clubs</h6>
+          <h2 class="wow fadeInUp" data-wow-delay=".3s" style="color: #343a40">
             Where Passion Meets Purpose
           </h2>
           <p
             class="wow fadeInUp"
             data-wow-delay=".5s"
-            style="color: var(--text); max-width: 700px; margin: 0 auto"
+            style="color: #6c757d; max-width: 700px; margin: 0 auto"
           >
             Each club is designed to foster holistic development and nurture
             diverse talents, helping students grow beyond academics and become
@@ -609,7 +724,7 @@
           <!-- Literary Club -->
           <div class="col-lg-4 col-md-6">
             <div class="club-card wow fadeInUp" data-wow-delay=".1s">
-              <div class="club-icon" style="background: var(--theme-purple)">
+              <div class="club-icon" style="background: #6f42c1">
                 <i class="fas fa-book-open"></i>
               </div>
               <h3>Literary Club</h3>
@@ -634,7 +749,7 @@
           <!-- Electoral Club -->
           <div class="col-lg-4 col-md-6">
             <div class="club-card wow fadeInUp" data-wow-delay=".2s">
-              <div class="club-icon" style="background: var(--theme-blue)">
+              <div class="club-icon" style="background: #2c5aa0">
                 <i class="fas fa-vote-yea"></i>
               </div>
               <h3>Electoral Club</h3>
@@ -660,7 +775,7 @@
           <!-- Art Club -->
           <div class="col-lg-4 col-md-6">
             <div class="club-card wow fadeInUp" data-wow-delay=".3s">
-              <div class="club-icon" style="background: var(--theme-red)">
+              <div class="club-icon" style="background: #dc3545">
                 <i class="fas fa-palette"></i>
               </div>
               <h3>Art Club</h3>
@@ -685,7 +800,7 @@
           <!-- Sports Club -->
           <div class="col-lg-4 col-md-6">
             <div class="club-card wow fadeInUp" data-wow-delay=".4s">
-              <div class="club-icon" style="background: var(--theme-green)">
+              <div class="club-icon" style="background: #28a745">
                 <i class="fas fa-running"></i>
               </div>
               <h3>Sports Club</h3>
@@ -710,7 +825,7 @@
           <!-- Music & Dance Club -->
           <div class="col-lg-4 col-md-6">
             <div class="club-card wow fadeInUp" data-wow-delay=".5s">
-              <div class="club-icon" style="background: var(--theme-yellow)">
+              <div class="club-icon" style="background: #ffc107">
                 <i class="fas fa-music"></i>
               </div>
               <h3>Music & Dance Club</h3>
@@ -736,7 +851,7 @@
           <!-- Skills Club -->
           <div class="col-lg-4 col-md-6">
             <div class="club-card wow fadeInUp" data-wow-delay=".6s">
-              <div class="club-icon" style="background: var(--theme-blue-2)">
+              <div class="club-icon" style="background: #17a2b8">
                 <i class="fas fa-laptop-code"></i>
               </div>
               <h3>Skills Club</h3>
@@ -762,7 +877,7 @@
           <!-- Youth Club -->
           <div class="col-lg-4 col-md-6">
             <div class="club-card wow fadeInUp" data-wow-delay=".7s">
-              <div class="club-icon" style="background: var(--theme-orange)">
+              <div class="club-icon" style="background: #fd7e14">
                 <i class="fas fa-users"></i>
               </div>
               <h3>Youth Club</h3>
@@ -787,7 +902,7 @@
           <!-- Eco Club -->
           <div class="col-lg-4 col-md-6">
             <div class="club-card wow fadeInUp" data-wow-delay=".8s">
-              <div class="club-icon" style="background: var(--theme-green-2)">
+              <div class="club-icon" style="background: #20c997">
                 <i class="fas fa-leaf"></i>
               </div>
               <h3>Eco Club</h3>
@@ -813,22 +928,19 @@
     </section>
 
     <!-- Club Benefits Section -->
-    <section
-      class="benefits-section section-padding"
-      style="background: var(--white)"
-    >
+    <section class="benefits-section section-padding">
       <div class="container">
         <div class="row g-5 align-items-center">
           <div class="col-lg-6">
             <div class="benefits-content">
               <div class="section-title text-start mb-4">
-                <h6 class="wow fadeInUp" style="color: var(--theme-blue)">
+                <h6 class="wow fadeInUp" style="color: #2c5aa0">
                   Why Join Our Clubs?
                 </h6>
                 <h2
                   class="wow fadeInUp"
                   data-wow-delay=".3s"
-                  style="color: var(--header)"
+                  style="color: #343a40"
                 >
                   Benefits of Club Participation
                 </h2>
@@ -836,10 +948,7 @@
               <div class="benefits-list">
                 <div class="benefit-item wow fadeInUp" data-wow-delay=".1s">
                   <div class="benefit-icon">
-                    <i
-                      class="fas fa-brain"
-                      style="color: var(--theme-purple)"
-                    ></i>
+                    <i class="fas fa-brain" style="color: #6f42c1"></i>
                   </div>
                   <div class="benefit-text">
                     <h4>Skill Development</h4>
@@ -851,10 +960,7 @@
                 </div>
                 <div class="benefit-item wow fadeInUp" data-wow-delay=".2s">
                   <div class="benefit-icon">
-                    <i
-                      class="fas fa-users"
-                      style="color: var(--theme-blue)"
-                    ></i>
+                    <i class="fas fa-users" style="color: #2c5aa0"></i>
                   </div>
                   <div class="benefit-text">
                     <h4>Teamwork & Leadership</h4>
@@ -866,7 +972,7 @@
                 </div>
                 <div class="benefit-item wow fadeInUp" data-wow-delay=".3s">
                   <div class="benefit-icon">
-                    <i class="fas fa-heart" style="color: var(--theme-red)"></i>
+                    <i class="fas fa-heart" style="color: #dc3545"></i>
                   </div>
                   <div class="benefit-text">
                     <h4>Personal Growth</h4>
@@ -878,10 +984,7 @@
                 </div>
                 <div class="benefit-item wow fadeInUp" data-wow-delay=".4s">
                   <div class="benefit-icon">
-                    <i
-                      class="fas fa-trophy"
-                      style="color: var(--theme-yellow)"
-                    ></i>
+                    <i class="fas fa-trophy" style="color: #ffc107"></i>
                   </div>
                   <div class="benefit-text">
                     <h4>Achievement Opportunities</h4>
@@ -899,29 +1002,28 @@
               <img
                 src="assets/img/aws/mind-sync.JPG"
                 alt="Club Benefits"
+                class="img-fluid"
                 style="
                   border-radius: 15px;
-                  box-shadow: var(---box-shadow);
-                  width: 700px;
-                  height: 650px;
+                  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
                 "
               />
               <div class="floating-elements">
                 <div
                   class="floating-element element-1"
-                  style="background: var(--theme-purple)"
+                  style="background: #6f42c1"
                 >
                   <i class="fas fa-paint-brush"></i>
                 </div>
                 <div
                   class="floating-element element-2"
-                  style="background: var(--theme-blue)"
+                  style="background: #2c5aa0"
                 >
                   <i class="fas fa-music"></i>
                 </div>
                 <div
                   class="floating-element element-3"
-                  style="background: var(--theme-green)"
+                  style="background: #28a745"
                 >
                   <i class="fas fa-running"></i>
                 </div>
@@ -934,62 +1036,59 @@
 
     <!-- Marquee Section Start -->
     <div class="marquee-section">
-      <div
-        class="mycustom-marque theme-green-bg-1"
-        style="background: var(--theme-green-3)"
-      >
+      <div class="mycustom-marque theme-green-bg-1" style="background: #198754">
         <div class="scrolling-wrap">
           <div class="comm">
             <div></div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-art"></i> Literary Club
             </div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-vote"></i> Electoral Club
             </div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-palette"></i> Art Club
             </div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-sports"></i> Sports Club
             </div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-music"></i> Music & Dance Club
             </div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-technology"></i> Skills Club
             </div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-leadership"></i> Youth Club
             </div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-environment"></i> Eco Club
             </div>
           </div>
           <div class="comm">
             <div></div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-art"></i> Literary Club
             </div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-vote"></i> Electoral Club
             </div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-palette"></i> Art Club
             </div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-sports"></i> Sports Club
             </div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-music"></i> Music & Dance Club
             </div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-technology"></i> Skills Club
             </div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-leadership"></i> Youth Club
             </div>
-            <div class="cmn-textslide text-color-2" style="color: var(--white)">
+            <div class="cmn-textslide text-color-2" style="color: #ffffff">
               <i class="flaticon-environment"></i> Eco Club
             </div>
           </div>
@@ -1079,7 +1178,7 @@
                   href: "festival-of-the-year.html",
                 },
                 { label: "Magazine", href: "magazine.html" },
-                { label: "Media Coverage", href: "gallery.html" },
+                { label: "Media Coverage", href: "media-coverage.html" },
               ];
 
               const linksAdmissions = [
@@ -1106,7 +1205,7 @@
 
               const linksContact = [
                 { label: "Contact", href: "contact.html" },
-                { label: "Apply Now", href: "appy-now.html" },
+                { label: "Apply Now", href: "apply-now.html" },
                 { label: "Work With Us", href: "careers.html" },
               ];
             </script>
@@ -1130,7 +1229,7 @@
             </script>
 
             <!-- Column 3: Student Life -->
-            <div id="col-student-life"></div>
+            <!-- <div id="col-student-life"></div>
             <script>
               document.getElementById("col-student-life").innerHTML =
                 renderFooterColumn(
@@ -1138,20 +1237,28 @@
                   "student-life.html",
                   linksStudentLife
                 );
-            </script>
+            </script> -->
 
             <!-- Column 4: Community -->
             <div id="col-community"></div>
             <script>
               document.getElementById("col-community").innerHTML =
-                renderFooterColumn("Community", "#", linksCommunity);
+                renderFooterColumn(
+                  "Community",
+                  "community.html",
+                  linksCommunity
+                );
             </script>
 
             <!-- Column 5: News & Events -->
             <div id="col-news"></div>
             <script>
               document.getElementById("col-news").innerHTML =
-                renderFooterColumn("News & Events", "#", linksNewsEvents);
+                renderFooterColumn(
+                  "News & Events",
+                  "news-and-events.html",
+                  linksNewsEvents
+                );
             </script>
 
             <!-- Column 6: Admissions -->
@@ -1191,7 +1298,9 @@
               <span>Facebook</span>
             </a>
             <span class="social-divider">|</span>
-            <a href="#">
+            <a
+              href="https://www.instagram.com/adarshworldschooldwarka?igsh=MWRjeHc4dWhkZWZrcA=="
+            >
               <i data-lucide="instagram" class="w-4 h-4"></i>
               <span>Instagram</span>
             </a>
@@ -1269,5 +1378,10 @@
     <script src="assets/js/wow.min.js"></script>
     <!--<< Main.js >>-->
     <script src="assets/js/main.js"></script>
+
+    <script>
+      // Initialize WOW.js animations
+      new WOW().init();
+    </script>
   </body>
 </html>
