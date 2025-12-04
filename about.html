@@ -37,6 +37,147 @@
     <link rel="stylesheet" href="style.css" />
     <!--<< Navbar.css >>-->
     <link rel="stylesheet" href="assets/css/navbar-footer.css" />
+
+
+<style>
+/* Compact Leadership Section */
+.compact-leadership {
+    padding: 60px 20px;
+    background: #fff;
+}
+
+.leadership-intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.leadership-intro h2 {
+    font-size: 2.2rem;
+    color: #1a365d;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.leadership-intro p {
+    color: #4a5568;
+    font-size: 1.1rem;
+}
+
+.leadership-cards {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.leader-profile {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background: #f8fafc;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+    width: 400px;
+}
+
+.leader-profile:hover {
+    border-color: #4299e1;
+    box-shadow: 0 5px 15px rgba(66, 153, 225, 0.1);
+    transform: translateY(-3px);
+}
+
+.leader-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.leader-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.leader-details {
+    flex: 1;
+}
+
+.leader-details h3 {
+    color: #2d3748;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    line-height: 1.3;
+}
+
+.leader-details .role {
+    color: #4299e1;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.leader-details .motto {
+    color: #718096;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    border-left: 2px solid #e2e8f0;
+    padding-left: 10px;
+    margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .leadership-cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .leader-profile {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 576px) {
+    .compact-leadership {
+        padding: 40px 15px;
+    }
+    
+    .leadership-intro h2 {
+        font-size: 1.8rem;
+    }
+    
+    .leadership-intro p {
+        font-size: 1rem;
+    }
+    
+    .leader-profile {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+        gap: 15px;
+    }
+    
+    .leader-img {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .leader-details h3 {
+        font-size: 1.2rem;
+    }
+}
+</style>
   </head>
 
   <body>
@@ -315,10 +456,6 @@
         <div class="row">
           <div class="page-heading">
             <h1>About Us</h1>
-            <ul class="breadcrumb-items">
-              <li><a href="index.html">Home</a></li>
-              <li class="style-2">About Us</li>
-            </ul>
             <div class="breadcrumb-image">
               <img src="assets/img/aws/165A6566.jpg" alt="img" />
             </div>
@@ -328,7 +465,7 @@
     </section>
 
     <!-- About Section Start -->
-    <section class="about-section fix">
+    <section class="about-section fix" style="margin-top: 20px;">
       <div class="about-wrapper-5">
         <div class="container">
           <div class="row g-4 justify-content-between">
@@ -444,9 +581,9 @@
         </div>
       </div>
     </div>
-
+ 
     <!-- Team Section Start -->
-    <section class="team-section-5 fix section-padding section-bg">
+   <!-- <section class="team-section-5 fix section-padding section-bg">
       <div class="container">
         <div class="section-title text-center">
           <h6 class="wow fadeInUp">Our Leadership</h6>
@@ -461,7 +598,7 @@
           >
             <div class="team-card-items style-2">
               <div class="thumb">
-                <img src="assets/img/team/principal.jpg" alt="Principal" />
+                <img src="assets/img/aws/principal-mam.jpeg" alt="Principal" style="width: 300px; height: 300px;"/>
                 <div class="social-icon">
                   <a href="#"><i class="fab fa-facebook-f"></i></a>
                   <a href="#"><i class="fab fa-instagram"></i></a>
@@ -481,7 +618,8 @@
             <div class="team-card-items style-2">
               <div class="thumb">
                 <img
-                  src="assets/img/team/vice-principal.jpg"
+                  src="assets/img/aws/shilpimam.jpeg"
+                  style="width: 300px; height: 300px;"
                   alt="Vice Principal"
                 />
                 <div class="social-icon">
@@ -496,50 +634,42 @@
               </div>
             </div>
           </div>
-          <div
-            class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp"
-            data-wow-delay=".6s"
-          >
-            <div class="team-card-items style-2">
-              <div class="thumb">
-                <img src="assets/img/team/counsellor.jpg" alt="Counsellor" />
-                <div class="social-icon">
-                  <a href="#"><i class="fab fa-facebook-f"></i></a>
-                  <a href="#"><i class="fab fa-instagram"></i></a>
-                  <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                </div>
-              </div>
-              <div class="content">
-                <h4><a href="#">Mr. Jai Guliani</a></h4>
-                <p>Counsellor & Wellness Teacher</p>
-              </div>
-            </div>
-          </div>
-          <div
-            class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp"
-            data-wow-delay=".8s"
-          >
-            <div class="team-card-items style-2">
-              <div class="thumb">
-                <img
-                  src="assets/img/team/special-educator.jpg"
-                  alt="Special Educator"
-                />
-                <div class="social-icon">
-                  <a href="#"><i class="fab fa-facebook-f"></i></a>
-                  <a href="#"><i class="fab fa-instagram"></i></a>
-                  <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                </div>
-              </div>
-              <div class="content">
-                <h4><a href="#">Ms. Ramni Sharma</a></h4>
-                <p>Special Educator</p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
-    </section>
+    </section> -->
+<!-- Compact Leadership Section -->
+<section class="compact-leadership">
+    <div class="container">
+        <div class="leadership-intro">
+            <h2>Leadership Team</h2>
+            <p>Guiding Adarsh World School towards excellence</p>
+        </div>
+        
+        <div class="leadership-cards">
+            <div class="leader-profile">
+                <div class="leader-img">
+                    <img src="assets/img/aws/principal-mam.jpeg" alt="Mrs. Savita Sharma">
+                </div>
+                <div class="leader-details">
+                    <h3>Mrs. Savita Sharma</h3>
+                    <p class="role">Principal</p>
+                    <p class="motto">"Creating Global Leaders"</p>
+                </div>
+            </div>
+            
+            <div class="leader-profile">
+                <div class="leader-img">
+                    <img src="assets/img/aws/shilpimam.jpeg" alt="Dr. Shilpi Bhardwaj">
+                </div>
+                <div class="leader-details">
+                    <h3>Dr. Shilpi Bhardwaj</h3>
+                    <p class="role">Vice Principal</p>
+                    <p class="motto">"Nurturing Young Minds"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
     <!-- Counter Section Start -->
     <div class="counter-section-23 section-padding pt-0">
@@ -683,62 +813,12 @@
       </div>
     </section>
 
-    <!-- Brand Section Start -->
-    <section class="brand-section fix section-padding pt-0">
-      <div class="container">
-        <div class="brand-wrapper">
-          <div class="section-title text-center">
-            <h2 class="wow fadeInUp" data-wow-delay=".3s">
-              Our Accreditations & Affiliations
-            </h2>
-            <p class="wow fadeInUp" data-wow-delay=".5s mt-3">
-              Adarsh World School is proud to be associated with prestigious
-              educational bodies <br />
-              and maintains all necessary certifications for quality education.
-            </p>
-          </div>
-          <div class="swiper brand-slider">
-            <div class="swiper-wrapper">
-              <div class="swiper-slide">
-                <div class="brand-img text-center">
-                  <img src="assets/img/brand/cbse-logo.png" alt="CBSE" />
-                </div>
-              </div>
-              <div class="swiper-slide">
-                <div class="brand-img text-center">
-                  <img
-                    src="assets/img/brand/fire-safety.png"
-                    alt="Fire Safety Certified"
-                  />
-                </div>
-              </div>
-              <div class="swiper-slide">
-                <div class="brand-img text-center">
-                  <img
-                    src="assets/img/brand/structural-safety.png"
-                    alt="Structural Safety Certified"
-                  />
-                </div>
-              </div>
-              <div class="swiper-slide">
-                <div class="brand-img text-center">
-                  <img
-                    src="assets/img/brand/health-certified.png"
-                    alt="Health Certified"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    
     <!-- Cta Newsletter Section Start -->
     <section class="cta-newsletter-section fix blue-bg">
       <div class="girl-shape animation__arryLeftRight">
         <img
-          src="assets/img/cta/student-img.png"
+          src="assets/img/vector270x481px/11.png"
           alt="Student"
           class="wow img-custom-anim-left"
         />
@@ -1097,30 +1177,6 @@
             <a href="#">
               <i data-lucide="youtube" class="w-4 h-4"></i>
               <span>YouTube</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- 3. ACCREDITATION LOGOS STRIP & WHATSAPP ICON (Full width white strip) -->
-        <div class="accreditation-strip">
-          <div class="logo-container">
-            <!-- Logos - Using '#' as the requested source placeholder -->
-            <img src="#" alt="IB Logo" class="accreditation-logo" />
-            <img src="#" alt="COIS Logo" class="accreditation-logo" />
-            <img src="#" alt="CIS Logo" class="accreditation-logo" />
-            <img src="#" alt="NEASC Logo" class="accreditation-logo" />
-            <img src="#" alt="SAGE Logo" class="accreditation-logo" />
-            <img src="#" alt="LEED Logo" class="accreditation-logo" />
-            <img
-              src="#"
-              alt="Great Place To Work Logo"
-              class="accreditation-logo"
-            />
-            <img src="#" alt="ECIS Logo" class="accreditation-logo" />
-
-            <!-- WhatsApp Icon -->
-            <a href="https://wa.me/" target="_blank" class="whatsapp-btn">
-              <i data-lucide="message-square" class="w-6 h-6 text-white"></i>
             </a>
           </div>
         </div>
